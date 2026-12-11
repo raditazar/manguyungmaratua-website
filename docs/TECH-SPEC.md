@@ -248,7 +248,7 @@ Vercel Web Analytics (`@vercel/analytics`) di layout situs, tanpa cookie, jadi t
 
 ## 11. Keamanan
 
-- Secret hanya di Vercel dan `.env` lokal, tidak pernah di repo: `PAYLOAD_SECRET`, `DATABASE_URI`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `PREVIEW_SECRET`. Repo public, jadi `.env.example` hanya berisi nama variabel.
+- Secret hanya di Vercel dan `.env` lokal, tidak pernah di repo: `PAYLOAD_SECRET`, `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `PREVIEW_SECRET`. Repo public, jadi `.env.example` hanya berisi nama variabel.
 - Login admin: `maxLoginAttempts: 5`, `lockTime` 10 menit, kata sandi minimal 10 karakter.
 - Endpoint job hanya menerima header `Authorization: Bearer CRON_SECRET`.
 - Akses default koleksi adalah tertutup. Setiap koleksi baru wajib menulis akses eksplisit dan uji aksesnya.

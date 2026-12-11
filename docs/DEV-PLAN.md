@@ -62,12 +62,12 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - Deploy: `main` ke produksi, setiap PR mendapat URL pratinjau. Root Directory Vercel `web`.
 - Teks Bab 1 dan halaman "Segera hadir" berwarna navy di atas langit, mengikuti frame pen.dev "Landing 1" (bukan putih). Kontras terukur minimal 4,5:1.
 - Scroll halus memakai Lenis di semua halaman situs, mati saat `prefers-reduced-motion`.
-- Build belum butuh database. Secret `DATABASE_URI_CI` baru diperlukan saat halaman mulai membaca data (6.1 dan seterusnya).
+- Build belum butuh database. Secret `DATABASE_URL_CI` baru diperlukan saat halaman mulai membaca data (6.1 dan seterusnya).
 
 **Yang disiapkan pemilik proyek:**
 1. Proyek Vercel dari repo dengan Root Directory `web`, integrasi Neon dan Vercel Blob.
 2. Branch Neon `dev` (lokal) dan `ci` (build CI).
-3. `web/.env` diisi sendiri (`DATABASE_URI`, `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN`). Secret GitHub `DATABASE_URI_CI` menyusul di 6.1.
+3. `web/.env` diisi sendiri (`DATABASE_URL`, `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN`). Secret GitHub `DATABASE_URL_CI` menyusul di 6.1.
 
 **Selesai bila:** `pnpm dev` membuka "Segera hadir" dan `/admin` di lokal, CI hijau, dan URL pratinjau Vercel bisa dibuka.
 

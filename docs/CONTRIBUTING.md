@@ -14,7 +14,7 @@ pnpm install
 pnpm dev                    # http://localhost:3000, admin di /admin
 ```
 
-Database lokal: isi `DATABASE_URI` dengan Postgres lokal, atau dengan branch database Neon khusus development. Jangan pernah mengarahkan `.env` lokal ke database produksi.
+Database lokal: isi `DATABASE_URL` dengan Postgres lokal, atau dengan branch database Neon khusus development. Jangan pernah mengarahkan `.env` lokal ke database produksi.
 
 Perintah lain (dijalankan di `web/`): `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`.
 
