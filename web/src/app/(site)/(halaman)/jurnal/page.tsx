@@ -4,7 +4,8 @@ import { PageHeader } from '@/components/dasar/PageHeader'
 import { Tombol } from '@/components/dasar/Tombol'
 import { KeadaanKosong } from '../KeadaanKosong'
 import styles from '../halaman.module.css'
-import { pengaturanSementara } from '../pengaturanSementara'
+import { getPengaturan } from '@/server/pengaturan'
+import { formatTanggal } from '../tanggal'
 
 export const metadata: Metadata = {
   title: 'Jurnal',
@@ -12,7 +13,10 @@ export const metadata: Metadata = {
     'Catatan harian tim KKN Manguyung Maratua: kegiatan, warga yang kami temui, dan hal yang kami pelajari.',
 }
 
-export default function JurnalPage() {
+export default async function JurnalPage() {
+  const { instagram, tanggalPenerjunan } = await getPengaturan()
+  const penerjunan = formatTanggal(tanggalPenerjunan)
+
   return (
     <div className="wadah">
       <div className={styles.kepala}>
@@ -25,13 +29,13 @@ export default function JurnalPage() {
       <KeadaanKosong
         judul="Jurnal dimulai saat KKN"
         aksi={
-          <Tombol varian="sekunder" href={pengaturanSementara.instagram.href} rel="noopener">
+          <Tombol varian="sekunder" href={instagram.href} rel="noopener">
             Ikuti di Instagram
           </Tombol>
         }
       >
-        Cerita pertama terbit setelah penerjunan, 18 Juni 2027. Sementara itu, ikuti
-        @manguyungmaratua.
+        Cerita pertama terbit setelah penerjunan{penerjunan ? `, ${penerjunan}` : ''}. Sementara
+        itu, ikuti {instagram.label.replace('Instagram ', '')}.
       </KeadaanKosong>
     </div>
   )

@@ -1,11 +1,12 @@
-// Nilai mengikuti docs/CONTRACT.md. Setelah tipe kontrak tersedia, gunakan tipe dari sana.
-export const LABEL_KLASTER = {
+import type { Klaster } from '@/types/contract'
+
+export const LABEL_KLASTER: Record<Klaster, string> = {
   saintek: 'Saintek',
   soshum: 'Soshum',
   agro: 'Agro',
   medika: 'Medika',
   multidisipliner: 'Multidisipliner',
-} as const
+}
 
 export const LABEL_STATUS = {
   rencana: 'Rencana',
@@ -14,5 +15,6 @@ export const LABEL_STATUS = {
   selesai: 'Selesai',
 } as const
 
-export type KunciKlaster = keyof typeof LABEL_KLASTER
+export type KunciKlaster = Klaster
+// Status program menyusul di kontrak 6.2.
 export type KunciStatus = keyof typeof LABEL_STATUS

@@ -34,3 +34,6 @@ jobs:
           DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_CI }}
           PAYLOAD_SECRET: rahasia-uji-ci
       - run: pnpm build
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_CI }}
+          PAYLOAD_SECRET: rahasia-uji-ci

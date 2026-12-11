@@ -4,14 +4,18 @@ import { PageHeader } from '@/components/dasar/PageHeader'
 import { Tombol } from '@/components/dasar/Tombol'
 import { KeadaanKosong } from '../KeadaanKosong'
 import styles from '../halaman.module.css'
-import { pengaturanSementara } from '../pengaturanSementara'
+import { getPengaturan } from '@/server/pengaturan'
+import { formatTanggal } from '../tanggal'
 
 export const metadata: Metadata = {
   title: 'Galeri',
   description: 'Foto kegiatan tim KKN Manguyung Maratua, dikelompokkan per minggu selama KKN.',
 }
 
-export default function GaleriPage() {
+export default async function GaleriPage() {
+  const { instagram, tanggalPenerjunan } = await getPengaturan()
+  const penerjunan = formatTanggal(tanggalPenerjunan)
+
   return (
     <div className="wadah">
       <div className={styles.kepala}>
@@ -24,13 +28,13 @@ export default function GaleriPage() {
       <KeadaanKosong
         judul="Foto pertama menyusul"
         aksi={
-          <Tombol varian="sekunder" href={pengaturanSementara.instagram.href} rel="noopener">
-            Buka Instagram @manguyungmaratua
+          <Tombol varian="sekunder" href={instagram.href} rel="noopener">
+            Buka {instagram.label}
           </Tombol>
         }
       >
-        Album diunggah setiap minggu selama KKN, mulai 18 Juni 2027. Sementara itu, lihat foto
-        harian di Instagram.
+        Album diunggah setiap minggu selama KKN{penerjunan ? `, mulai ${penerjunan}` : ''}.
+        Sementara itu, lihat foto harian di Instagram.
       </KeadaanKosong>
     </div>
   )

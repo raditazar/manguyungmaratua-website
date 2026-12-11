@@ -4,3 +4,4 @@ pnpm-lock.yaml
 src/lib/cms/payload-types.ts
 src/app/(payload)
 src/styles/tokens.css
+src/lib/cms/migrations

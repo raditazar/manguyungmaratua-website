@@ -2,20 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Bab1Poster } from '@/components/landing/Bab1Poster'
+import { getPengaturan } from '@/server/pengaturan'
 import styles from './page.module.css'
-
-const SOSMED = [
-  {
-    label: 'Instagram @manguyungmaratua',
-    href: 'https://www.instagram.com/manguyungmaratua/',
-    utama: true,
-  },
-  {
-    label: 'TikTok @manguyungmaratua',
-    href: 'https://www.tiktok.com/@manguyungmaratua',
-    utama: false,
-  },
-]
 
 export const metadata: Metadata = {
   title: { absolute: 'Maratua | Manguyung Maratua 2027' },
@@ -23,7 +11,15 @@ export const metadata: Metadata = {
     'Satu pulau atol, dua kampung, satu musim KKN bersama warga. Website lengkap hadir Februari 2027.',
 }
 
-export default function SegeraHadir() {
+export default async function SegeraHadir() {
+  const { instagram, tiktok, proposalUrl } = await getPengaturan()
+  // Tombol oranye untuk aksi terpenting: proposal bila sudah diunggah, selain itu Instagram.
+  const tautan = [
+    ...(proposalUrl ? [{ label: 'Unduh proposal', href: proposalUrl, unduh: true }] : []),
+    { label: instagram.label, href: instagram.href, unduh: false },
+    { label: tiktok.label, href: tiktok.href, unduh: false },
+  ]
+
   return (
     <div className={styles.layar}>
       <Bab1Poster />
@@ -53,15 +49,16 @@ export default function SegeraHadir() {
       </main>
 
       <footer className={styles.kaki}>
-        <ul className={styles.sosmed} aria-label="Media sosial">
-          {SOSMED.map((s) => (
-            <li key={s.href}>
+        <ul className={styles.sosmed} aria-label="Proposal dan media sosial">
+          {tautan.map((t, i) => (
+            <li key={t.href}>
               <a
-                className={s.utama ? styles.tombolUtama : styles.tombolTerang}
-                href={s.href}
+                className={i === 0 ? styles.tombolUtama : styles.tombolTerang}
+                href={t.href}
                 rel="noopener"
+                download={t.unduh || undefined}
               >
-                {s.label}
+                {t.label}
               </a>
             </li>
           ))}
