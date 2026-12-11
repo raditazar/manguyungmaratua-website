@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview Design Token: Manguyung Maratua 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base); line-height: var(--leading-normal); }
+  .wrap { max-width: var(--container); margin: 0 auto; padding: var(--space-12) var(--gutter); }
+  h1, h2, h3 { font-family: var(--font-display); line-height: var(--leading-tight); margin: 0 0 var(--space-4); font-weight: 700; }
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); margin-top: var(--space-16); }
+  h3 { font-size: var(--text-xl); font-family: var(--font-body); font-weight: var(--weight-semibold); margin-top: var(--space-8); }
+  p.lead { font-size: var(--text-lg); color: var(--text-muted); max-width: var(--container-narrow); }
+  .note { font-size: var(--text-sm); color: var(--text-muted); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+  .sw { background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .sw .chip { height: 80px; }
+  .sw .meta { padding: var(--space-3); font-size: var(--text-sm); }
+  .sw code { display: block; color: var(--text-muted); font-size: var(--text-xs); }
+
+  .cluster-row { display: grid; grid-template-columns: 140px repeat(4, 1fr); gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); }
+  .cluster-row .c { height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); font-weight: 600; }
+
+  .type-row { display: flex; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
+  .type-row code { width: 140px; flex-shrink: 0; font-size: var(--text-xs); color: var(--text-muted); }
+
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .btn { font: inherit; font-weight: var(--weight-semibold); min-height: 44px; padding: 0 var(--space-6); border-radius: var(--radius-pill); border: 0; cursor: pointer; transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-secondary { background: var(--secondary); color: var(--on-secondary); }
+  .btn-ghost { background: none; color: var(--link); text-decoration: underline; padding: 0 var(--space-2); }
+
+  .tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+  .t-medika { background: var(--medika-50); color: var(--medika-900); --dot: var(--medika-600); }
+  .t-soshum { background: var(--soshum-50); color: var(--soshum-900); --dot: var(--soshum-500); }
+  .t-saintek { background: var(--saintek-50); color: var(--saintek-900); --dot: var(--saintek-600); }
+  .t-agro { background: var(--agro-50); color: var(--agro-900); --dot: var(--agro-600); }
+  .t-multi { background: var(--multi-50); color: var(--multi-900); --dot: var(--brand-navy-900); }
+
+  .badge { padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .b-rencana { background: var(--sand-100); color: var(--ink-600); }
+  .b-persiapan { background: #FFEBC2; color: #7A4B00; }
+  .b-berjalan { background: #D6EFEF; color: var(--brand-teal-800); }
+  .b-selesai { background: #D8EEDF; color: var(--brand-green-700); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6); }
+  .card { background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow var(--dur-base) var(--ease-out); }
+  .card:hover { box-shadow: var(--shadow-md); }
+  .card .img { aspect-ratio: 16/9; background: linear-gradient(160deg, var(--brand-teal-500), var(--scene-sea-deep)); }
+  .card.saintek { border-top: 4px solid var(--saintek-600); }
+  .card .body { padding: var(--space-5); display: grid; gap: var(--space-3); }
+  .card h4 { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; line-height: var(--leading-snug); }
+  .card .loc { font-size: var(--text-sm); color: var(--text-muted); }
+
+  .scene { position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 420px; display: grid; place-items: center; text-align: center; padding: var(--space-8);
+    background: linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-bottom) 55%, var(--scene-sea-shallow) 56%, var(--scene-sea-deep) 100%); }
+  .scene .sun { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: var(--scene-sun); top: 18%; right: 18%; filter: blur(2px); box-shadow: 0 0 80px var(--scene-sun); }
+  .scene .hero { position: relative; color: var(--scene-text); text-shadow: var(--scene-text-shadow); }
+  .scene .hero .word { font-family: var(--font-display); font-size: var(--text-hero); line-height: 1; }
+  .scene .hero p { font-size: var(--text-lg); margin: var(--space-2) 0 0; }
+  .glass { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 300px; text-align: left; background: var(--glass-bg); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: var(--space-4); font-size: var(--text-sm); }
+  .skip { position: absolute; top: var(--space-4); right: var(--space-4); background: var(--glass-bg); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--text); text-decoration: none; }
+
+  table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); background: var(--surface); border-radius: var(--radius-md); overflow: hidden; }
+  td, th { padding: var(--space-3); border-bottom: 1px solid var(--border); text-align: left; }
+  .spacing div { background: var(--brand-teal-600); height: 16px; border-radius: 4px; margin: var(--space-1) 0; }
+  footer.demo { margin-top: var(--space-16); background: var(--brand-navy-900); color: var(--white); padding: var(--space-10) var(--gutter); }
+  footer.demo a { color: var(--brand-orange-400); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Design token: Manguyung Maratua 2027</h1>
+  <p class="lead">Preview dari <code>tokens.css</code>. Semua yang terlihat di sini memakai token. Aturan lengkap ada di <code>docs/DESIGN.md</code>.</p>
+  <p class="note">Font judul Reikna belum terpasang (menunggu file dan lisensi). Sementara tampil dengan serif cadangan.</p>
+
+  <h2>Landing</h2>
+  <div class="scene">
+    <div class="sun"></div>
+    <a class="skip" href="#">Lewati cerita</a>
+    <div class="hero">
+      <div class="word">Maratua</div>
+      <p>Pulau atol di ujung timur Kalimantan. Ikuti 50 hari kami di sana.</p>
+    </div>
+    <div class="glass">Panel kaca: untuk teks di atas scene atau foto. Teks putih di scene wajib berbayangan.</div>
+  </div>
+  <p class="note">Gambaran kasar suasana warna landing. Scene 3D sebenarnya dibuat di Fase 6.</p>
+
+  <h2>Warna</h2>
+  <h3>Brand (guidebook)</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:var(--brand-teal-700)"></div><div class="meta">Teal 700<code>#308B8C · brand utama</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-teal-800)"></div><div class="meta">Teal 800<code>#1F6E70 · teks, link</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-teal-500)"></div><div class="meta">Teal 500<code>#39A2A5</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-navy-900)"></div><div class="meta">Navy 900<code>#2E2E66 · teks</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-orange-400)"></div><div class="meta">Oranye 400<code>#FEB135 · tombol utama</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-blue-800)"></div><div class="meta">Biru 800<code>#0C439C · fokus</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-green-700)"></div><div class="meta">Hijau 700<code>#1C7847 · selesai</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-red-500)"></div><div class="meta">Merah 500<code>#F23F2B · dekoratif</code></div></div>
+  </div>
+
+  <h3>Netral</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:var(--sand-50);border-bottom:1px solid var(--border)"></div><div class="meta">Sand 50<code>#FBF7EF · latar</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--sand-100)"></div><div class="meta">Sand 100<code>#F3EBDD</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--sand-300)"></div><div class="meta">Sand 300<code>#E2D5BE · garis</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink-600)"></div><div class="meta">Ink 600<code>#55577A · teks sekunder</code></div></div>
+  </div>
+
+  <h3>Klaster (hanya untuk penanda program)</h3>
+  <div class="cluster-row"><b>Medika</b><div class="c" style="background:var(--medika-50);color:var(--medika-900)">50</div><div class="c" style="background:var(--medika-300);color:var(--medika-900)">300</div><div class="c" style="background:var(--medika-600);color:#fff">600</div><div class="c" style="background:var(--medika-900);color:#fff">900</div></div>
+  <div class="cluster-row"><b>Soshum</b><div class="c" style="background:var(--soshum-50);color:var(--soshum-900)">50</div><div class="c" style="background:var(--soshum-300);color:var(--soshum-900)">300</div><div class="c" style="background:var(--soshum-500);color:var(--soshum-900)">500</div><div class="c" style="background:var(--soshum-700);color:#fff">700</div></div>
+  <div class="cluster-row"><b>Saintek</b><div class="c" style="background:var(--saintek-50);color:var(--saintek-900)">50</div><div class="c" style="background:var(--saintek-300);color:var(--saintek-900)">300</div><div class="c" style="background:var(--saintek-600);color:#fff">600</div><div class="c" style="background:var(--saintek-900);color:#fff">900</div></div>
+  <div class="cluster-row"><b>Agro</b><div class="c" style="background:var(--agro-50);color:var(--agro-900)">50</div><div class="c" style="background:var(--agro-300);color:var(--agro-900)">300</div><div class="c" style="background:var(--agro-600);color:#fff">600</div><div class="c" style="background:var(--agro-900);color:#fff">900</div></div>
+
+  <h3>Scene landing</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:linear-gradient(var(--scene-sky-top),var(--scene-sky-bottom))"></div><div class="meta">Langit<code>#3A8EDB → #BFE6FF</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--scene-sea-shallow)"></div><div class="meta">Laut dangkal<code>#5FD3C9</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--scene-sea-deep)"></div><div class="meta">Laut dalam<code>#0B3B5C</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--scene-sun)"></div><div class="meta">Matahari<code>#FFD27A</code></div></div>
+    <div class="sw"><div class="chip" style="background:var(--scene-sand)"></div><div class="meta">Pasir<code>#F4E3C1</code></div></div>
+  </div>
+
+  <h2>Tipografi</h2>
+  <p class="note">Judul: Reikna. Teks: Poppins 400/500/600.</p>
+  <div class="type-row"><code>--text-4xl · Reikna</code><span style="font-family:var(--font-display);font-size:var(--text-4xl);line-height:1.1">Teluk Harapan</span></div>
+  <div class="type-row"><code>--text-3xl · Reikna</code><span style="font-family:var(--font-display);font-size:var(--text-3xl)">Program kerja</span></div>
+  <div class="type-row"><code>--text-2xl · Reikna</code><span style="font-family:var(--font-display);font-size:var(--text-2xl)">Sahabat Laut Maratua</span></div>
+  <div class="type-row"><code>--text-xl · Poppins 600</code><span style="font-size:var(--text-xl);font-weight:600">Subjudul bagian</span></div>
+  <div class="type-row"><code>--text-lg · Poppins</code><span style="font-size:var(--text-lg)">Teks pembuka yang sedikit lebih besar.</span></div>
+  <div class="type-row"><code>--text-base · Poppins</code><span>Teks isi 16px dengan tinggi baris 1.6, nyaman dibaca di HP.</span></div>
+  <div class="type-row"><code>--text-sm · Poppins</code><span style="font-size:var(--text-sm);color:var(--text-muted)">Keterangan, tanggal: 12 Juli 2027</span></div>
+  <div class="type-row"><code>--text-xs · Poppins 500</code><span style="font-size:var(--text-xs);font-weight:500;letter-spacing:.06em;text-transform:uppercase">Label kecil</span></div>
+
+  <h2>Komponen dasar</h2>
+  <h3>Tombol</h3>
+  <div class="row">
+    <button class="btn btn-primary">Unduh proposal</button>
+    <button class="btn btn-secondary">Lihat program</button>
+    <button class="btn btn-ghost">Baca selengkapnya</button>
+  </div>
+  <h3>Tag klaster dan badge status</h3>
+  <div class="row">
+    <span class="tag t-medika">Medika</span><span class="tag t-soshum">Soshum</span><span class="tag t-saintek">Saintek</span><span class="tag t-agro">Agro</span><span class="tag t-multi">Multidisipliner</span>
+  </div>
+  <div class="row" style="margin-top:var(--space-3)">
+    <span class="badge b-rencana">Rencana</span><span class="badge b-persiapan">Persiapan</span><span class="badge b-berjalan">Berjalan</span><span class="badge b-selesai">Selesai</span>
+  </div>
+
+  <h3>Kartu program dan jurnal</h3>
+  <div class="cards">
+    <article class="card saintek">
+      <div class="img"></div>
+      <div class="body">
+        <div class="row"><span class="tag t-saintek">Saintek</span><span class="badge b-persiapan">Persiapan</span></div>
+        <h4>Airlindung Maratua</h4>
+        <div class="loc">Teluk Harapan · Payung-Payung</div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="img" style="aspect-ratio:4/3;background:linear-gradient(160deg,var(--scene-sun),var(--scene-sea-shallow))"></div>
+      <div class="body">
+        <span class="tag t-agro">Agro</span>
+        <h4>Malam pertama menjaga sarang penyu</h4>
+        <div class="loc">24 Juni 2027 · 4 menit baca</div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Spacing</h2>
+  <div class="spacing">
+    <div style="width:var(--space-2)"></div><div style="width:var(--space-4)"></div><div style="width:var(--space-8)"></div><div style="width:var(--space-12)"></div><div style="width:var(--space-16)"></div><div style="width:var(--space-24)"></div><div style="width:var(--space-32)"></div>
+  </div>
+  <p class="note">8 · 16 · 32 · 48 · 64 · 96 · 128 px (basis 4px)</p>
+
+  <h2>Radius dan bayangan</h2>
+  <div class="row">
+    <div style="width:96px;height:72px;background:var(--surface);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);display:grid;place-items:center" class="note">sm 8</div>
+    <div style="width:96px;height:72px;background:var(--surface);border-radius:var(--radius-md);box-shadow:var(--shadow-md);display:grid;place-items:center" class="note">md 16</div>
+    <div style="width:96px;height:72px;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:grid;place-items:center" class="note">lg 24</div>
+    <div style="width:96px;height:44px;background:var(--surface);border-radius:var(--radius-pill);box-shadow:var(--shadow-sm);display:grid;place-items:center" class="note">pill</div>
+  </div>
+</div>
+<footer class="demo">
+  <div style="max-width:var(--container);margin:0 auto">
+    <strong style="font-family:var(--font-display);font-size:var(--text-2xl)">Manguyung Maratua</strong>
+    <p>Instagram &amp; TikTok <a href="#">@manguyungmaratua</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,417 @@
+{
+ "layers": {
+  "bab1-01-langit": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab1-02-awan": {
+   "box": [
+    0,
+    178,
+    2688,
+    706
+   ],
+   "alpha": true
+  },
+  "bab1-03-pulau-jauh": {
+   "box": [
+    147,
+    804,
+    2390,
+    154
+   ],
+   "alpha": true
+  },
+  "bab1-04-laut": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab1-06-penyu": {
+   "box": [
+    589,
+    421,
+    1551,
+    905
+   ],
+   "alpha": true
+  },
+  "bab2-02-pulau": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab2-05-awan-dekat": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": true
+  },
+  "bab2-06-penyu-atas": {
+   "box": [
+    691,
+    149,
+    1369,
+    1240
+   ],
+   "alpha": true
+  },
+  "bab3-01-air-dalam": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab3-02-terumbu-jauh": {
+   "box": [
+    0,
+    1188,
+    2688,
+    324
+   ],
+   "alpha": true
+  },
+  "bab3-03a-air": {
+   "box": [
+    915,
+    140,
+    857,
+    1198
+   ],
+   "alpha": true
+  },
+  "bab3-03b-sampah": {
+   "box": [
+    691,
+    286,
+    1435,
+    1005
+   ],
+   "alpha": true
+  },
+  "bab3-03c-pesisir": {
+   "box": [
+    862,
+    171,
+    994,
+    1283
+   ],
+   "alpha": true
+  },
+  "bab3-03d-sehat": {
+   "box": [
+    423,
+    279,
+    1758,
+    1061
+   ],
+   "alpha": true
+  },
+  "bab3-03e-usaha": {
+   "box": [
+    730,
+    275,
+    1231,
+    965
+   ],
+   "alpha": true
+  },
+  "bab3-05-penyu-samping": {
+   "box": [
+    484,
+    355,
+    1654,
+    967
+   ],
+   "alpha": true
+  },
+  "bab4-01-air": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab4-02-terumbu": {
+   "box": [
+    0,
+    463,
+    2688,
+    1049
+   ],
+   "alpha": true
+  },
+  "bab4-04-ikan": {
+   "box": [
+    271,
+    388,
+    2156,
+    755
+   ],
+   "alpha": true
+  },
+  "bab4-05-penyu-naik": {
+   "box": [
+    510,
+    159,
+    1637,
+    1130
+   ],
+   "alpha": true
+  },
+  "bab5-01-air-dangkal": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab5-02-dasar-pasir": {
+   "box": [
+    0,
+    872,
+    2688,
+    640
+   ],
+   "alpha": true
+  },
+  "bab6-01-langit-pagi": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab6-02-laut-tepi": {
+   "box": [
+    0,
+    363,
+    2688,
+    887
+   ],
+   "alpha": true
+  },
+  "bab6-03-pantai": {
+   "box": [
+    0,
+    698,
+    2688,
+    814
+   ],
+   "alpha": true
+  },
+  "bab6-05-penyu-pasir": {
+   "box": [
+    451,
+    353,
+    1745,
+    981
+   ],
+   "alpha": true
+  },
+  "bab7-01-langit-senja": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false
+  },
+  "bab7-02-laut-senja": {
+   "box": [
+    0,
+    755,
+    2688,
+    757
+   ],
+   "alpha": true
+  },
+  "bab7-03-dermaga": {
+   "box": [
+    0,
+    780,
+    2261,
+    732
+   ],
+   "alpha": true
+  },
+  "bab7-04-perahu": {
+   "box": [
+    320,
+    554,
+    2043,
+    599
+   ],
+   "alpha": true
+  },
+  "bab7-05-penyu-pulang": {
+   "box": [
+    617,
+    553,
+    1477,
+    402
+   ],
+   "alpha": true
+  },
+  "transisi-awan-tembus": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": true,
+   "size": [
+    2688,
+    1512
+   ]
+  },
+  "transisi-buih-dekat": {
+   "box": [
+    0,
+    479,
+    2688,
+    1033
+   ],
+   "alpha": true,
+   "size": [
+    2688,
+    1512
+   ]
+  },
+  "transisi-garis-air": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false,
+   "size": [
+    2688,
+    1512
+   ]
+  },
+  "transisi-karang-dekat": {
+   "box": [
+    0,
+    166,
+    2688,
+    1346
+   ],
+   "alpha": true,
+   "size": [
+    2688,
+    1512
+   ]
+  },
+  "transisi-kolom-air": {
+   "box": [
+    0,
+    0,
+    850,
+    1512
+   ],
+   "alpha": false,
+   "size": [
+    850,
+    1512
+   ]
+  },
+  "transisi-laut-atas": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false,
+   "size": [
+    2688,
+    1512
+   ]
+  },
+  "transisi-laut-strip": {
+   "box": [
+    0,
+    0,
+    2258,
+    1512
+   ],
+   "alpha": false,
+   "size": [
+    2258,
+    1512
+   ]
+  },
+  "transisi-pasir-strip": {
+   "box": [
+    0,
+    0,
+    5376,
+    822
+   ],
+   "alpha": true,
+   "size": [
+    5376,
+    822
+   ]
+  },
+  "transisi-penyu-menyelam": {
+   "box": [
+    642,
+    210,
+    1404,
+    1092
+   ],
+   "alpha": true,
+   "size": [
+    2688,
+    1512
+   ]
+  },
+  "transisi-permukaan-bawah": {
+   "box": [
+    0,
+    0,
+    2688,
+    1512
+   ],
+   "alpha": false,
+   "size": [
+    2688,
+    1512
+   ]
+  }
+ },
+ "scene": [
+  2688,
+  1512
+ ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipe landing Manguyung Maratua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #2E2E66; --orange: #FEB135; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0B3B5C; font-family: Poppins, system-ui, sans-serif; color: #fff; }
+  #track { height: calc(var(--bab) * 200vh); }
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  .bab { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+  .scene { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .lap { position: absolute; display: block; will-change: transform; user-select: none; }
+  .shadow { position: absolute; border-radius: 50%; background: rgba(20, 18, 40, .45); filter: blur(12px); }
+  .bubble { position: absolute; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.08); animation: naik linear infinite; }
+  @keyframes naik { from { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } to { transform: translateY(-60vh); opacity: 0; } }
+  .teks { position: absolute; left: 6vw; top: 14vh; max-width: min(520px, 86vw); opacity: 0; transition: opacity .4s; }
+  .teks.on { opacity: 1; }
+  .teks::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(11,40,70,.55), rgba(11,40,70,0)); }
+  .teks.gelap { color: var(--navy); }
+  .teks.gelap::before { background: radial-gradient(closest-side, rgba(255,248,235,.7), rgba(255,248,235,0)); }
+  h1, h2 { margin: 0 0 .4em; line-height: 1.1; font-weight: 700; }
+  h1 { font-size: clamp(48px, 9vw, 120px); }
+  h2 { font-size: clamp(28px, 4.2vw, 56px); }
+  p { margin: 0; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; }
+  #ind { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 5; }
+  #ind span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); }
+  #ind span.on { background: #fff; }
+  #proposal { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 5; background: var(--orange);
+    color: var(--navy); font-weight: 600; padding: 14px 24px; border-radius: 999px; text-decoration: none; min-height: 44px; }
+  #info { position: fixed; right: 10px; top: 10px; z-index: 6; font: 12px/1.4 ui-monospace, monospace; background: rgba(0,0,0,.6); padding: 6px 8px; border-radius: 6px; }
+  @media (max-aspect-ratio: 1/1) { #ind { top: 12px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; } .teks { top: 9vh; } }
+</style>
+</head>
+<body>
+<div id="track"></div>
+<div id="stage"></div>
+<nav id="ind" aria-label="Bab"></nav>
+<a id="proposal" href="#">Unduh proposal</a>
+<div id="info"></div>
+<script>
+/* Lapisan per bab. g = gerak (0 diam, 1 ikut scroll).
+   Desktop: tanpa d berarti dipasang di kotak isinya sendiri; d = [x, y, lebar] dalam pecahan adegan 16:9.
+   HP (potret): m = [x, y, lebar] dalam pecahan layar; tanpa m pakai aturan desktop. */
+const BAB = [
+ { teks: ['h1', 'Maratua', 'Satu pulau atol, dua kampung, satu musim KKN bersama warga.'], lap: [
+   { n: 'bab1-01-langit', g: .1 },
+   { n: 'bab1-02-awan', g: .2 },
+   { n: 'bab1-04-laut', g: .5, d: [0, .45, 1] },
+   { n: 'bab1-03-pulau-jauh', g: .3, d: [.25, .43, .5] },
+   { n: 'bab1-06-penyu', g: .7, d: [.55, .68, .16], m: [.25, .66, .55], bayang: 1 } ] },
+ { teks: ['h2', 'Atol di ujung timur Kalimantan', 'Maratua ada di Kabupaten Berau, Kalimantan Timur. Teluk Harapan dan Payung-Payung ada di sisi laguna.'], lap: [
+   { n: 'bab2-02-pulau', g: .3 },
+   { n: 'bab2-06-penyu-atas', g: .6, d: [.62, .55, .1], m: [.6, .7, .3] },
+   { n: 'bab2-05-awan-dekat', g: .8 } ] },
+ { teks: ['h2', 'Laut kami', 'Air, sampah, pesisir, kesehatan, usaha. Semua ini kami kerjakan bersama warga.'], gelembung: 1, lap: [
+   { n: 'bab3-01-air-dalam', g: .1 },
+   { n: 'bab3-02-terumbu-jauh', g: .3 },
+   { n: 'bab3-03a-air', g: .5, d: [.04, .25, .13], m: [.05, .3, .36] },
+   { n: 'bab3-03b-sampah', g: .5, d: [.22, .42, .15], m: [.5, .31, .44] },
+   { n: 'bab3-03c-pesisir', g: .5, d: [.42, .22, .12], m: [.62, .47, .3] },
+   { n: 'bab3-03d-sehat', g: .5, d: [.6, .45, .16], m: [.04, .5, .48] },
+   { n: 'bab3-03e-usaha', g: .5, d: [.8, .22, .15], m: [.55, .61, .38] },
+   { n: 'bab3-05-penyu-samping', g: .6, d: [.3, .62, .2], m: [.04, .72, .48], putar: 10 } ] },
+ { teks: ['h2', '[jumlah anggota] mahasiswa UGM, satu tim', 'Saintek, Soshum, Agro, Medika, dan satu tim lintas klaster.'], gelembung: 1, lap: [
+   { n: 'bab4-01-air', g: .1 },
+   { n: 'bab4-02-terumbu', g: .3 },
+   { n: 'bab4-04-ikan', g: .6, d: [.08, .18, .4], m: [-.2, .36, 1] },
+   { n: 'bab4-05-penyu-naik', g: .6, d: [.6, .3, .22], m: [.35, .5, .6] } ] },
+ { teks: ['h2', 'Program yang kami siapkan', 'Dirancang bersama warga Teluk Harapan dan Payung-Payung.'], lap: [
+   { n: 'bab5-01-air-dangkal', g: .1 },
+   { n: 'bab5-02-dasar-pasir', g: .3 },
+   { n: 'bab4-05-penyu-naik', g: .6, d: [.6, .25, .2], m: [.35, .45, .6] } ] },
+ { teks: ['h2', 'Jejak kami', 'Persiapan sejak Desember 2026. Penerjunan 18 Juni 2027.'], gelap: 1, lap: [
+   { n: 'bab6-01-langit-pagi', g: .1 },
+   { n: 'bab6-02-laut-tepi', g: .3, dy: -.12 },
+   { n: 'bab6-03-pantai', g: .4, dy: .12 },
+   { n: 'bab6-05-penyu-pasir', g: .5, d: [.5, .7, .15], m: [.3, .72, .5], bayang: 1 } ] },
+ { teks: ['h2', 'Manguyung Maratua', 'Ingin ikut menjaga Maratua? Dukung program kami.'], lap: [
+   { n: 'bab7-01-langit-senja', g: .1, tinggi: .6 },
+   { n: 'bab7-02-laut-senja', g: .2, dy: .05 },
+   { n: 'bab7-03-dermaga', g: .4, dy: .02 },
+   { n: 'bab7-04-perahu', g: .5, d: [.66, .83, .24], m: 0, bayang: 1 },
+   { n: 'bab7-05-penyu-pulang', g: .5, d: [.86, .6, .06], m: [.66, .555, .26] } ] },
+];
+
+const stage = document.getElementById('stage');
+document.documentElement.style.setProperty('--bab', BAB.length);
+let M, dir, groups = [], loaded = new Set(), bytes = 0;
+
+function potret() { return innerHeight > innerWidth; }
+function sceneSize() { const w = Math.max(innerWidth, innerHeight * 16 / 9) * 1.08; return [w, w * 9 / 16]; }
+function safeSize() { const w = Math.min(innerWidth, innerHeight * 16 / 9); return [w, w * 9 / 16]; }
+
+async function mulai() {
+  M = await (await fetch('img/manifest.json')).json();
+  const [sw] = sceneSize();
+  dir = sw * devicePixelRatio > 1400 ? 1920 : 960;
+  const [SW, SH] = M.scene;
+  BAB.forEach((b, i) => {
+    const g = document.createElement('section'); g.className = 'bab';
+    const sc = document.createElement('div'); sc.className = 'scene'; g.appendChild(sc);
+    const safe = document.createElement('div'); safe.className = 'scene'; g.appendChild(safe); b.safe = safe;
+    const hp = document.createElement('div'); hp.className = 'scene-hp';
+    hp.style.cssText = 'position:absolute;inset:0'; g.appendChild(hp);
+    b.el = [];
+    b.lap.forEach(l => {
+      const box = M.layers[l.n].box, img = new Image();
+      img.className = 'lap'; img.alt = ''; img.dataset.src = `img/${dir}/${l.n}.webp`;
+      if (potret() && l.m === 0) return;           // tidak ditampilkan di HP
+      const pakaiHp = potret() && l.m;
+      if (pakaiHp) {
+        Object.assign(img.style, { left: l.m[0] * 100 + 'vw', top: l.m[1] * 100 + 'vh', width: l.m[2] * 100 + 'vw' });
+        hp.appendChild(img);
+      } else if (l.d) {
+        Object.assign(img.style, { left: l.d[0] * 100 + '%', top: l.d[1] * 100 + '%', width: l.d[2] * 100 + '%' });
+        (l.d[2] >= 1 ? sc : safe).appendChild(img);
+      } else {
+        const top = box[1] / SH + (l.dy || 0);
+        Object.assign(img.style, { left: box[0] / SW * 100 + '%', top: top * 100 + '%', width: box[2] / SW * 100 + '%' });
+        if (l.tinggi) { img.style.height = l.tinggi * 100 + '%'; }
+        sc.appendChild(img);
+      }
+      if (l.putar) img.style.rotate = l.putar + 'deg';
+      if (l.bayang) {
+        const s = document.createElement('div'); s.className = 'shadow';
+        img.before(s); l.shadow = s;
+      }
+      b.el.push([img, l]);
+    });
+    if (b.gelembung) for (let k = 0; k < 14; k++) {
+      const u = document.createElement('div'); u.className = 'bubble'; const r = 4 + Math.random() * 10;
+      Object.assign(u.style, { width: r + 'px', height: r + 'px', left: Math.random() * 100 + 'vw', top: 70 + Math.random() * 40 + 'vh',
+        animationDuration: 6 + Math.random() * 8 + 's', animationDelay: -Math.random() * 10 + 's' });
+      g.appendChild(u);
+    }
+    const t = document.createElement('div'); t.className = 'teks' + (b.gelap ? ' gelap' : '');
+    t.innerHTML = `<${b.teks[0]}>${b.teks[1]}</${b.teks[0]}><p>${b.teks[2]}</p>`;
+    g.appendChild(t); b.t = t; b.g = g; b.sc = sc;
+    stage.appendChild(g);
+    const dot = document.createElement('span'); document.getElementById('ind').appendChild(dot); b.dot = dot;
+  });
+  ukur(); muat(0); muat(1); gerak();
+  addEventListener('scroll', () => requestAnimationFrame(gerak), { passive: true });
+  addEventListener('resize', () => location.reload());
+}
+
+function ukur() {
+  const [w, h] = sceneSize();
+  const [w2, h2] = safeSize();
+  BAB.forEach(b => { Object.assign(b.sc.style, { width: w + 'px', height: h + 'px' });
+    Object.assign(b.safe.style, { width: w2 + 'px', height: h2 + 'px' }); });
+}
+
+function muat(i) {
+  if (i < 0 || i >= BAB.length || loaded.has(i)) return;
+  loaded.add(i);
+  BAB[i].el.forEach(([img]) => {
+    img.src = img.dataset.src;
+    img.onload = () => {
+      const e = performance.getEntriesByName(img.src)[0];
+      bytes += e ? (e.encodedBodySize || e.transferSize || 0) : 0;
+      sombra();
+    };
+  });
+}
+
+function sombra() {
+  BAB.forEach(b => b.el.forEach(([img, l]) => {
+    if (!l.shadow || !img.complete) return;
+    const s = l.shadow;
+    Object.assign(s.style, { left: img.offsetLeft + img.offsetWidth * .12 + 'px', top: img.offsetTop + img.offsetHeight * .82 + 'px',
+      width: img.offsetWidth * .76 + 'px', height: img.offsetHeight * .22 + 'px' });
+  }));
+}
+
+let fps = 0, frames = 0, t0 = performance.now();
+function hitung() { frames++; const t = performance.now(); if (t - t0 > 1000) { fps = frames; frames = 0; t0 = t; } requestAnimationFrame(hitung); }
+hitung();
+
+function gerak() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const pos = scrollY / max * BAB.length;
+  const i = Math.min(BAB.length - 1, Math.floor(pos));
+  muat(i); muat(i + 1);
+  BAB.forEach((b, k) => {
+    const p = pos - k;                                  // 0..1 di bab ini
+    let o = 0;
+    if (p > -0.15 && p < 1.15) o = Math.min(1, (p + 0.15) / 0.3, (1.15 - p) / 0.3);
+    if (k === 0 && p < 0.5) o = 1;
+    if (k === BAB.length - 1 && p > 0.5) o = 1;
+    b.g.style.opacity = Math.max(0, o);
+    b.g.style.visibility = o > 0 ? 'visible' : 'hidden';
+    b.t.classList.toggle('on', p > 0.2 && p < 0.85);
+    b.dot.classList.toggle('on', k === i);
+    if (o <= 0) return;
+    b.el.forEach(([img, l]) => {
+      const dy = (0.5 - p) * l.g * innerHeight * 0.35;
+      img.style.transform = `translateY(${dy}px)`;
+      if (l.shadow) l.shadow.style.transform = `translateY(${dy}px)`;
+    });
+  });
+  document.getElementById('info').textContent =
+    `bab ${i + 1} | ${dir}px | ${(bytes / 1e6).toFixed(2)} MB | ${fps} fps`;
+}
+mulai();
+</script>
+</body>
+</html>

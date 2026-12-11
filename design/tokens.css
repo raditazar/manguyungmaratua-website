@@ -1,0 +1,126 @@
+/*
+ * Design token Website Manguyung Maratua 2027.
+ * Sumber kebenaran: docs/DESIGN.md. Ubah nilai DI SINI saja, jangan menulis warna/ukuran langsung di komponen.
+ * Saat development, file ini dipindah ke web/ dan dipetakan ke Tailwind.
+ */
+
+/* Font judul. File Reikna belum ada di repo: taruh di /fonts setelah lisensi dicek (lihat DESIGN.md bagian 3). */
+@font-face {
+  font-family: "Reikna";
+  src: url("../fonts/Reikna.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Brand (dari design/assets/logo.svg; navy dari PDF guidebook) ---------- */
+  --brand-teal-500: #39A2A5;
+  --brand-teal-600: #339497;
+  --brand-teal-700: #308B8C;   /* warna brand utama, untuk bidang besar/ikon. Teks kecil pakai teal-800 */
+  --brand-teal-800: #1F6E70;   /* turunan: teks, link, tombol (kontras putih 5.96) */
+  --brand-navy-900: #2E2E66;   /* teks judul dan isi */
+  --brand-blue-800: #0C439C;
+  --brand-green-700: #1C7847;
+  --brand-orange-400: #FEB135; /* pil, sorotan, tombol utama (teks navy di atasnya) */
+  --brand-red-500: #F23F2B;    /* aksen dekoratif saja */
+  --brand-red-700: #C62F1D;    /* turunan: teks error */
+
+  /* ---------- Netral ---------- */
+  --white: #FFFFFF;
+  --sand-50: #FBF7EF;   /* latar halaman */
+  --sand-100: #F3EBDD;  /* latar bagian/kartu sekunder */
+  --sand-300: #E2D5BE;  /* garis */
+  --ink-600: #55577A;   /* teks sekunder (kontras 6.48 di sand-50) */
+  --ink-900: var(--brand-navy-900);
+
+  /* ---------- Klaster (dari Figma "Color Pallete", hasil sampling) ---------- */
+  --medika-50: #FCE9FF;  --medika-300: #FA90F2;  --medika-600: #C51252;  --medika-900: #580018;
+  --soshum-50: #FFFBE8;  --soshum-300: #FFE44D;  --soshum-500: #FFA932;  --soshum-700: #F5580B;  --soshum-900: #9A3412;
+  --saintek-50: #CDEEFF; --saintek-300: #A3A9FF; --saintek-600: #333DEC; --saintek-900: #000084;
+  --agro-50: #F9FFE1;    --agro-300: #CEFF36;    --agro-600: #00AB45;   --agro-900: #014104;
+  --multi-50: var(--sand-100); --multi-900: var(--brand-navy-900);
+
+  /* ---------- Landing (scene storytelling, gaya terang dan cerah) ---------- */
+  --scene-sky-top: #3A8EDB;
+  --scene-sky-bottom: #BFE6FF;
+  --scene-sea-shallow: #5FD3C9;
+  --scene-sea-deep: #0B3B5C;
+  --scene-sun: #FFD27A;
+  --scene-sand: #F4E3C1;
+  --scene-text: #FFFFFF;
+  --scene-text-shadow: 0 2px 24px rgba(11, 59, 92, 0.45);
+
+  /* ---------- Semantik ---------- */
+  --bg: var(--sand-50);
+  --surface: var(--white);
+  --surface-alt: var(--sand-100);
+  --border: var(--sand-300);
+  --text: var(--ink-900);
+  --text-muted: var(--ink-600);
+  --link: var(--brand-teal-800);
+  --primary: var(--brand-orange-400);
+  --on-primary: var(--brand-navy-900);
+  --secondary: var(--brand-teal-800);
+  --on-secondary: var(--white);
+  --focus: var(--brand-blue-800);
+  --danger: var(--brand-red-700);
+
+  /* ---------- Tipografi ---------- */
+  --font-display: "Reikna", "Georgia", serif;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Skala fluid: min di 360px, max di 1280px */
+  --text-xs: 0.75rem;                                  /* 12 */
+  --text-sm: 0.875rem;                                 /* 14 */
+  --text-base: 1rem;                                   /* 16 */
+  --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* 18-20 */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20-24 */
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);      /* 24-32 */
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);          /* 32-48 */
+  --text-4xl: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);      /* 40-72 */
+  --text-hero: clamp(3.5rem, 2rem + 8vw, 9rem);         /* 56-144, khusus landing */
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---------- Spacing (basis 4px) ---------- */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem;  --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;    --space-16: 4rem;   --space-24: 6rem;   --space-32: 8rem;
+
+  /* ---------- Radius, bayangan, efek ---------- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(46, 46, 102, 0.08);
+  --shadow-md: 0 8px 24px rgba(46, 46, 102, 0.10);
+  --shadow-lg: 0 24px 48px rgba(46, 46, 102, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.72);   /* panel kaca buram ala guidebook */
+  --glass-blur: 14px;
+  --glass-border: rgba(255, 255, 255, 0.6);
+
+  /* ---------- Layout ---------- */
+  --container: 1200px;
+  --container-narrow: 720px;  /* teks jurnal */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --nav-height: 64px;
+
+  /* ---------- Gerak ---------- */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,15 @@
+# Gambar mentah (latar warna) dan uji tumpuk: besar, disimpan di Drive KKN
+design/art/mentah/
+design/art/uji/
+
+# Rahasia dan lingkungan lokal
+.env
+.env.local
+.env.*.local
+
+# Sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+node_modules/
