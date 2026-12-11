@@ -77,25 +77,27 @@ export default async function DetailProgram({ params }: Props) {
           </div>
         )}
 
-        <div className={`wadah ${styles.isiHero}`}>
-          <nav aria-label="Breadcrumb">
-            <ol className={styles.remah}>
-              <li>
-                <Link href="/program">Program</Link>
-              </li>
-              <li>
-                <Link href={`/program?klaster=${program.klaster}`}>{klaster}</Link>
-              </li>
-              <li aria-current="page">{program.nama}</li>
-            </ol>
-          </nav>
-          <div className={styles.meta}>
-            <TagKlaster klaster={program.klaster} />
-            <BadgeStatus status={program.status} />
+        <div className={styles.alasHero}>
+          <div className={`wadah ${styles.isiHero}`}>
+            <nav aria-label="Breadcrumb">
+              <ol className={styles.remah}>
+                <li>
+                  <Link href="/program">Program</Link>
+                </li>
+                <li>
+                  <Link href={`/program?klaster=${program.klaster}`}>{klaster}</Link>
+                </li>
+                <li aria-current="page">{program.nama}</li>
+              </ol>
+            </nav>
+            <div className={styles.meta}>
+              <TagKlaster klaster={program.klaster} />
+              <BadgeStatus status={program.status} />
+            </div>
+            <h1 className={styles.judul}>{program.nama}</h1>
+            <p className={styles.subjudul}>{program.subjudul}</p>
+            <p className={styles.lokasi}>{lokasi}</p>
           </div>
-          <h1 className={styles.judul}>{program.nama}</h1>
-          <p className={styles.subjudul}>{program.subjudul}</p>
-          <p className={styles.lokasi}>{lokasi}</p>
         </div>
       </header>
 

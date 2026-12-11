@@ -5,7 +5,7 @@
   align-items: flex-end;
   min-height: 75svh;
   margin-top: -65px;
-  padding-block: calc(65px + var(--space-8)) var(--space-10);
+  padding-top: 65px;
   overflow: hidden;
   background: var(--klaster-900);
   color: var(--white);
@@ -40,7 +40,7 @@
   height: auto;
 }
 
-/* Gradasi navy: atas untuk navbar, bawah untuk teks. */
+/* Gradasi atas menjaga navbar putih tetap terbaca di atas foto terang. */
 .hero::after {
   content: '';
   position: absolute;
@@ -49,9 +49,20 @@
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--brand-navy-950) 60%, transparent) 0%,
-    transparent 28%,
-    transparent 42%,
-    color-mix(in srgb, var(--brand-navy-950) 90%, transparent) 100%
+    transparent 28%
+  );
+}
+
+/* Alas teks mengikuti tinggi blok judul: navy minimal 72% di bawah garis teks pertama,
+   sehingga teks putih 85% lolos AA (4,5:1) bahkan di atas foto putih. */
+.alasHero {
+  width: 100%;
+  padding-block: var(--space-24) var(--space-10);
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    color-mix(in srgb, var(--brand-navy-950) 72%, transparent) var(--space-16),
+    color-mix(in srgb, var(--brand-navy-950) 92%, transparent) 100%
   );
 }
 
@@ -291,7 +302,11 @@
   .hero {
     min-height: 85svh;
     margin-top: -81px;
-    padding-block: calc(81px + var(--space-10)) 72px;
+    padding-top: 81px;
+  }
+
+  .alasHero {
+    padding-bottom: 72px;
   }
 
   .badan {
