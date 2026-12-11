@@ -6,14 +6,10 @@ import '@/styles/tokens.css'
 import '@/styles/globals.css'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import { fontBody, fontDisplay } from './fonts'
-
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (productionHost ? `https://${productionHost}` : 'http://localhost:3000')
+import { siteUrl } from './siteUrl'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   title: {
     default: 'Manguyung Maratua 2027',
     template: '%s | Manguyung Maratua 2027',
