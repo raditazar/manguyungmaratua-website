@@ -109,6 +109,8 @@ File: [`design/assets/logo.svg`](../design/assets/logo.svg) (1401×1400, lingkar
 
 Mistical Spring dan Montserrat tidak dipakai di web supaya cukup 2 font (lebih ringan, lebih konsisten).
 
+**Sementara: Fraunces.** Sejak Fase 6.0 (11 Desember 2026) judul memakai Fraunces (OFL) lewat token `--font-display`, sampai font judul final dipilih. Mengganti font cukup di `web/src/app/(site)/fonts.ts`.
+
 **Lisensi Reikna belum dicek.** Banyak font display hanya gratis untuk pemakaian pribadi. Sebelum development, file font dan lisensinya harus didapat dan dicatat di `docs/LICENSES.md`. Jika tidak boleh dipakai di web, ganti dengan serif display gratis yang mirip (dipilih bersama user).
 
 ### Skala
@@ -270,6 +272,7 @@ Storyboard final (Hari 3, page "08 Landing Storyboard" di `design/manguyung.pen`
 Aturan:
 - Di halaman biasa, gerak hanya untuk memberi umpan balik (hover, muncul). Tidak ada animasi dekoratif.
 - Di landing, gerak mengikuti scroll (bukan diputar otomatis), supaya pembaca memegang kendali.
+- Scroll halus memakai Lenis (`web/src/components/SmoothScroll.tsx`) di semua halaman situs, supaya gerak kamera landing dan perpindahan antarbagian terasa satu irama. Lenis dimatikan saat `prefers-reduced-motion`, dan admin tidak memakainya.
 - `prefers-reduced-motion`: semua durasi jadi 0 dan landing memakai fallback poster.
 - Hover bento (zoom 1,03 + keterangan) dan morph kartu jurnal (pegas sekitar 400 ms) adalah satu-satunya gerak hover besar di halaman biasa. Keduanya juga berlaku saat fokus keyboard.
 
