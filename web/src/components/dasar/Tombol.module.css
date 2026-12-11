@@ -1,0 +1,63 @@
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.tombol:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.tombol:active {
+  transform: translateY(1px);
+}
+
+.tombol:disabled {
+  opacity: 0.5;
+  text-decoration: none;
+  transform: none;
+}
+
+.utama {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.utama:hover {
+  background: color-mix(in srgb, var(--primary) 85%, var(--brand-navy-900));
+}
+
+.sekunder {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.sekunder:hover {
+  background: color-mix(in srgb, var(--secondary) 82%, var(--brand-navy-900));
+}
+
+.teks {
+  padding-inline: 0;
+  background: none;
+  color: var(--link);
+}
+
+.lebar {
+  width: 100%;
+}

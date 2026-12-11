@@ -1,0 +1,59 @@
+.pil {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 7px var(--space-4);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.klaster {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+}
+
+.status {
+  min-height: 31px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.saintek {
+  background: var(--saintek-50);
+  color: var(--saintek-900);
+}
+.soshum {
+  background: var(--soshum-50);
+  color: var(--soshum-900);
+}
+.agro {
+  background: var(--agro-50);
+  color: var(--agro-900);
+}
+.medika {
+  background: var(--medika-50);
+  color: var(--medika-900);
+}
+.multidisipliner {
+  background: var(--multi-50);
+  color: var(--multi-900);
+}
+
+.rencana {
+  background: var(--status-rencana-bg);
+  color: var(--status-rencana-fg);
+}
+.persiapan {
+  background: var(--status-persiapan-bg);
+  color: var(--status-persiapan-fg);
+}
+.berjalan {
+  background: var(--status-berjalan-bg);
+  color: var(--status-berjalan-fg);
+}
+.selesai {
+  background: var(--status-selesai-bg);
+  color: var(--status-selesai-fg);
+}

@@ -1,0 +1,56 @@
+.merek {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.navbar .wordmark {
+  color: var(--brand-navy-900);
+}
+
+.footer {
+  gap: var(--space-3);
+}
+
+.footer .logo {
+  width: 48px;
+  height: 48px;
+}
+
+.footer .wordmark {
+  color: var(--white);
+  font-size: 1.5rem;
+}
+
+.merek:hover .wordmark {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 63.99rem) {
+  .navbar .logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .navbar .wordmark {
+    font-size: 1.0625rem;
+  }
+}

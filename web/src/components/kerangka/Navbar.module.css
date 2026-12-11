@@ -1,0 +1,174 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
+}
+
+/* Panel kaca hanya muncul saat isi halaman lewat di bawah navbar. */
+.navbar[data-tergulir] {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.dalam {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 64px;
+}
+
+.desktop,
+.cta {
+  display: none;
+}
+
+.daftar {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+
+.tautan:hover {
+  color: var(--brand-navy-900);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.tautan[aria-current='page'] {
+  color: var(--brand-teal-800);
+  font-weight: var(--weight-semibold);
+}
+
+.tombolMenu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--brand-navy-900);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-underline-offset: 6px;
+}
+
+.tombolMenu:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.tombolMenu:active {
+  transform: translateY(1px);
+}
+
+@media (min-width: 64rem) {
+  .dalam {
+    min-height: 80px;
+  }
+
+  .desktop,
+  .cta {
+    display: block;
+  }
+
+  .cta {
+    display: inline-flex;
+  }
+
+  .tombolMenu {
+    display: none;
+  }
+}
+
+/* Menu HP: layar penuh, pudar cepat. Di bawah reduced motion durasinya 0 lewat token. */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--sand-50);
+  color: var(--brand-navy-900);
+  overscroll-behavior: contain;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pudar var(--dur-fast) var(--ease-out);
+}
+
+.menu::backdrop {
+  background: var(--sand-50);
+}
+
+.menu > .dalam {
+  border-bottom: 1px solid var(--border);
+}
+
+.isiMenu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-8) var(--space-12);
+  overflow-y: auto;
+}
+
+.daftarMenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tautanMenu {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  color: var(--brand-navy-900);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+
+.tautanMenu:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.tautanMenu[aria-current='page'] {
+  color: var(--brand-teal-800);
+}
+
+@keyframes pudar {
+  from {
+    opacity: 0;
+  }
+}

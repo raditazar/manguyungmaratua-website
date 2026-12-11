@@ -34,6 +34,12 @@
   --agro-50: #F9FFE1;    --agro-300: #CEFF36;    --agro-600: #00AB45;   --agro-900: #014104;
   --multi-50: var(--sand-100); --multi-900: var(--brand-navy-900);
 
+  /* ---------- Status program (badge selalu berteks, warna hanya pendukung) ---------- */
+  --status-rencana-bg: var(--sand-100);     --status-rencana-fg: var(--ink-600);
+  --status-persiapan-bg: #FFEBC2;           --status-persiapan-fg: #7A4B00;
+  --status-berjalan-bg: #D6EFEF;            --status-berjalan-fg: var(--brand-teal-800);
+  --status-selesai-bg: #D8EEDF;             --status-selesai-fg: var(--brand-green-700);
+
   /* ---------- Landing (scene storytelling, gaya terang dan cerah) ---------- */
   --scene-sky-top: #3A8EDB;
   --scene-sky-bottom: #BFE6FF;

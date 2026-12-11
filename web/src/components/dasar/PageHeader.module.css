@@ -1,0 +1,28 @@
+.kepala {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 35rem;
+}
+
+.penanda {
+  color: var(--brand-teal-800);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+}
+
+.judul {
+  color: var(--brand-navy-900);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.pengantar {
+  color: var(--text-muted);
+  font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem);
+  line-height: var(--leading-normal);
+}

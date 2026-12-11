@@ -1,0 +1,35 @@
+.kosong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 30rem;
+  margin-inline: auto;
+  padding-block: var(--space-10) var(--space-16);
+  text-align: center;
+}
+
+.judul {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.isi {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.aksi {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 64rem) {
+  .kosong {
+    padding-block: var(--space-16) var(--space-24);
+  }
+}

@@ -49,3 +49,33 @@ button:disabled {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* Lebar isi halaman: 1200px di layar besar, tepi minimal 20px di HP. */
+.wadah {
+  width: min(100% - 2 * max(1.25rem, var(--gutter)), var(--container));
+  margin-inline: auto;
+}
+
+/* Menu HP terbuka: halaman di belakangnya tidak ikut tergulir. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.lewati {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--brand-navy-900);
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transform: translateY(-200%);
+}
+
+.lewati:focus-visible {
+  transform: none;
+  outline-color: var(--brand-orange-400);
+}
