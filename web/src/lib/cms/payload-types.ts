@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     dokumen: Dokumen;
+    programs: Program;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,6 +81,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     dokumen: DokumenSelect<false> | DokumenSelect<true>;
+    programs: ProgramsSelect<false> | ProgramsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -225,6 +227,41 @@ export interface Dokumen {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs".
+ */
+export interface Program {
+  id: number;
+  nama: string;
+  slug: string;
+  pernahTerbit?: boolean | null;
+  klaster: 'saintek' | 'soshum' | 'agro' | 'medika' | 'multidisipliner';
+  kampung: ('teluk-harapan' | 'payung-payung')[];
+  status: 'rencana' | 'persiapan' | 'berjalan' | 'selesai';
+  subjudul: string;
+  kenapa?: string | null;
+  tujuan?:
+    | {
+        teks: string;
+        id?: string | null;
+      }[]
+    | null;
+  kegiatan?:
+    | {
+        teks: string;
+        id?: string | null;
+      }[]
+    | null;
+  bersamaSiapa?: string | null;
+  waktu?: string | null;
+  fotoUtama?: (number | null) | Media;
+  urutan?: number | null;
+  contoh?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -258,6 +295,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'dokumen';
         value: number | Dokumen;
+      } | null)
+    | ({
+        relationTo: 'programs';
+        value: number | Program;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -404,6 +445,40 @@ export interface DokumenSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs_select".
+ */
+export interface ProgramsSelect<T extends boolean = true> {
+  nama?: T;
+  slug?: T;
+  pernahTerbit?: T;
+  klaster?: T;
+  kampung?: T;
+  status?: T;
+  subjudul?: T;
+  kenapa?: T;
+  tujuan?:
+    | T
+    | {
+        teks?: T;
+        id?: T;
+      };
+  kegiatan?:
+    | T
+    | {
+        teks?: T;
+        id?: T;
+      };
+  bersamaSiapa?: T;
+  waktu?: T;
+  fotoUtama?: T;
+  urutan?: T;
+  contoh?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

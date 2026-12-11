@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Dokumen } from './collections/Dokumen'
+import { Program } from './collections/Program'
 import { Pengaturan } from './globals/Pengaturan'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -22,7 +23,7 @@ export default buildConfig({
       importMapFile: path.resolve(dirname, '../../app/(payload)/admin/importMap.js'),
     },
   },
-  collections: [Users, Media, Dokumen],
+  collections: [Users, Media, Dokumen, Program],
   globals: [Pengaturan],
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
   plugins: [
