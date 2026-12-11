@@ -75,15 +75,20 @@ async function seed(hapus: boolean) {
   const { getPayload } = await import('payload')
   const config = (await import('@payload-config')).default
   const payload = await getPayload({ config })
-  const context = { lewatiRevalidasi: true }
+  // Konteks baru mencegah flag skipCloudStorage dari plugin terbawa ke unggahan berikutnya.
+  const context = () => ({ lewatiRevalidasi: true })
   const namaMedia = (nama: string) => 'contoh-program-' + nama + '.webp'
   try {
     if (hapus) {
-      await payload.delete({ collection: 'programs', where: { contoh: { equals: true } }, context })
+      await payload.delete({
+        collection: 'programs',
+        where: { contoh: { equals: true } },
+        context: context(),
+      })
       await payload.delete({
         collection: 'media',
         where: { filename: { in: foto.map(namaMedia) } },
-        context,
+        context: context(),
       })
       return
     }
@@ -101,7 +106,7 @@ async function seed(hapus: boolean) {
           const data = await readFile(path.resolve('../design/photos', sumber + '.jpg'))
           media = await payload.create({
             collection: 'media',
-            context,
+            context: context(),
             data: { alt: sumber.replaceAll('-', ' ') + ' di Maratua', memuatOrang: false },
             file: {
               data,
@@ -134,8 +139,8 @@ async function seed(hapus: boolean) {
         fotoUtama,
         ...(slug === 'sahabat-laut-maratua' ? detail : {}),
       }
-      if (lama) await payload.update({ collection: 'programs', id: lama.id, data, context })
-      else await payload.create({ collection: 'programs', data, context })
+      if (lama) await payload.update({ collection: 'programs', id: lama.id, data, context: context() })
+      else await payload.create({ collection: 'programs', data, context: context() })
     }
   } finally {
     await payload.destroy()
