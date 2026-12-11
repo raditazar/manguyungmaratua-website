@@ -40,7 +40,8 @@
   height: auto;
 }
 
-/* Gradasi atas menjaga navbar putih tetap terbaca di atas foto terang. */
+/* Gradasi atas: navy 78% rata setinggi navbar supaya menu putih dan menu aktif oranye
+   lolos AA (oranye 4,85:1) di atas foto paling terang, lalu memudar. pen.dev memakai 60%. */
 .hero::after {
   content: '';
   position: absolute;
@@ -48,8 +49,9 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--brand-navy-950) 60%, transparent) 0%,
-    transparent 28%
+    color-mix(in srgb, var(--brand-navy-950) 78%, transparent) 0,
+    color-mix(in srgb, var(--brand-navy-950) 78%, transparent) 81px,
+    transparent 30%
   );
 }
 
