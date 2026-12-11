@@ -1,0 +1,6 @@
+.next
+node_modules
+pnpm-lock.yaml
+src/lib/cms/payload-types.ts
+src/app/(payload)
+src/styles/tokens.css

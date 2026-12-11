@@ -1,15 +1,10 @@
 /*
  * Design token Website Manguyung Maratua 2027.
  * Sumber kebenaran: docs/DESIGN.md. Ubah nilai DI SINI saja, jangan menulis warna/ukuran langsung di komponen.
- * Saat development, file ini dipindah ke web/ dan dipetakan ke Tailwind.
+ * Saat development, file ini disalin ke web/src/styles/tokens.css dan dipakai lewat CSS Modules.
  */
 
-/* Font judul. File Reikna belum ada di repo: taruh di /fonts setelah lisensi dicek (lihat DESIGN.md bagian 3). */
-@font-face {
-  font-family: "Reikna";
-  src: url("../fonts/Reikna.woff2") format("woff2");
-  font-display: swap;
-}
+/* Font judul: file dimuat lewat next/font yang mengisi --font-display-face (sementara Fraunces, lihat DESIGN.md bagian 3). */
 
 :root {
   /* ---------- Brand (dari design/assets/logo.svg; navy dari PDF guidebook) ---------- */
@@ -65,8 +60,8 @@
   --danger: var(--brand-red-700);
 
   /* ---------- Tipografi ---------- */
-  --font-display: "Reikna", "Georgia", serif;
-  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-face, "Georgia"), "Georgia", serif;
+  --font-body: var(--font-body-face, "Poppins"), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Skala fluid: min di 360px, max di 1280px */
   --text-xs: 0.75rem;                                  /* 12 */
