@@ -28,7 +28,10 @@ export default buildConfig({
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
   plugins: [
     vercelBlobStorage({
-      collections: { media: true, dokumen: true },
+      collections: {
+        media: { disablePayloadAccessControl: true },
+        dokumen: { disablePayloadAccessControl: true },
+      },
       token: process.env.BLOB_READ_WRITE_TOKEN,
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       alwaysInsertFields: true,
