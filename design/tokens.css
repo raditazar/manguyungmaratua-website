@@ -13,6 +13,7 @@
   --brand-teal-700: #308B8C;   /* warna brand utama, untuk bidang besar/ikon. Teks kecil pakai teal-800 */
   --brand-teal-800: #1F6E70;   /* turunan: teks, link, tombol (kontras putih 5.96) */
   --brand-navy-900: #2E2E66;   /* teks judul dan isi */
+  --brand-navy-950: #14143A;   /* bayangan gradasi di atas foto hero (pen.dev Detail Hero) */
   --brand-blue-800: #0C439C;
   --brand-green-700: #1C7847;
   --brand-orange-400: #FEB135; /* pil, sorotan, tombol utama (teks navy di atasnya) */

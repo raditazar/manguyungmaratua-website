@@ -1,4 +1,4 @@
-import type { Klaster } from '@/types/contract'
+import type { Klaster, StatusProgram } from '@/types/contract'
 
 export const LABEL_KLASTER: Record<Klaster, string> = {
   saintek: 'Saintek',
@@ -8,13 +8,12 @@ export const LABEL_KLASTER: Record<Klaster, string> = {
   multidisipliner: 'Multidisipliner',
 }
 
-export const LABEL_STATUS = {
+export const LABEL_STATUS: Record<StatusProgram, string> = {
   rencana: 'Rencana',
   persiapan: 'Persiapan',
   berjalan: 'Berjalan',
   selesai: 'Selesai',
-} as const
+}
 
 export type KunciKlaster = Klaster
-// Status program menyusul di kontrak 6.2.
-export type KunciStatus = keyof typeof LABEL_STATUS
+export type KunciStatus = StatusProgram

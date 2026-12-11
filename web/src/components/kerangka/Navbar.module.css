@@ -9,10 +9,39 @@
     backdrop-filter var(--dur-base) var(--ease-out);
 }
 
+/* Di atas foto hero: transparan, teks putih, menu aktif oranye (DESIGN.md: Hero detail). */
+.navbar[data-hero] {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hanya baris navbar, bukan isi menu HP yang juga berada di dalam header. */
+.navbar[data-hero] > .dalam {
+  --warna-merek: var(--white);
+}
+
+.navbar[data-hero] > .dalam .tautan,
+.navbar[data-hero] > .dalam .tombolMenu,
+.navbar[data-hero] > .dalam .cta {
+  color: var(--white);
+}
+
+.navbar[data-hero] > .dalam .tautan[aria-current='page'] {
+  color: var(--brand-orange-400);
+}
+
+.navbar[data-hero] > .dalam :focus-visible {
+  outline-color: var(--white);
+}
+
 /* Panel kaca hanya muncul saat isi halaman lewat di bawah navbar. */
 .navbar[data-tergulir] {
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
+}
+
+/* Masih di atas hero tetapi sudah digulir: kaca navy supaya teks putih tidak bertumpuk dengan judul hero. */
+.navbar[data-hero][data-tergulir] {
+  background: color-mix(in srgb, var(--brand-navy-950) 55%, transparent);
 }
 
 .dalam {

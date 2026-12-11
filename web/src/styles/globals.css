@@ -79,3 +79,44 @@ html:has(dialog[open]) {
   transform: none;
   outline-color: var(--brand-orange-400);
 }
+
+/* Warna per klaster, dipasang lewat atribut data-klaster pada kartu dan hero program. */
+[data-klaster='saintek'] {
+  --klaster-50: var(--saintek-50);
+  --klaster-600: var(--saintek-600);
+  --klaster-900: var(--saintek-900);
+}
+[data-klaster='soshum'] {
+  --klaster-50: var(--soshum-50);
+  --klaster-600: var(--soshum-700);
+  --klaster-900: var(--soshum-900);
+}
+[data-klaster='agro'] {
+  --klaster-50: var(--agro-50);
+  --klaster-600: var(--agro-600);
+  --klaster-900: var(--agro-900);
+}
+[data-klaster='medika'] {
+  --klaster-50: var(--medika-50);
+  --klaster-600: var(--medika-600);
+  --klaster-900: var(--medika-900);
+}
+[data-klaster='multidisipliner'] {
+  --klaster-50: var(--multi-50);
+  --klaster-600: var(--brand-navy-900);
+  --klaster-900: var(--multi-900);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Anchor tidak tertutup navbar sticky. */
+:target {
+  scroll-margin-top: calc(81px + var(--space-4));
+}

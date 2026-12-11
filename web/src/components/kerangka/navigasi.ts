@@ -16,3 +16,10 @@ export const NAVIGASI_FOOTER = NAVIGASI.filter((t) => t.href !== '/galeri')
 export function sedangAktif(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
+
+// Halaman berhero foto penuh: navbar berteks putih di atas foto sampai hero lewat.
+const POLA_HERO = [/^\/program\/[^/]+$/]
+
+export function punyaHero(pathname: string) {
+  return POLA_HERO.some((p) => p.test(pathname))
+}

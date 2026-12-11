@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Tombol } from '@/components/dasar/Tombol'
 import { Merek } from './Merek'
-import { NAVIGASI, sedangAktif } from './navigasi'
+import { NAVIGASI, punyaHero, sedangAktif } from './navigasi'
 import styles from './Navbar.module.css'
 
 const BATAS_KACA = 24
@@ -14,14 +14,28 @@ const BATAS_KACA = 24
 export function Navbar({ proposalUrl }: { proposalUrl: string | null }) {
   const pathname = usePathname()
   const menuRef = useRef<HTMLDialogElement>(null)
+  const navRef = useRef<HTMLElement>(null)
   const [tergulir, setTergulir] = useState(false)
+  const [melewatiHero, setMelewatiHero] = useState(false)
+  const adaHero = punyaHero(pathname)
 
   useEffect(() => {
-    const periksa = () => setTergulir(window.scrollY > BATAS_KACA)
+    const periksa = () => {
+      setTergulir(window.scrollY > BATAS_KACA)
+      const hero = document.getElementById('hero')
+      const tinggiNav = navRef.current?.offsetHeight ?? 0
+      setMelewatiHero(!hero || hero.getBoundingClientRect().bottom <= tinggiNav)
+    }
     periksa()
     window.addEventListener('scroll', periksa, { passive: true })
-    return () => window.removeEventListener('scroll', periksa)
-  }, [])
+    window.addEventListener('resize', periksa)
+    return () => {
+      window.removeEventListener('scroll', periksa)
+      window.removeEventListener('resize', periksa)
+    }
+  }, [pathname])
+
+  const diAtasHero = adaHero && !melewatiHero
 
   // Pindah halaman menutup menu HP.
   useEffect(() => {
@@ -32,7 +46,12 @@ export function Navbar({ proposalUrl }: { proposalUrl: string | null }) {
   const tutupMenu = () => menuRef.current?.close()
 
   return (
-    <header className={styles.navbar} data-tergulir={tergulir || undefined}>
+    <header
+      ref={navRef}
+      className={styles.navbar}
+      data-tergulir={tergulir || undefined}
+      data-hero={diAtasHero || undefined}
+    >
       <div className={`wadah ${styles.dalam}`}>
         <Merek />
 
