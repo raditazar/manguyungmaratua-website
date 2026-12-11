@@ -9,9 +9,9 @@ Website tim KKN-PPM UGM Manguyung Maratua 2027: profil Maratua, program kerja da
 | 0. Setup | README | selesai |
 | 1. Discovery | [docs/00-PELAJARAN.md](docs/00-PELAJARAN.md) | selesai |
 | 2. PRD | [docs/PRD.md](docs/PRD.md) | selesai |
-| 3. Design system | [docs/DESIGN.md](docs/DESIGN.md), [design/tokens.css](design/tokens.css), [design/tokens-preview.html](design/tokens-preview.html) | review |
-| 4. UI/UX (Pencil.dev) | design/ | belum |
-| 5. Tech spec | docs/TECH-SPEC.md, docs/CONTRIBUTING.md | belum |
+| 3. Design system | [docs/DESIGN.md](docs/DESIGN.md), [design/tokens.css](design/tokens.css), [design/tokens-preview.html](design/tokens-preview.html) | selesai |
+| 4. UI/UX (pen.dev) | [design/manguyung.pen](design/manguyung.pen), [docs/catatan-landing.md](docs/catatan-landing.md) | selesai (transisi 6 ke 7 di storyboard menyusul) |
+| 5. Tech spec | [docs/TECH-SPEC.md](docs/TECH-SPEC.md), [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | review |
 | 6. Development | web/ | belum |
 | 7. Konten, launch, handover | docs/CONTENT-GUIDE.md, docs/HANDOVER.md | belum |
 

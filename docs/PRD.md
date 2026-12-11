@@ -270,6 +270,7 @@ Tanggal penerjunan dan penarikan bisa bergeser sedikit; jadwal sponsorship menyu
 - Proposal sponsorship boleh diunduh publik.
 - Sponsor mulai dihubungi awal Januari 2027. V1 penuh (dengan 3D) launch sekitar Februari 2027, tidak dibuat versi lite.
 - Teknologi 3D: Three.js langsung (bukan React Three Fiber), modular dan terdokumentasi.
+- Stack (Fase 5, detail di [TECH-SPEC.md](TECH-SPEC.md)): Next.js dan Payload 3 dalam satu aplikasi di Vercel Hobby, database Neon, foto Vercel Blob.
 - Domain: ditunda, tidak dibahas dulu.
 - Landing: ilustrasi lukisan 2.5D + shader (Three.js), tokoh penuntun penyu; ilustrasi AI generatif + kurasi Medkre (lihat DESIGN.md bagian 7).
 - Beranda: storytelling 3D ala Lettra, 7 bab, visual campuran (3D + foto asli + elemen brand), dengan fallback tanpa 3D. Storytelling hanya di Beranda.

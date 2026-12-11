@@ -22,3 +22,15 @@ Ilustrasi `bab2-02-pulau` digambar mengikuti sketsa OSM di atas, jadi atribusi O
 |---|---|---|
 | Poppins | Google Fonts | SIL Open Font License 1.1 |
 | Reikna, Mistical Spring | `[menyusul]` | `[lisensi web belum dikonfirmasi]` |
+
+## Perangkat lunak
+
+Dipakai di aplikasi `web/` (Fase 6). Semua berlisensi open source dan boleh dipakai untuk proyek ini.
+
+| Paket | Lisensi |
+|---|---|
+| Next.js | MIT |
+| Payload | MIT |
+| Three.js | MIT |
+| React | MIT |
+| sharp (pengolah gambar Payload) | Apache 2.0 |
