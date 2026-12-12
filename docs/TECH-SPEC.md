@@ -217,11 +217,16 @@ Berdasarkan `prototype/landing/kamera.html` dan [catatan-landing.md](catatan-lan
 - `scenes/bab1.ts` sampai `bab7.ts`: setiap file mengekspor `buildBab(ctx)` yang menambahkan bidang gambar ke grup bab dan mengembalikan `update(t)` dan `dispose()`.
 - `camera/path.ts`: jalur `CatmullRomCurve3` di antara pose bab. Scroll bergantian antara diam (kamera maju pelan) dan pindah. Transisi melewati benda penghubung (awan, permukaan air, karang, buih, strip laut dan pasir), tanpa fade.
 - `loader/assets.ts`: membaca `manifest.json`, memuat bab aktif dan satu bab berikutnya, memilih 960 atau 1920 lewat lebar layar dan `devicePixelRatio`, dan menampilkan warna dasar bab selama gambar dimuat.
-- `effects/`: gelembung, kaustik, kilau air, cahaya klaster Bab 4, lampu dermaga Bab 7, jejak penyu Bab 6, riak dan bayangan penyu. Semua parameter ada di `config.ts`.
+- `effects/`: gelembung, kaustik, kilau air, cahaya klaster Bab 4, lampu dermaga Bab 7, jejak penyu Bab 6, riak dan bayangan penyu, riak kursor dan sentuhan di air Bab 1 dan 3, kata Bab 3 yang ikut beriak, partikel halus (plankton, gelembung kecil, butir pasir). Semua parameter ada di `config.ts`.
+- Gerak idle (DESIGN.md 7.3, masih usulan): loop render memberi setiap bab dua masukan, kemajuan scroll dan waktu berjalan (detik), sehingga `update` menjadi `update(scroll, waktu)`. Posisi kamera dan bab aktif hanya dihitung dari scroll; waktu hanya dipakai untuk gerak idle.
+  - `camera/napas.ts`: geser dan putar kecil di atas pose dari `path.ts`, plus parallax kursor di desktop. Kamera menyusul target scroll dengan peredaman berbasis waktu (bukan per frame), jadi terasa sama di 60 dan 144 fps.
+  - Gerak benda (melayang, bergoyang, berdenyut) memakai fase acak per benda supaya tidak serentak. Sirip penyu dan ikan terpisah (catatan-landing bagian 9 dan 10) diputar di titik sendi masing-masing; titik putar sirip penyu Bab 1 dan 3 tercatat di catatan-landing bagian 10.
+  - Render dijeda saat `document.visibilityState` bukan `visible`. Di HP, jumlah partikel dikurangi lewat `config.ts`.
 - `Landing.tsx`: komponen client yang memasang canvas setelah teks dan poster tampil (PRD B3), dengan `dynamic(() => import(...), { ssr: false })`.
 
 **Teks dan interaksi:**
 - Semua teks bab dari global Teks Landing dirender sebagai HTML di server (PRD B5) dan ditumpuk di atas canvas.
+- Angka di teks landing (jumlah program per kampung di Bab 2, jumlah anggota per klaster di Bab 4, jumlah program di Bab 5) dihitung dari koleksi Program dan Anggota saat render, tidak diketik di global Teks Landing, supaya tidak basi. Tanggal penerjunan dan penarikan Bab 6 diambil dari global Pengaturan.
 - Kartu Bab 2 (kampung), Bab 3 (masalah), dan Bab 4 (klaster) adalah elemen HTML `<button>` dan dialog non-modal. Bisa difokus dengan Tab, ditutup dengan Escape, tombol Tutup, atau saat scroll lanjut. Target sentuh minimal 44 px.
 - Indikator bab, tombol "Unduh proposal", dan "Lewati cerita" (PRD B8) adalah HTML biasa.
 
@@ -240,7 +245,7 @@ Versi poster: satu gambar per bab (gabungan lapisan), teks yang sama, dan isi ka
 | Muatan awal (HTML, CSS, font, poster bab 1) | di bawah 1 MB di HP |
 | JavaScript landing (Three.js dan kode bab) | di bawah 250 KB gzip, dimuat setelah interaksi pertama siap |
 | Lapisan semua bab dan transisi | sekitar 1,35 MB (960 px) atau 3,7 MB (1920 px), dimuat bertahap |
-| FPS | 60 di laptop, minimal 30 di HP kelas menengah |
+| FPS | 60 di laptop, minimal 30 di HP kelas menengah, termasuk saat gerak idle dan partikel aktif |
 
 ## 10. Analytics
 
