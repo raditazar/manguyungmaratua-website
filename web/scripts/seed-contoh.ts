@@ -139,7 +139,8 @@ async function seed(hapus: boolean) {
         fotoUtama,
         ...(slug === 'sahabat-laut-maratua' ? detail : {}),
       }
-      if (lama) await payload.update({ collection: 'programs', id: lama.id, data, context: context() })
+      if (lama)
+        await payload.update({ collection: 'programs', id: lama.id, data, context: context() })
       else await payload.create({ collection: 'programs', data, context: context() })
     }
   } finally {

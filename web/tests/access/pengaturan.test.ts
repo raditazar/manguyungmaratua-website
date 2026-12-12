@@ -34,7 +34,7 @@ describe('getPengaturan', () => {
       email: null,
       proposalUrl: null,
     })
-    expect(cache).toHaveBeenCalledWith(expect.any(Function), ['pengaturan'], {
+    expect(cache).toHaveBeenCalledWith(expect.any(Function), ['pengaturan', expect.any(String)], {
       tags: ['pengaturan'],
     })
     expect(findGlobal).toHaveBeenCalledWith({ slug: 'pengaturan', depth: 1, overrideAccess: false })
