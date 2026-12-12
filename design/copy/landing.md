@@ -13,7 +13,7 @@ Aturan: kalimat pendek, satu gagasan per layar, tanpa angka yang belum pasti (pa
 ## Pemuat
 
 - Logo tim (bukan ikon).
-- Teks: "Menyiapkan perahu..."
+- Teks: "Menyiapkan perjalanan ke Maratua..." (usulan 12 Des 2026; sebelumnya "Menyiapkan perahu...", padahal perahu baru muncul di Bab 7)
 - Batang muat tipis di bawah teks, tanpa angka persen.
 
 ## Bab 1: Hook
@@ -21,6 +21,7 @@ Aturan: kalimat pendek, satu gagasan per layar, tanpa angka yang belum pasti (pa
 - Judul hero: **Maratua**
 - Kalimat: Satu pulau atol, dua kampung, satu musim KKN bersama warga.
 - Ajakan kecil: "Gulir untuk berlayar"
+- Gerak saat scroll diam: penyu mengayuh sirip depan, laut beriak di bawah kursor atau sentuhan, plankton halus melayang (`docs/DESIGN.md` 7.3). Tidak ada teks tambahan untuk ini.
 
 ## Bab 2: Kenalan Maratua
 
@@ -38,21 +39,21 @@ Aturan: kalimat pendek, satu gagasan per layar, tanpa angka yang belum pasti (pa
 | Nama | Teluk Harapan | Payung-Payung |
 | Letak | Kampung pesisir di sisi laguna | Kampung pesisir di sisi laguna |
 | Kalimat warga | [satu kalimat dari warga, menyusul] | [satu kalimat dari warga, menyusul] |
-| Program | [jumlah] program di kampung ini | [jumlah] program di kampung ini |
+| Program | [jumlah] program di kampung ini (dihitung otomatis dari data Program) | [jumlah] program di kampung ini (dihitung otomatis dari data Program) |
 | Tautan | Lihat di halaman Maratua | Lihat di halaman Maratua |
 
 Pin yang dipilih berwarna oranye. Kartu tertutup lewat tombol "Tutup", tombol Escape, atau saat scroll berlanjut.
 
 ## Bab 3: Laut kami (tantangan dan potensi)
 
-Satu kata per objek, menempel di air. Tiap kata terhubung ke satu program.
+Satu kata per objek, menempel di air dan ikut beriak kecil saat kursor atau jari menyentuh air (tetap terbaca; teks yang sama juga ada di HTML). Tiap kata terhubung ke satu program. Penyu di bab ini mengayuh sirip depan.
 
 | Objek di scene | Kata | Kalimat pendek (muncul saat objek di tengah) | Program |
 |---|---|---|---|
 | Tetes hujan ke tandon | Air | Air bersih masih bergantung pada hujan. | Airlindung Maratua |
 | Botol plastik melayang | Sampah | Sampah dari laut sampai ke pantai kami. | Pilah Bahari |
 | Akar dan pasir tergerus | Pesisir | Garis pantai pelan-pelan bergeser. | Jaga Pesisir |
-| Denyut cahaya di air | Sehat | Layanan kesehatan perlu lebih dekat. | Cekatan |
+| Stetoskop dengan cahaya keemasan berdenyut (`bab3-03d-sehat`) | Sehat | Layanan kesehatan perlu lebih dekat. | Cekatan |
 | Keranjang hasil laut | Usaha | Hasil laut bisa jadi produk kampung. | Ragam Rasa Bahari |
 
 Objek dan kata bisa diketuk. Di bawah kalimat fokus ada teks kecil "Ketuk untuk cerita lengkap". Kartu masalah berisi kata, dua sampai tiga kalimat, program terkait, dan tautan "Lihat program". Isi di bawah ditulis netral dan wajib dicek klaster sebelum terbit `[cek klaster]`.
@@ -69,13 +70,13 @@ Kalimat penutup bab: Semua ini kami kerjakan bersama warga, bukan untuk warga.
 
 ## Bab 4: Siapa kami
 
-- Judul: `[jumlah anggota]` mahasiswa UGM, satu tim
+- Judul: `[jumlah anggota]` mahasiswa UGM, satu tim (angka dihitung otomatis dari data Anggota)
 - Isi: Empat klaster dan satu tim lintas klaster: Saintek, Soshum, Agro, Medika, Multidisipliner.
 - Cahaya klaster: lima, termasuk Multidisipliner (lebih kecil, warna netral). Ketuk cahaya membuka profil singkat dan tautan "Lihat anggota" ke halaman Tim di bagian klaster itu. Program tidak diulang di sini karena dibahas di Bab 5.
 
 | Klaster | Bidang ilmu | Anggota | Fokus kerja (1 kalimat) |
 |---|---|---|---|
-| Saintek | Teknik dan MIPA | [jumlah] anggota | Air bersih, sampah, pesisir, dan penerangan kampung. |
+| Saintek | Teknik dan MIPA | [jumlah] anggota (otomatis) | Air bersih, sampah, pesisir, dan penerangan kampung. |
 | Soshum | Sosial, humaniora, dan ekonomi | [jumlah] anggota | Literasi anak, wisata, dan usaha warga. |
 | Agro | Pertanian, kehutanan, dan perikanan | [jumlah] anggota | Penyu, terumbu karang, dan kebun warga. |
 | Medika | Kesehatan dan gizi | [jumlah] anggota | Pemeriksaan kesehatan, gizi, dan pertolongan pertama. |
@@ -85,7 +86,7 @@ Kalimat penutup bab: Semua ini kami kerjakan bersama warga, bukan untuk warga.
 ## Bab 5: Yang kami kerjakan
 
 - Judul: Program yang kami siapkan
-- Isi: 24 program, dirancang bersama warga Teluk Harapan dan Payung-Payung.
+- Isi: `[jumlah program]` program, dirancang bersama warga Teluk Harapan dan Payung-Payung. Angka dihitung otomatis dari data Program (saat ini 24).
 - Kartu program geser (pakai kartu notched): Airlindung Maratua, Sahabat Laut Maratua, Ragam Rasa Bahari, Cekatan, Manguyung Cup.
 - Panel samping saat kartu diketuk: nama, subjudul, klaster, status, "Lihat detail program".
 - Tautan: "Lihat semua program"
@@ -96,7 +97,7 @@ Kalimat penutup bab: Semua ini kami kerjakan bersama warga, bukan untuk warga.
 - Garis waktu (jejak penyu di pasir):
   - Persiapan: Desember 2026 sampai Juni 2027
   - Penerjunan: 18 Juni 2027
-  - Pelaksanaan: Juni sampai Agustus 2027 `[tanggal penarikan menyusul]`
+  - Pelaksanaan: 18 Juni sampai sekitar 7 Agustus 2027 (tanggal penerjunan dan penarikan diambil dari Pengaturan di admin, jadi cukup diubah di satu tempat)
 - Penanda: "Sekarang di sini" (diisi dari admin)
 - Jurnal terbaru (2 kartu, ditandai "Contoh isi"). Saat V1 belum ada jurnal: "Jurnal dimulai saat KKN, 18 Juni 2027."
 

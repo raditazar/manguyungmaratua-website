@@ -225,6 +225,42 @@ Above the foam line: plain solid bright green background. No sea, no sky, no pla
 The left and right edges must continue seamlessly when placed side by side. Wide 21:9 (or 16:9).
 ```
 
+## 4c. Gambar untuk gerak idle (usulan 12 Desember 2026, belum dikerjakan)
+
+Beranda akan tetap bergerak pelan walau tidak di-scroll: penyu mengayun sirip, ikan berenang, burung melintas (`docs/DESIGN.md` 7.3). Satu gambar utuh hanya bisa digoyang sebagai satu kesatuan, jadi terlihat seperti stiker. Untuk itu beberapa gambar perlu dipecah jadi bagian yang bisa digerakkan sendiri. Daftar dan prioritasnya ada di `docs/catatan-landing.md` bagian 9. Kerjakan setelah keputusannya disetujui.
+
+**Aturan pemotongan (penyu dan ikan).** Bagian dipotong dari gambar yang sudah ada di `lapisan/`, bukan dibuat ulang, supaya gaya dan warnanya tetap sama.
+1. Buka file asli (2688 × 1512) di Photopea atau Photoshop. Jangan ubah ukuran kanvas, jangan menggeser, memutar, atau mengecilkan apa pun.
+2. Duplikat layer sebanyak jumlah bagian. Di setiap salinan, hapus semua kecuali satu bagian.
+3. Simpan setiap bagian sebagai PNG transparan **berukuran kanvas penuh 2688 × 1512**, di posisi aslinya. Dengan begitu tim web tinggal menumpuknya dan semua bagian pas.
+4. Nama file: nama asli ditambah nama bagian (tabel di bawah). Kiri dan kanan menurut layar, bukan menurut penyu.
+
+**Penyu sirip terpisah.** Bab 1 dan Bab 3 sudah diuji-potong lewat kode pada 12 Desember 2026 (hanya dua sirip depan, lihat `docs/catatan-landing.md` bagian 10). Pemotongan manual di bawah dipakai bila hasil kode kurang rapi, atau untuk bab lain. Sirip belakang boleh tetap menempel di badan.
+
+| File asli | Bagian yang dipisah | Nama file |
+|---|---|---|
+| `bab1-06-penyu.png` | Badan (kepala, cangkang, ekor), sirip depan kiri, sirip depan kanan, sirip belakang kiri, sirip belakang kanan | `bab1-06-penyu-badan.png`, `bab1-06-penyu-sirip-depan-kiri.png`, `-sirip-depan-kanan.png`, `-sirip-belakang-kiri.png`, `-sirip-belakang-kanan.png` |
+| `bab3-05-penyu-samping.png` | Badan, lalu hanya sirip yang terlihat (tampak samping biasanya dua atau tiga) | `bab3-05-penyu-samping-badan.png`, `bab3-05-penyu-samping-sirip-....png` (nama sirip seperti baris di atas) |
+
+Cara memotong sirip:
+- Potong di pangkal sirip, sedikit masuk ke bawah tepi cangkang. Pangkal yang agak panjang mencegah celah saat sirip diayun.
+- Di file badan, bagian yang tadinya tertutup sirip (pangkal sirip) diisi dengan Generative Fill, Content-Aware Fill, atau clone, supaya tidak bolong saat sirip bergerak.
+- Catat dalam pesan saat menyerahkan: sirip mana yang di depan badan (menutupi cangkang) dan mana yang di belakang badan.
+- Titik sendi tidak perlu ditandai; tim web mengambilnya dari pangkal potongan.
+
+**Ikan terpisah.** Buka `bab4-04-ikan.png`, pecah kawanan menjadi 4 sampai 6 kelompok kecil (1 sampai 4 ikan per kelompok) tanpa mengubah posisi. Semua ikan harus masuk ke salah satu kelompok. Simpan sebagai `bab4-04-ikan-1.png` sampai `bab4-04-ikan-6.png`, masing-masing kanvas penuh.
+
+**Burung Bab 1 (gambar baru).** Prompt dasar (bagian 3), lalu tambahan prompt di bawah. Lampirkan gambar induk Bab 1 (atau `bab1-01-langit.png`) sebagai acuan kuas.
+
+```
+Create ONLY three small seabirds side by side in one row with wide empty space between them: exactly the same bird three times, the same size, in three wing positions from left to right: wings raised up, wings level, wings pushed down.
+Simple soft painterly shapes, white body with soft grey wing tips, seen from below and slightly from the side, flying to the right.
+No sky, no clouds, no sea, no shadow.
+Plain solid bright green background, wide 16:9.
+```
+
+Hapus latar seperti gambar lain (latar hijau karena burung putih), simpan sebagai `bab1-07-burung.png` dengan ketiga pose dalam satu file. Tim web yang memotong ketiga pose dan menganimasikannya.
+
 ## 5. Gambar poster (versi tanpa animasi)
 
 Untuk HP lemah dan koneksi lambat, setiap bab juga perlu **satu gambar utuh**: tumpuk semua lapisan bab itu di Canva/Photoshop sesuai contoh di pen.dev, lalu simpan.
