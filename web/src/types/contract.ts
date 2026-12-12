@@ -66,3 +66,59 @@ export interface Gambar {
   keterangan: string | null
   ukuran: Partial<Record<'hp' | 'desktop' | 'og', UkuranGambar>>
 }
+
+export type TabJaga = 'alam' | 'masyarakat' | 'ekonomi'
+export type KunciKampung = 'telukHarapan' | 'payungPayung'
+
+export interface FotoGaleri {
+  foto: Gambar
+  keterangan: string | null
+}
+
+export interface PoinProfil {
+  judul: string
+  isi: string
+}
+
+export interface KartuJaga {
+  tab: TabJaga
+  judul: string
+  isi: string
+  foto: Gambar | null
+  program: { slug: string; nama: string } | null
+}
+
+export interface BlokKampung {
+  ringkasan: string | null
+  foto: Gambar | null
+  kalimatWarga: string | null
+  pin: { x: number; y: number }
+}
+
+export interface LangkahPerjalanan {
+  judul: string
+  isi: string
+}
+
+export interface HalamanMaratua {
+  fotoHero: Gambar | null
+  kartuHero: { judul: string; isi: string; foto: Gambar | null }
+  galeri: FotoGaleri[]
+  profil: PoinProfil[]
+  fotoProfil: Gambar | null
+  jaga: KartuJaga[]
+  kampung: Record<KunciKampung, BlokKampung>
+  caraKeSana: { dariBerau: LangkahPerjalanan[]; dariLuar: LangkahPerjalanan[] }
+  contoh: boolean
+}
+
+export const URUTAN_TAB_JAGA: readonly TabJaga[] = ['alam', 'masyarakat', 'ekonomi']
+export const LABEL_TAB_JAGA: Record<TabJaga, string> = {
+  alam: 'Alam',
+  masyarakat: 'Masyarakat',
+  ekonomi: 'Ekonomi',
+}
+export const KAMPUNG_DARI_KUNCI: Record<KunciKampung, Kampung> = {
+  telukHarapan: 'teluk-harapan',
+  payungPayung: 'payung-payung',
+}
