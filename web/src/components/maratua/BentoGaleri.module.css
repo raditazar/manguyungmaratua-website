@@ -54,10 +54,11 @@
   position: absolute;
   inset: auto 0 0;
   padding: var(--space-10) var(--space-4) var(--space-4);
+  /* Gradasi sudah 85% di baris teks, supaya keterangan putih tetap AA di atas foto yang terang. */
   background: linear-gradient(
     to bottom,
     transparent,
-    color-mix(in srgb, var(--brand-navy-950) 85%, transparent)
+    color-mix(in srgb, var(--brand-navy-950) 85%, transparent) var(--space-10)
   );
   color: var(--white);
   font-size: var(--text-sm);
