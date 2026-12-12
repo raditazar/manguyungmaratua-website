@@ -50,37 +50,39 @@ export function PetaKampung({
   return (
     <div className={styles.wadah} ref={wadah}>
       <div className={styles.peta}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- ilustrasi statis, ukuran tetap */}
-        <img
-          className={styles.gambar}
-          src="/maratua/peta-atol.webp"
-          width={1240}
-          height={1122}
-          alt="Lukisan atol Maratua dari udara: pulau berbentuk cincin dengan laguna di tengahnya. Teluk Harapan di sisi barat, Payung-Payung di sisi selatan."
-          loading="lazy"
-          decoding="async"
-        />
-        {URUTAN.map((k) => {
-          const aktif = k === terpilih
-          return (
-            <button
-              key={k}
-              ref={(el) => {
-                if (el) pin.current.set(k, el)
-              }}
-              type="button"
-              className={styles.pin}
-              style={{ left: `${kampung[k].pin.x}%`, top: `${kampung[k].pin.y}%` }}
-              aria-expanded={aktif}
-              aria-controls={aktif ? idKartu : undefined}
-              data-aktif={aktif || undefined}
-              onClick={() => setTerpilih(aktif ? null : k)}
-            >
-              <span className={styles.titik} aria-hidden="true" />
-              <span className={styles.label}>{LABEL_KAMPUNG[KAMPUNG_DARI_KUNCI[k]]}</span>
-            </button>
-          )
-        })}
+        <div className={styles.kanvas}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ilustrasi statis, ukuran tetap */}
+          <img
+            className={styles.gambar}
+            src="/maratua/peta-atol.webp"
+            width={1240}
+            height={1122}
+            alt="Lukisan atol Maratua dari udara: pulau berbentuk cincin dengan laguna di tengahnya. Teluk Harapan di sisi barat, Payung-Payung di sisi selatan."
+            loading="lazy"
+            decoding="async"
+          />
+          {URUTAN.map((k) => {
+            const aktif = k === terpilih
+            return (
+              <button
+                key={k}
+                ref={(el) => {
+                  if (el) pin.current.set(k, el)
+                }}
+                type="button"
+                className={styles.pin}
+                style={{ left: `${kampung[k].pin.x}%`, top: `${kampung[k].pin.y}%` }}
+                aria-expanded={aktif}
+                aria-controls={aktif ? idKartu : undefined}
+                data-aktif={aktif || undefined}
+                onClick={() => setTerpilih(aktif ? null : k)}
+              >
+                <span className={styles.titik} aria-hidden="true" />
+                <span className={styles.label}>{LABEL_KAMPUNG[KAMPUNG_DARI_KUNCI[k]]}</span>
+              </button>
+            )
+          })}
+        </div>
         <p className={styles.catatan}>Ilustrasi, bukan skala. Ketuk titik untuk melihat program.</p>
 
         {blok && terpilih && (

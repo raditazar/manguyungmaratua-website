@@ -11,6 +11,11 @@
   background: var(--brand-teal-800);
 }
 
+/* Pin memakai persen dari gambar, jadi kanvasnya hanya berisi gambar, bukan kartu info di HP. */
+.kanvas {
+  position: relative;
+}
+
 .gambar {
   display: block;
   width: 100%;
@@ -153,8 +158,9 @@
 }
 
 .atribusi a {
-  display: inline-block;
-  padding-block: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--brand-teal-800);
 }
 
@@ -172,7 +178,7 @@
   .catatan {
     position: static;
     order: 0;
-    margin: calc(-1 * var(--space-10)) var(--space-3) var(--space-3);
+    margin: var(--space-3);
     align-self: flex-start;
   }
 }

@@ -22,22 +22,27 @@
   object-fit: cover;
 }
 
-/* Gradasi navy (pen.dev #1F1F4D, 0 ke 90% di 55%): teks putih tetap AA di atas langit yang terang. */
+/*
+ * Gradasi navy (pen.dev #1F1F4D ke 90%). Gradasi mencapai 90% tepat di batas atas teks,
+ * bukan di persen tinggi blok, supaya judul putih tetap AA walau foto hero berlangit terang.
+ */
 .isiHero {
+  --tanjakan: 14rem;
+
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  padding: var(--space-24) var(--space-5) var(--space-5);
+  padding: var(--tanjakan) var(--space-5) var(--space-5);
   background: linear-gradient(
     to bottom,
-    transparent,
+    transparent calc(var(--tanjakan) * 0.4),
     color-mix(
         in srgb,
         color-mix(in srgb, var(--brand-navy-900) 50%, var(--brand-navy-950)) 90%,
         transparent
       )
-      55%
+      var(--tanjakan)
   );
   color: rgb(255 255 255 / 0.9);
 }
@@ -250,8 +255,10 @@
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
+    --tanjakan: 12.5rem;
+
     gap: var(--space-12);
-    padding: 12.5rem var(--space-12) var(--space-12);
+    padding: var(--tanjakan) var(--space-12) var(--space-12);
   }
 
   .kartuHero {
