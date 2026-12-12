@@ -215,7 +215,7 @@ Kesimpulan teknis: dunia Lettra sebagian besar adalah **bidang bergambar lukisan
 | Bab | Tempat | Penyu | Kamera | Tipografi | Warna dominan |
 |---|---|---|---|---|---|
 | Pemuat | Layar krem polos, logo tim (bukan ikon) | – | – | "Menyiapkan perahu..." | Krem |
-| 1. Hook | Langit cerah di atas laut, matahari, burung | Muncul di kejauhan, di permukaan air | Diam, lalu turun perlahan | "Maratua" ukuran hero + satu kalimat pemancing | Biru langit |
+| 1. Hook | Langit cerah di atas laut, matahari (tanpa burung, diputuskan 12 Des 2026) | Muncul di kejauhan, di permukaan air | Diam, lalu turun perlahan | "Maratua" ukuran hero + satu kalimat pemancing | Biru langit |
 | 2. Kenalan Maratua | Atol dari udara: laut toska, pulau, dua kampung | Berenang di laguna | Melayang di atas pulau | Nama Teluk Harapan dan Payung-Payung di samping pin (setara) | Toska |
 | 3. Tantangan dan potensi | Menembus permukaan, bawah laut: terumbu, ikan, sampah kecil yang melayang | Menyelam, melewati tiap objek | Turun ke bawah air | Satu kata per objek, menempel di air (beriak) | Biru dalam |
 | 4. Siapa kami | Terumbu dengan empat cahaya warna klaster | Berenang di antara cahaya | Bergerak horizontal | "[jumlah anggota] mahasiswa UGM, satu tim" (angka diisi setelah data tim pasti) | Biru + warna klaster |
@@ -260,22 +260,37 @@ Gerak idle disusun dalam tiga lapisan:
 | Lapisan | Isi | Butuh aset baru | Status |
 |---|---|---|---|
 | A. Kamera bernapas | Kamera bergeser dan berputar sangat sedikit dengan siklus 8–12 detik. Kamera menyusul scroll dengan perlambatan (tidak berhenti mendadak). Di desktop ada parallax kecil mengikuti kursor | Tidak | Usulan |
-| B. Gerak per lapisan | Setiap bab punya benda yang bergerak sendiri (daftar di `catatan-landing.md` bagian 3) | Sebagian besar tidak; penyu, ikan, dan burung lebih hidup dengan aset baru | Usulan |
-| C. Riak kursor | Air di Bab 1 dan Bab 3 beriak di bawah kursor, seperti kolam Lettra. HP: riak saat layar disentuh. Kata Bab 3 ikut beriak kecil | Tidak | Disarankan masuk bersama A dan B (12 Des 2026): dampaknya paling besar untuk biaya kecil |
+| B. Gerak per lapisan | Setiap bab punya benda yang bergerak sendiri (daftar di `catatan-landing.md` bagian 3) | Tidak; penyu dan ikan dipotong dari gambar yang ada | Bab 1–3 diuji di prototipe (12 Des 2026) |
+| C. Riak kursor | Air di Bab 1 dan Bab 3 beriak di bawah kursor, seperti kolam Lettra. HP: riak saat layar disentuh. Kata Bab 3 ikut beriak kecil | Tidak | Bab 1 dan 3 diuji di prototipe (12 Des 2026) |
 
 **Aturan gerak idle** (angka awal, disetel saat uji prototipe):
 - Pergeseran kamera di layar maksimal sekitar 1% lebar layar, putaran maksimal sekitar 0,3°.
 - Benda melayang naik-turun 0,5–1% tinggi layar dengan siklus 4–7 detik, dan miring maksimal sekitar 2°.
 - Setiap benda punya siklus dan titik mulai sendiri, jadi tidak ada dua benda yang bergerak serentak.
 - Awan dan ikan bergeser menyamping pelan, lalu berulang tanpa sambungan yang terlihat.
-- Sirip depan penyu Bab 1 dan Bab 3 berputar di pangkalnya, sekitar 12–18° untuk sirip dekat dan 70% sudut itu untuk sirip jauh, satu kayuhan setiap 2,5–3 detik. Kayuhan turun sedikit lebih cepat daripada naik. Uji: `prototype/landing/sirip.html`.
+- Sirip depan penyu Bab 1 dan Bab 3 berputar di pangkalnya, sekitar 12–18° untuk sirip dekat dan 70% sudut itu untuk sirip jauh, satu kayuhan setiap 2,5–3 detik. Kayuhan turun sedikit lebih cepat daripada naik. Uji: Bab 1 dan 3 di `prototype/landing/kamera.html`.
 - Partikel kecil (plankton dan gelembung halus di Bab 1 dan 3, butir pasir di transisi 6 ke 7) bergerak terus supaya layar tidak pernah benar-benar diam, seperti daun jatuh di Lettra. Ukurannya kecil dan jumlahnya dikurangi di HP.
 - Teks HTML tidak ikut bergoyang. Pengecualian hanya kata Bab 3 yang menempel di air (7.2), dengan riak yang sangat kecil dan tetap terbaca.
 - Semua angka gerak idle ada di `config.ts` scene (TECH-SPEC bagian 9), bukan di token CSS.
 - `prefers-reduced-motion` tetap memakai poster, jadi gerak idle tidak pernah tampil di sana.
 - Render dijeda saat tab tidak terlihat. Di HP, jumlah partikel (gelembung, kilau) dikurangi.
 
-**Urutan kerja yang diusulkan:** A, B, dan C untuk Bab 1–3 di `kamera.html` lebih dulu, dinilai bersama pemilik proyek, lalu angka final dicatat di bagian ini. Sirip penyu terpisah Bab 1 dan 3 sudah tersedia (uji potong 12 Des 2026).
+**Urutan kerja:** A, B, dan C untuk Bab 1–3 sudah dipasang di `prototype/landing/kamera.html` (12 Des 2026), lalu dinilai bersama pemilik proyek di laptop dan HP asli. Angka final dicatat di bagian ini; Bab 4–7 menyusul setelahnya.
+
+**Angka di prototipe** (objek `IDLE` di `kamera.html`, bisa diubah lewat console: `IDLE.sirip.sudut = 12`):
+
+| Gerak | Angka sekarang |
+|---|---|
+| Kamera menyusul scroll | peredaman 9 per detik |
+| Kamera bernapas | geser 0,6% lebar pandang, putar 0,3°, siklus 9, 11, dan 10 detik |
+| Parallax kursor | 1,2% lebar pandang |
+| Benda melayang | 0,6–1,2% tinggi pandang, siklus 4–7 detik, miring 2° |
+| Awan | geser 2% lebar pandang, siklus 46 detik |
+| Sirip penyu | 15°, sirip jauh 70%, satu kayuhan 2,8 detik |
+| Partikel (laptop / HP) | kilau 140 / 70, plankton 180 / 90, gelembung 45 / 22 |
+| Riak | maksimal 8 riak, umur 1,6 detik, kekuatan 1,8% layar, menyebar 0,32 layar per detik |
+
+Catatan uji: riak ikut menggeser penyu Bab 1 karena seluruh gambar layar digeser. Pada kekuatan sekarang tidak terlihat; bila riak dibesarkan, penyu perlu dirender setelah riak.
 
 **Yang tidak diambil dari Lettra:** adegan 3D penuh (ruangan dengan monitor di akhir rekaman). Itu keluar dari gaya ilustrasi berlapis dan terlalu berat untuk HP di sinyal pulau. Aset yang perlu disiapkan dari luar dicatat di `catatan-landing.md` bagian 9.
 

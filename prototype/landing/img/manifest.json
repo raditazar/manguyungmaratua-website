@@ -36,6 +36,33 @@
    ],
    "alpha": false
   },
+  "bab1-06-penyu-badan": {
+   "box": [
+    589,
+    421,
+    1551,
+    669
+   ],
+   "alpha": true
+  },
+  "bab1-06-penyu-sirip-depan-dekat": {
+   "box": [
+    1013,
+    795,
+    453,
+    531
+   ],
+   "alpha": true
+  },
+  "bab1-06-penyu-sirip-depan-jauh": {
+   "box": [
+    842,
+    761,
+    167,
+    397
+   ],
+   "alpha": true
+  },
   "bab1-06-penyu": {
    "box": [
     589,
@@ -132,6 +159,33 @@
     275,
     1231,
     965
+   ],
+   "alpha": true
+  },
+  "bab3-05-penyu-samping-badan": {
+   "box": [
+    484,
+    355,
+    1654,
+    715
+   ],
+   "alpha": true
+  },
+  "bab3-05-penyu-samping-sirip-depan-dekat": {
+   "box": [
+    1203,
+    766,
+    473,
+    548
+   ],
+   "alpha": true
+  },
+  "bab3-05-penyu-samping-sirip-depan-jauh": {
+   "box": [
+    1693,
+    735,
+    167,
+    408
    ],
    "alpha": true
   },

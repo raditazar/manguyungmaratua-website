@@ -227,7 +227,7 @@ The left and right edges must continue seamlessly when placed side by side. Wide
 
 ## 4c. Gambar untuk gerak idle (usulan 12 Desember 2026, belum dikerjakan)
 
-Beranda akan tetap bergerak pelan walau tidak di-scroll: penyu mengayun sirip, ikan berenang, burung melintas (`docs/DESIGN.md` 7.3). Satu gambar utuh hanya bisa digoyang sebagai satu kesatuan, jadi terlihat seperti stiker. Untuk itu beberapa gambar perlu dipecah jadi bagian yang bisa digerakkan sendiri. Daftar dan prioritasnya ada di `docs/catatan-landing.md` bagian 9. Kerjakan setelah keputusannya disetujui.
+Beranda akan tetap bergerak pelan walau tidak di-scroll: penyu mengayun sirip, ikan berenang (`docs/DESIGN.md` 7.3). Satu gambar utuh hanya bisa digoyang sebagai satu kesatuan, jadi terlihat seperti stiker. Untuk itu beberapa gambar perlu dipecah jadi bagian yang bisa digerakkan sendiri. Daftar dan prioritasnya ada di `docs/catatan-landing.md` bagian 9. Kerjakan setelah keputusannya disetujui.
 
 **Aturan pemotongan (penyu dan ikan).** Bagian dipotong dari gambar yang sudah ada di `lapisan/`, bukan dibuat ulang, supaya gaya dan warnanya tetap sama.
 1. Buka file asli (2688 × 1512) di Photopea atau Photoshop. Jangan ubah ukuran kanvas, jangan menggeser, memutar, atau mengecilkan apa pun.
@@ -250,16 +250,7 @@ Cara memotong sirip:
 
 **Ikan terpisah.** Buka `bab4-04-ikan.png`, pecah kawanan menjadi 4 sampai 6 kelompok kecil (1 sampai 4 ikan per kelompok) tanpa mengubah posisi. Semua ikan harus masuk ke salah satu kelompok. Simpan sebagai `bab4-04-ikan-1.png` sampai `bab4-04-ikan-6.png`, masing-masing kanvas penuh.
 
-**Burung Bab 1 (gambar baru).** Prompt dasar (bagian 3), lalu tambahan prompt di bawah. Lampirkan gambar induk Bab 1 (atau `bab1-01-langit.png`) sebagai acuan kuas.
-
-```
-Create ONLY three small seabirds side by side in one row with wide empty space between them: exactly the same bird three times, the same size, in three wing positions from left to right: wings raised up, wings level, wings pushed down.
-Simple soft painterly shapes, white body with soft grey wing tips, seen from below and slightly from the side, flying to the right.
-No sky, no clouds, no sea, no shadow.
-Plain solid bright green background, wide 16:9.
-```
-
-Hapus latar seperti gambar lain (latar hijau karena burung putih), simpan sebagai `bab1-07-burung.png` dengan ketiga pose dalam satu file. Tim web yang memotong ketiga pose dan menganimasikannya.
+Burung Bab 1 tidak dipakai (diputuskan 12 Desember 2026), jadi tidak ada gambar baru yang perlu dibuat untuk gerak idle.
 
 ## 5. Gambar poster (versi tanpa animasi)
 

@@ -9,7 +9,7 @@
   :root { --navy: #2E2E66; --orange: #FEB135; }
   html, body { margin: 0; background: #000; font-family: Poppins, system-ui, sans-serif; color: #fff; }
   #track { height: 900vh; }
-  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: pan-y; }
   #flash { position: fixed; inset: 0; pointer-events: none; opacity: 0;
     background: radial-gradient(ellipse at 50% 40%, #E9FFFB 0%, #7FE3D6 45%, #1F7FA0 100%); }
   .teks { position: fixed; left: 6vw; top: 14vh; max-width: min(520px, 86vw); opacity: 0; pointer-events: none; }
@@ -19,7 +19,7 @@
   h1 { font-size: clamp(48px, 9vw, 120px); }
   h2 { font-size: clamp(28px, 4.2vw, 56px); }
   p { margin: 0; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; }
-  .bubble { position: fixed; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.1); pointer-events: none; opacity: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #proposal { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--orange);
     color: var(--navy); font-weight: 600; padding: 14px 24px; border-radius: 999px; text-decoration: none; }
   #info { position: fixed; right: 10px; top: 10px; font: 12px/1.4 ui-monospace, monospace; background: rgba(0,0,0,.6); padding: 6px 8px; border-radius: 6px; }
@@ -32,7 +32,8 @@
 <div id="flash"></div>
 <div class="teks" id="t0"><h1>Maratua</h1><p>Satu pulau atol, dua kampung, satu musim KKN bersama warga.</p></div>
 <div class="teks" id="t1"><h2>Atol di ujung timur Kalimantan</h2><p>Maratua ada di Kabupaten Berau, Kalimantan Timur. Teluk Harapan dan Payung-Payung ada di sisi laguna.</p></div>
-<div class="teks" id="t2"><h2>Laut kami</h2><p>Air, sampah, pesisir, kesehatan, usaha. Semua ini kami kerjakan bersama warga.</p></div>
+<div class="teks" id="t2"><h2>Laut kami</h2><p>Air, sampah, pesisir, kesehatan, usaha. Semua ini kami kerjakan bersama warga.</p>
+  <ul class="sr-only"><li>Air</li><li>Sampah</li><li>Pesisir</li><li>Sehat</li><li>Usaha</li></ul></div>
 <a id="proposal" href="#">Unduh proposal</a>
 <div id="info"></div>
 <script type="module">
@@ -44,31 +45,53 @@ const [SW, SH] = M.scene;
 const potret = () => innerHeight > innerWidth;
 const aspect = () => innerWidth / innerHeight;
 const dir = Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio > 1400 ? 1920 : 960;
+const D = THREE.MathUtils.degToRad;
+const DUA_PI = Math.PI * 2;
 
-/* z = jarak dari kamera bab (makin kecil makin dekat). d = [x, y, lebar] di bingkai 16:9; m = posisi HP dalam pecahan layar. */
+/* Gerak idle (docs/DESIGN.md 7.3). ?diam mematikan semuanya untuk uji, sama seperti prefers-reduced-motion. */
+const DIAM = new URLSearchParams(location.search).has('diam') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HP = innerWidth < 768 || (navigator.deviceMemory || 8) < 4;
+
+/* Semua angka gerak idle di satu tempat. Satuan: detik, derajat, atau pecahan lebar/tinggi pandang pada kedalaman benda. */
+const IDLE = {
+  susulScroll: 9,
+  napas: { geser: 0.006, putar: 0.3, siklus: [9, 11, 10] },
+  parallax: 0.012,
+  melayang: { tinggi: [0.006, 0.012], siklus: [4, 7], miring: 2 },
+  awan: { geser: 0.02, siklus: 46 },
+  sirip: { sudut: 15, jauh: 0.7, kayuh: 2.8 },
+  kilau: HP ? 70 : 140,
+  plankton: HP ? 90 : 180,
+  gelembung: HP ? 22 : 45,
+  riak: { maks: 8, umur: 1.6, kuat: 0.018, cepat: 0.32 },
+};
+
+/* z = jarak dari kamera bab (makin kecil makin dekat). d = [x, y, lebar] di bingkai 16:9; m = posisi HP dalam pecahan layar.
+   gerak: awan (geser kiri-kanan), melayang, penyu (melayang + sirip), putar (berenang di tempat). sirip: titik putar di kanvas 2688 x 1512. */
 const BAB = [
   { lap: [
-    { n: 'bab1-02-awan', z: 70 },
+    { n: 'bab1-02-awan', z: 70, gerak: 'awan' },
     { n: 'bab1-03-pulau-jauh', z: 45, d: [.25, .43, .5] },
-    { n: 'bab1-04-laut', z: 30, d: [0, .45, 1] },
-    { n: 'bab1-06-penyu', z: 14, d: [.55, .68, .16], m: [.25, .66, .55] } ] },
+    { n: 'bab1-04-laut', z: 30, d: [0, .45, 1], laut: true },
+    { n: 'bab1-06-penyu', z: 14, d: [.55, .68, .16], m: [.25, .66, .55], gerak: 'penyu',
+      sirip: { dekat: [1130, 849], jauh: [937, 777], arah: 1 } } ] },
   { lap: [
     { n: 'bab2-02-pulau', z: 40 },
-    { n: 'bab2-06-penyu-atas', z: 39, d: [.62, .55, .1], m: [.6, .7, .3] },
-    { n: 'bab2-05-awan-dekat', z: 16 } ] },
+    { n: 'bab2-06-penyu-atas', z: 39, d: [.62, .55, .1], m: [.6, .7, .3], gerak: 'putar' },
+    { n: 'bab2-05-awan-dekat', z: 16, gerak: 'awan' } ] },
   { lap: [
     { n: 'bab3-02-terumbu-jauh', z: 45 },
-    { n: 'bab3-03a-air', z: 26, d: [.04, .25, .13], m: [.05, .3, .36] },
-    { n: 'bab3-03b-sampah', z: 22, d: [.22, .42, .15], m: [.5, .31, .44] },
-    { n: 'bab3-03c-pesisir', z: 30, d: [.42, .22, .12], m: [.62, .47, .3] },
-    { n: 'bab3-03d-sehat', z: 24, d: [.6, .45, .16], m: [.04, .5, .48] },
-    { n: 'bab3-03e-usaha', z: 28, d: [.8, .22, .15], m: [.55, .61, .38] },
-    { n: 'bab3-05-penyu-samping', z: 18, d: [.3, .62, .2], m: [.04, .72, .48], putar: 10 } ] },
+    { n: 'bab3-03a-air', z: 26, d: [.04, .25, .13], m: [.05, .3, .36], gerak: 'melayang', kata: 'Air' },
+    { n: 'bab3-03b-sampah', z: 22, d: [.22, .42, .15], m: [.5, .31, .44], gerak: 'melayang', kata: 'Sampah' },
+    { n: 'bab3-03c-pesisir', z: 30, d: [.42, .22, .12], m: [.62, .47, .3], gerak: 'melayang', kata: 'Pesisir' },
+    { n: 'bab3-03d-sehat', z: 24, d: [.6, .45, .16], m: [.04, .5, .48], gerak: 'melayang', kata: 'Sehat' },
+    { n: 'bab3-03e-usaha', z: 28, d: [.8, .22, .15], m: [.55, .61, .38], gerak: 'melayang', kata: 'Usaha' },
+    { n: 'bab3-05-penyu-samping', z: 18, d: [.3, .62, .2], m: [.04, .72, .48], putar: 10, gerak: 'penyu',
+      sirip: { dekat: [1550, 847], jauh: [1790, 767], arah: -1 } } ] },
 ];
 
 /* Pose kamera per bab di dunia. Bab 2 melihat lurus ke bawah; permukaan laut Bab 2 ada di y = 400 - 40 = 360. */
 const q = (x, y = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, 'YXZ'));
-const D = THREE.MathUtils.degToRad;
 const POSE = [
   { p: new THREE.Vector3(0, 0, 0), r: q(0) },
   { p: new THREE.Vector3(0, 400, -300), r: q(D(-90)) },
@@ -102,10 +125,41 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(FOV, aspect(), 0.1, 2000);
+scene.add(cam);
 const loader = new THREE.TextureLoader();
-let bytes = 0;
+await document.fonts.load('600 96px Poppins');
 
-function planeFor(l, img) {
+let acak = 7;
+const rnd = () => (acak = (acak * 16807) % 2147483647) / 2147483647;
+const antara = ([a, b]) => a + (b - a) * rnd();
+
+function bidang(n, w, h, urutan) {
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  mesh.renderOrder = urutan;
+  loader.load(`img/${dir}/${n}.webp`, t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; mat.map = t; mat.opacity = 1; mat.needsUpdate = true;
+  });
+  return mesh;
+}
+
+/* Kata Bab 3 digambar ke tekstur supaya ikut beriak bersama air. Teks yang sama ada di HTML (.sr-only). */
+function kata(teks, tinggi, urutan) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), fs = 96;
+  g.font = `600 ${fs}px Poppins`;
+  c.width = Math.ceil(g.measureText(teks).width) + 56; c.height = fs + 56;
+  g.font = `600 ${fs}px Poppins`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(4, 30, 50, .8)'; g.shadowBlur = 20; g.fillStyle = '#fff';
+  g.fillText(teks, c.width / 2, c.height / 2 + 4);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(tinggi * c.width / c.height, tinggi),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.renderOrder = urutan;
+  return m;
+}
+
+const benda = [];
+function planeFor(l) {
   const box = M.layers[l.n].box, ratio = box[3] / box[2];
   const vh = 2 * l.z * TAN, vw = vh * aspect();
   let w, cx, cy;
@@ -122,18 +176,42 @@ function planeFor(l, img) {
     w = fw * FW; const h = w * ratio;
     cx = -FW / 2 + fx * FW + w / 2; cy = FH / 2 - fy * FH - h / 2;
   }
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide });
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w * ratio), mat);
-  mesh.position.set(cx, cy, -l.z);
-  if (l.putar) mesh.rotation.z = -D(l.putar);
-  mesh.renderOrder = -l.z;
-  mat.opacity = 0;
-  loader.load(`img/${dir}/${l.n}.webp`, t => {
-    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; mat.map = t; mat.opacity = 1; mat.needsUpdate = true;
-    const e = performance.getEntriesByName(new URL(`img/${dir}/${l.n}.webp`, location.href).href)[0];
-    bytes += e ? (e.encodedBodySize || 0) : 0;
+  const h = w * ratio;
+  let obj;
+  if (l.sirip) {
+    /* Penyu bersirip: badan dan dua sirip depan (catatan-landing bagian 10). Posisi tiap potongan dari kotaknya di manifest. */
+    obj = new THREE.Group();
+    const s = w / box[2], ox = box[0] + box[2] / 2, oy = box[1] + box[3] / 2;
+    const tambah = (bagian, urutan, titik) => {
+      const n = `${l.n}-${bagian}`, b = M.layers[n].box;
+      const x = (b[0] + b[2] / 2 - ox) * s, y = -(b[1] + b[3] / 2 - oy) * s;
+      const m = bidang(n, b[2] * s, b[3] * s, urutan);
+      if (!titik) { m.position.set(x, y, 0); obj.add(m); return m; }
+      const sendi = new THREE.Group();
+      sendi.position.set((titik[0] - ox) * s, -(titik[1] - oy) * s, 0);
+      m.position.set(x - sendi.position.x, y - sendi.position.y, 0);
+      sendi.add(m); obj.add(sendi); return sendi;
+    };
+    obj.userData.jauh = tambah('sirip-depan-jauh', -l.z - .02, l.sirip.jauh);
+    tambah('badan', -l.z, null);
+    obj.userData.dekat = tambah('sirip-depan-dekat', -l.z + .02, l.sirip.dekat);
+  } else {
+    obj = bidang(l.n, w, h, -l.z);
+  }
+  obj.position.set(cx, cy, -l.z);
+  if (l.putar) obj.rotation.z = -D(l.putar);
+  if (l.kata) {
+    const tk = vh * (potret() ? .035 : .05);
+    const k = kata(l.kata, tk, 5 - l.z / 100);   /* kata selalu di atas benda mana pun */
+    k.position.set(0, -h / 2 - tk * .45, .3);
+    obj.add(k);
+  }
+  Object.assign(obj.userData, {
+    l, h, vh, vw, base: obj.position.clone(), rot: obj.rotation.z,
+    fase: rnd() * DUA_PI, siklus: antara(IDLE.melayang.siklus), tinggi: antara(IDLE.melayang.tinggi),
   });
-  return mesh;
+  if (l.gerak) benda.push(obj);
+  return obj;
 }
 
 const groups = BAB.map((b, i) => {
@@ -146,12 +224,98 @@ const groups = BAB.map((b, i) => {
   g.position.copy(POSE[i].p); g.quaternion.copy(POSE[i].r);
   scene.add(g); return g;
 });
+const lautBab1 = groups[0].children.find(o => o.userData.l?.laut);
+
+/* Partikel: kilau matahari Bab 1, plankton dan gelembung Bab 3, gelembung saat menembus permukaan. Satu draw call per jenis. */
+const uWaktu = { value: 0 };
+const VERT_PARTIKEL = `
+  uniform float uWaktu, uPx, uNaik;
+  attribute float aFase, aCepat, aUkuran, aH;
+  varying float vA;
+  void main() {
+    vec3 p = position;
+    p.y = mod(p.y + aH + uWaktu * aCepat * uNaik, 2.0 * aH) - aH;
+    p.x += sin(uWaktu * 0.6 + aFase * 6.2831) * aH * 0.03;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    gl_PointSize = aUkuran * uPx;
+    vA = 0.65 + 0.35 * sin(uWaktu * 1.3 + aFase * 6.2831);
+  }`;
+const FRAG_PARTIKEL = `
+  uniform float uOpasitas, uCincin; uniform vec3 uWarna;
+  varying float vA;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float a = uCincin > 0.5 ? smoothstep(0.5, 0.42, d) * (0.25 + 0.75 * smoothstep(0.28, 0.44, d)) : smoothstep(0.5, 0.0, d);
+    gl_FragColor = vec4(uWarna, a * vA * uOpasitas);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }`;
+function awanPartikel(n, { z, lebar = 1.15, cincin, ukuran, cepat, warna, opasitas, urutan }) {
+  const pos = [], fase = [], cp = [], uk = [], hh = [];
+  for (let i = 0; i < n; i++) {
+    const zz = -antara(z), vh = -2 * zz * TAN, vw = vh * Math.max(aspect(), 1);
+    pos.push((rnd() - .5) * vw * lebar, (rnd() - .5) * vh * 1.1, zz);
+    fase.push(rnd()); cp.push(antara(cepat) * vh); uk.push(antara(ukuran)); hh.push(vh * .6);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aFase', new THREE.Float32BufferAttribute(fase, 1));
+  g.setAttribute('aCepat', new THREE.Float32BufferAttribute(cp, 1));
+  g.setAttribute('aUkuran', new THREE.Float32BufferAttribute(uk, 1));
+  g.setAttribute('aH', new THREE.Float32BufferAttribute(hh, 1));
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: VERT_PARTIKEL, fragmentShader: FRAG_PARTIKEL, transparent: true, depthWrite: false,
+    uniforms: { uWaktu, uPx: { value: renderer.getPixelRatio() }, uNaik: { value: 1 },
+      uOpasitas: { value: opasitas }, uCincin: { value: cincin ? 1 : 0 }, uWarna: { value: new THREE.Color(warna) } },
+  });
+  const pts = new THREE.Points(g, mat); pts.renderOrder = urutan; pts.frustumCulled = false;
+  return pts;
+}
+groups[2].add(awanPartikel(IDLE.plankton, { z: [12, 44], ukuran: [1.5, 3.5], cepat: [.004, .012], warna: '#CFF6F0', opasitas: .45, urutan: -13 }));
+groups[2].add(awanPartikel(IDLE.gelembung, { z: [10, 40], cincin: true, ukuran: [4, 11], cepat: [.03, .07], warna: '#FFFFFF', opasitas: .7, urutan: -11 }));
+const gelembungTembus = awanPartikel(HP ? 30 : 60, { z: [5, 20], cincin: true, ukuran: [6, 20], cepat: [.5, 1], warna: '#FFFFFF', opasitas: 0, urutan: 20 });
+cam.add(gelembungTembus);
+
+/* Kilau matahari: titik kecil berkelip di laut Bab 1, lebih rapat dekat garis cakrawala. */
+const kilau = (() => {
+  const geo = lautBab1.geometry.parameters, top = lautBab1.position.y + geo.height / 2;
+  const pos = [], fase = [];
+  for (let i = 0; i < IDLE.kilau; i++) {
+    pos.push((rnd() - .5) * geo.width * .8, top - Math.pow(rnd(), 1.8) * geo.height * .4, lautBab1.position.z + .2);
+    fase.push(rnd());
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aFase', new THREE.Float32BufferAttribute(fase, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uWaktu, uPx: { value: renderer.getPixelRatio() } },
+    vertexShader: `
+      uniform float uWaktu, uPx; attribute float aFase; varying float vA;
+      void main() {
+        float k = pow(max(0.0, sin(uWaktu * (1.2 + aFase) + aFase * 40.0)), 8.0);
+        vA = k;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = (3.0 + 7.0 * k) * uPx;
+      }`,
+    fragmentShader: `
+      varying float vA;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float a = smoothstep(0.5, 0.0, length(c)) + 0.6 * smoothstep(0.06, 0.0, min(abs(c.x), abs(c.y))) * smoothstep(0.5, 0.1, length(c));
+        gl_FragColor = vec4(1.0, 0.97, 0.88, a * vA * 0.8);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const p = new THREE.Points(g, mat); p.renderOrder = -29; p.frustumCulled = false;
+  groups[0].add(p); return p;
+})();
 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function sepanjang(jalur, t) {
   const n = jalur.length - 1, f = Math.min(n - 1e-6, t * n), i = Math.floor(f), u = f - i;
-  const pts = jalur.map(k => k.p);
-  const curve = new THREE.CatmullRomCurve3(pts);
+  const curve = new THREE.CatmullRomCurve3(jalur.map(k => k.p));
   const p = curve.getPoint(t);
   const r = jalur[i].r.clone().slerp(jalur[i + 1].r, u * u * (3 - 2 * u));
   return [p, r];
@@ -175,62 +339,192 @@ let langitTex = null, airTex = null;
 loader.load(`img/${dir}/bab3-01-air-dalam.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; airTex = t; });
 loader.load(`img/${dir}/bab1-01-langit.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; langitTex = t; });
 
-const flash = document.getElementById('flash');
-const teks = [0, 1, 2].map(i => document.getElementById('t' + i));
-const bubbles = Array.from({ length: 26 }, () => {
-  const b = document.createElement('div'); b.className = 'bubble'; const r = 5 + Math.random() * 16;
-  Object.assign(b.style, { width: r + 'px', height: r + 'px', left: Math.random() * 100 + 'vw' });
-  b.dataset.v = .5 + Math.random(); b.dataset.y = Math.random(); document.body.appendChild(b); return b;
+/* Riak kursor dan sentuhan: adegan dirender ke tekstur, lalu digeser per piksel di sekitar titik riak. */
+/* samples: 4 karena antialias kanvas tidak berlaku di render target. */
+const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+const ukurRT = () => { const v = renderer.getDrawingBufferSize(new THREE.Vector2()); rt.setSize(v.x, v.y); };
+ukurRT();
+const riak = Array.from({ length: IDLE.riak.maks }, () => new THREE.Vector4(0, 0, 0, 0));
+const umurRiak = new Array(IDLE.riak.maks).fill(99), kuatRiak = new Array(IDLE.riak.maks).fill(0);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: { tAdegan: { value: rt.texture }, uRiak: { value: riak }, uAspek: { value: aspect() }, uCakrawala: { value: 0 },
+    uMasker: { value: 0 }, uKuat: { value: IDLE.riak.kuat }, uAktif: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tAdegan; uniform vec4 uRiak[${IDLE.riak.maks}];
+    uniform float uAspek, uCakrawala, uMasker, uKuat, uAktif;
+    varying vec2 vUv;
+    void main() {
+      vec2 g = vec2(0.0);
+      for (int i = 0; i < ${IDLE.riak.maks}; i++) {
+        vec4 r = uRiak[i];
+        if (r.w <= 0.0) continue;
+        vec2 d = vUv - r.xy; d.x *= uAspek;
+        float jarak = length(d), depan = r.z;
+        float cincin = exp(-pow((jarak - depan) * 16.0, 2.0));
+        g += normalize(d + 1e-5) * sin((jarak - depan) * 95.0) * cincin * r.w;
+      }
+      g.x /= uAspek;
+      float m = uMasker > 0.5 ? smoothstep(uCakrawala + 0.004, uCakrawala - 0.03, vUv.y) : 1.0;
+      gl_FragColor = texture2D(tAdegan, vUv + g * uKuat * uAktif * m);
+      #include <colorspace_fragment>
+    }`,
+});
+const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+let riakBerikut = 0, riakTerakhir = null, waktuRiak = 0;
+function tambahRiak(e, kuat) {
+  if (DIAM) return;
+  const p = [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
+  const i = riakBerikut++ % IDLE.riak.maks;
+  riak[i].set(p[0], p[1], 0, kuat); umurRiak[i] = 0; kuatRiak[i] = kuat;
+  riakTerakhir = p; waktuRiak = performance.now();
+}
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const p = [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
+  if (riakTerakhir && Math.hypot((p[0] - riakTerakhir[0]) * aspect(), p[1] - riakTerakhir[1]) < .04) return;
+  if (performance.now() - waktuRiak < 70) return;
+  tambahRiak(e, .55);
+});
+addEventListener('pointerdown', e => tambahRiak(e, 1));
+
+/* Parallax kursor (desktop). */
+const kursor = new THREE.Vector2(), kursorHalus = new THREE.Vector2();
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse') kursor.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1));
 });
 
-const langit = new THREE.Color('#9FD6FF'), dalam = new THREE.Color('#0E4A6E');
-function frame() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  let s = scrollY / max * TOTAL, k = 0;
+const flash = document.getElementById('flash');
+const teks = [0, 1, 2].map(i => document.getElementById('t' + i));
+
+/* Cerita: hanya dari posisi scroll. Kamera, bab aktif, teks. */
+function cerita(sGlobal) {
+  let s = sGlobal, k = 0;
   while (k < SEG.length - 1 && s > SEG[k][2]) { s -= SEG[k][2]; k++; }
   const [jenis, bab, len] = SEG[k], u = Math.min(1, s / len);
-  let p, r, aktif = [bab], pindahU = -1;
+  let p, r, aktif = [bab];
   if (jenis === 'diam') {
     p = POSE[bab].p.clone(); r = POSE[bab].r.clone();
-    const maju = new THREE.Vector3(0, 0, -1).applyQuaternion(r).multiplyScalar(u * 4);
-    p.add(maju);
+    p.add(new THREE.Vector3(0, 0, -1).applyQuaternion(r).multiplyScalar(u * 4));
   } else {
-    pindahU = ease(u); [p, r] = sepanjang(JALUR[bab], pindahU); aktif = [bab, bab + 1];
+    [p, r] = sepanjang(JALUR[bab], ease(u)); aktif = [bab, bab + 1];
   }
-  cam.position.copy(p); cam.quaternion.copy(r);
-  groups.forEach((g, i) => g.visible = aktif.includes(i));
-  awanLewat.visible = jenis === 'pindah' && bab === 0;
-  scene.background = (bab === 2 || (bab === 1 && jenis === 'pindah')) && cam.position.y < LAUT ? (airTex || dalam) : (bab === 0 && langitTex ? langitTex : langit);
+  return { k, jenis, bab, u, p, r, aktif };
+}
+
+/* Idle: hanya dari waktu. Tidak pernah mengubah bab aktif atau teks. */
+const kanan = new THREE.Vector3(), atas = new THREE.Vector3();
+function napasKamera(t, dt) {
+  kursorHalus.lerp(kursor, 1 - Math.exp(-dt * 3));
+  const W20 = 2 * 20 * TAN * aspect(), A = IDLE.napas.geser * W20, [s1, s2, s3] = IDLE.napas.siklus;
+  kanan.set(1, 0, 0).applyQuaternion(cam.quaternion); atas.set(0, 1, 0).applyQuaternion(cam.quaternion);
+  cam.position.addScaledVector(kanan, Math.sin(t * DUA_PI / s1) * A + kursorHalus.x * IDLE.parallax * W20);
+  cam.position.addScaledVector(atas, Math.sin(t * DUA_PI / s2 + 1) * A * .6 + kursorHalus.y * IDLE.parallax * W20 * .6);
+  cam.rotateZ(D(IDLE.napas.putar) * Math.sin(t * DUA_PI / s3 + 2));
+}
+function gerakBenda(t) {
+  for (const o of benda) {
+    const u = o.userData, l = u.l;
+    if (l.gerak === 'awan') {
+      o.position.x = u.base.x + Math.sin(t * DUA_PI / IDLE.awan.siklus + u.fase) * IDLE.awan.geser * u.vw;
+    } else if (l.gerak === 'putar') {
+      const f = t * DUA_PI / (u.siklus * 3) + u.fase;
+      o.position.x = u.base.x + Math.cos(f) * .004 * u.vw;
+      o.position.y = u.base.y + Math.sin(f) * .004 * u.vh;
+      o.rotation.z = u.rot + D(3) * Math.sin(f);
+    } else {
+      o.position.y = u.base.y + Math.sin(t * DUA_PI / u.siklus + u.fase) * u.tinggi * u.vh;
+      o.rotation.z = u.rot + D(IDLE.melayang.miring) * Math.sin(t * DUA_PI / (u.siklus * 1.3) + u.fase * 2);
+    }
+    if (u.dekat) {
+      /* Kayuhan turun sedikit lebih cepat daripada naik. Positif di CSS = searah jarum jam, di Three.js kebalikannya. */
+      const f = t / IDLE.sirip.kayuh * DUA_PI, kayuh = Math.sin(f + .35 * Math.sin(f));
+      const a = -D(kayuh * IDLE.sirip.sudut) * l.sirip.arah;
+      u.dekat.rotation.z = a; u.jauh.rotation.z = a * IDLE.sirip.jauh;
+    }
+  }
+}
+
+const langit = new THREE.Color('#9FD6FF'), dalam = new THREE.Color('#0E4A6E');
+const titikCakrawala = new THREE.Vector3();
+let sHalus = null, waktu = 0, waktuLalu = null, aktifRiak = 0;
+function frame(ms) {
+  const dt = waktuLalu === null ? 0 : Math.min(.1, (ms - waktuLalu) / 1000);
+  waktuLalu = ms;
+  if (!DIAM) waktu += dt;
+  uWaktu.value = waktu;
+
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const sTarget = scrollY / max * TOTAL;
+  sHalus = sHalus === null || DIAM ? sTarget : sHalus + (sTarget - sHalus) * (1 - Math.exp(-dt * IDLE.susulScroll));
+  const c = cerita(sHalus);
+  cam.position.copy(c.p); cam.quaternion.copy(c.r);
+  if (!DIAM) { napasKamera(waktu, dt); gerakBenda(waktu); }
+
+  groups.forEach((g, i) => g.visible = c.aktif.includes(i));
+  awanLewat.visible = c.jenis === 'pindah' && c.bab === 0;
+  scene.background = (c.bab === 2 || (c.bab === 1 && c.jenis === 'pindah')) && cam.position.y < LAUT ? (airTex || dalam) : (c.bab === 0 && langitTex ? langitTex : langit);
 
   /* Kilat permukaan air dan gelembung saat menembus laut (Bab 2 ke 3). */
   let f = 0, bub = 0;
-  if (jenis === 'pindah' && bab === 1) {
+  if (c.jenis === 'pindah' && c.bab === 1) {
     const dy = cam.position.y - LAUT;
     f = Math.max(0, 1 - Math.abs(dy) / 7);
     bub = dy < 0 ? Math.max(0, 1 - (-dy) / 30) : 0;
   }
   flash.style.opacity = f;
-  bubbles.forEach(b => {
-    const y = (+b.dataset.y + (1 - bub) * b.dataset.v * 1.4) % 1.2;
-    b.style.top = (110 - y * 120) + 'vh'; b.style.opacity = bub;
-  });
+  gelembungTembus.material.uniforms.uOpasitas.value = bub * .9;
+  gelembungTembus.material.uniforms.uNaik.value = DIAM ? 0 : 1;
 
   teks.forEach((t, i) => {
-    const on = jenis === 'diam' && bab === i ? Math.min(1, u * 4, (1 - u) * 4 + (i === 0 && u < .5 ? 1 : 0)) : 0;
-    t.style.opacity = i === 0 && k === 0 ? Math.min(1, (1 - u) * 4) : on;
+    const on = c.jenis === 'diam' && c.bab === i ? Math.min(1, c.u * 4, (1 - c.u) * 4 + (i === 0 && c.u < .5 ? 1 : 0)) : 0;
+    t.style.opacity = i === 0 && c.k === 0 ? Math.min(1, (1 - c.u) * 4) : on;
   });
-  renderer.render(scene, cam);
-  info(k);
+
+  /* Riak hanya di laut Bab 1 (di bawah cakrawala) dan di seluruh layar Bab 3. */
+  const bab1 = c.k === 0, bab3 = c.jenis === 'diam' && c.bab === 2;
+  aktifRiak += ((bab1 || bab3) && !DIAM ? 1 : 0) - aktifRiak;
+  let adaRiak = false;
+  for (let i = 0; i < riak.length; i++) {
+    umurRiak[i] += dt;
+    const sisa = 1 - umurRiak[i] / IDLE.riak.umur;
+    riak[i].z = umurRiak[i] * IDLE.riak.cepat;
+    riak[i].w = sisa > 0 ? kuatRiak[i] * sisa * sisa : 0;
+    if (riak[i].w > 0) adaRiak = true;
+  }
+  if (adaRiak && aktifRiak > 0) {
+    postMat.uniforms.uMasker.value = bab1 ? 1 : 0;
+    if (bab1) {
+      titikCakrawala.set(0, lautBab1.geometry.parameters.height / 2, 0);
+      lautBab1.localToWorld(titikCakrawala).project(cam);
+      postMat.uniforms.uCakrawala.value = (titikCakrawala.y + 1) / 2;
+    }
+    postMat.uniforms.uAktif.value = aktifRiak;
+    postMat.uniforms.uKuat.value = IDLE.riak.kuat;
+    renderer.setRenderTarget(rt); renderer.render(scene, cam);
+    renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  } else {
+    renderer.render(scene, cam);
+  }
+  info(c.k);
 }
 
 let fps = 0, fr = 0, t0 = performance.now();
 function info(k) {
   fr++; const t = performance.now(); if (t - t0 > 1000) { fps = fr; fr = 0; t0 = t; }
-  document.getElementById('info').textContent = `bagian ${k + 1}/${SEG.length} | ${dir}px | ${(performance.getEntriesByType('resource').filter(e => e.name.endsWith('.webp')).reduce((t, e) => t + (e.encodedBodySize || 0), 0) / 1e6).toFixed(2)} MB | ${fps} fps`;
+  const mb = performance.getEntriesByType('resource').filter(e => e.name.endsWith('.webp')).reduce((t, e) => t + (e.encodedBodySize || 0), 0) / 1e6;
+  document.getElementById('info').textContent = `bagian ${k + 1}/${SEG.length} | ${dir}px | ${mb.toFixed(2)} MB | ${fps} fps | idle ${DIAM ? 'mati' : 'aktif'}`;
 }
 window.frame = frame;
-function loop() { frame(); requestAnimationFrame(loop); }
-loop();
+window.IDLE = IDLE;   /* untuk menyetel angka dari console saat uji */
+function loop(ms) { if (!document.hidden) frame(ms); requestAnimationFrame(loop); }
+document.addEventListener('visibilitychange', () => { waktuLalu = null; });
+/* Kompilasi semua shader sebelum frame pertama, supaya riak pertama tidak tersendat. */
+await renderer.compileAsync(scene, cam);
+await renderer.compileAsync(postScene, postCam);
+requestAnimationFrame(loop);
 addEventListener('resize', () => location.reload());
 </script>
 </body>

@@ -36,7 +36,7 @@ Fase 6 dibagi mengikuti page di `design/manguyung.pen`. Setiap subfase memuat pe
 | **6.2 Program** (page 01, 02) | Daftar Program dengan filter klaster dan kampung, state kosong/memuat/galat, Detail Program (hero, varian tanpa foto, varian V1), program lainnya, 404, metadata dan OG | Koleksi Program, `getProgramList`, `getProgramBySlug`, `getProgramLain`, revalidasi, seed contoh, uji | 4–12 Jan 2027 |
 | **6.3 Maratua** (page 03) | Hero, bento, dua profil kampung setara, kartu jaga, angka, peta dengan pin yang bisa diketuk, atribusi OSM | Global Halaman Maratua (dua blok kampung identik), `getMaratua()`, jumlah program per kampung | 11–19 Jan 2027 |
 | **6.4 Tim dan Mitra** (page 06, 07) | DPL, anggota per klaster dengan avatar inisial, struktur divisi; logo per tingkat, ajakan kontak, state kosong | Koleksi Anggota/DPL dan Mitra, `getTim()`, `getMitra()`, uji | 18–26 Jan 2027 |
-| **6.5 Landing** (page 08) | 6.5a poster dan HTML semua bab; 6.5b mesin Three.js dan Bab 0–3; 6.5c Bab 4–7 dan transisi; 6.5d kartu kampung/masalah/klaster, indikator bab, Lewati cerita, uji HP | Global Teks Landing, `getTeksLanding()` | 11 Jan – 7 Feb 2027 |
+| **6.5 Landing** (page 08) | 6.5a poster dan HTML semua bab; 6.5b mesin Three.js dan Bab 0–3, termasuk gerak idle (DESIGN.md 7.3); 6.5c Bab 4–7, transisi, dan gerak idle bab itu; 6.5d kartu kampung/masalah/klaster, indikator bab, Lewati cerita, uji HP | Global Teks Landing, `getTeksLanding()` | 11 Jan – 7 Feb 2027 |
 | **6.6 QA dan rilis V1** | Perbaikan, checklist PRD 10, gate rilis, komponen admin yang menyembunyikan Publish untuk kontributor | Playwright 375/1440, Lighthouse CI, sitemap dan robots, `pnpm export:content` | 8–21 Feb 2027 |
 | **6.7 V2** (page 04, 05) | Jurnal, Galeri, riwayat progress di Detail Program, jurnal terbaru di Bab 6 | Jurnal, Album, Catatan progress, jadwal terbit, Draft Mode | Maret 2027 – 1 Juni 2027 |
 
@@ -47,7 +47,7 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - **6.2:** filter tersimpan di URL; urutan lima kelompok klaster; kapan state "Memuat" dipakai pada halaman statis.
 - **6.3:** bagian jurnal di V1; gambar peta; isi kartu jaga.
 - **6.4:** struktur divisi masuk V1 atau tidak; anggota yang tidak mau difoto; urutan tingkat mitra.
-- **6.5:** rasa scroll, batas waktu pemuat, ambang fallback, perahu Bab 7.
+- **6.5:** rasa scroll, batas waktu pemuat, ambang fallback, perahu Bab 7, besar dan kecepatan gerak idle, riak kursor (catatan-landing bagian 9 dan Pertanyaan terbuka).
 
 ---
 

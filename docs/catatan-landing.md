@@ -65,7 +65,7 @@ Semua efek di bawah bergerak terus walau scroll berhenti (gerak idle, `DESIGN.md
 
 | Bab | Efek | Gerak idle | Aset baru |
 |---|---|---|---|
-| 1 | Kilau matahari di laut; bayangan dan riak di sekitar penyu | Awan bergeser menyamping; permukaan laut beriak (shader); kilau berkelip; penyu naik-turun dan sedikit miring; burung melintas sesekali | Penyu sirip terpisah, burung |
+| 1 | Kilau matahari di laut; bayangan dan riak di sekitar penyu | Awan bergeser menyamping; permukaan laut beriak (shader); kilau berkelip; penyu naik-turun dan sedikit miring | Penyu sirip terpisah |
 | 2 | Bayangan penyu di air | Awan dekat bergeser; laut di sekitar atol beriak pelan; penyu berenang di tempat (sirip mengayun) | Penyu sirip terpisah (nanti) |
 | 3 | Gelembung, kaustik (pola cahaya air), tetes air dari tandon, cahaya keemasan berdenyut di stetoskop | Lima objek melayang dengan irama berbeda; gelembung naik terus; kaustik bergerak; tetes air jatuh berulang; denyut cahaya stetoskop; penyu mengayun sirip | Penyu sirip terpisah |
 | 4 | Empat cahaya warna klaster (biru, kuning-oranye, hijau, merah muda); gelembung | Cahaya klaster berdenyut dengan irama berbeda; ikan berenang menyamping; gelembung; penyu naik-turun | Ikan terpisah |
@@ -76,7 +76,7 @@ Semua efek di bawah bergerak terus walau scroll berhenti (gerak idle, `DESIGN.md
 Lapisan gerak idle lain yang berlaku di semua bab:
 - **Kamera bernapas:** geser dan putar sangat kecil, siklus 8–12 detik. Kamera menyusul scroll dengan perlambatan.
 - **Parallax kursor** (desktop): lapisan dekat bergeser sedikit lebih jauh daripada lapisan belakang.
-- **Riak kursor** (Bab 1 dan 3): disarankan masuk bersama gerak idle (DESIGN.md 7.3 lapisan C). Kata Bab 3 ikut beriak kecil: teksnya dirender ke tekstur lalu didistorsi air, sementara teks HTML yang sama tetap ada untuk pembaca layar dan mesin pencari.
+- **Riak kursor** (Bab 1 dan 3): dipasang di prototipe (DESIGN.md 7.3 lapisan C). Kata Bab 3 ikut beriak kecil: teksnya dirender ke tekstur lalu didistorsi air, sementara teks HTML yang sama tetap ada untuk pembaca layar dan mesin pencari.
 - **Partikel halus:** plankton dan gelembung kecil di Bab 1 dan 3, butir pasir di transisi 6 ke 7.
 
 Temuan dari `kamera.html` (12 Desember 2026): `frame()` hanya membaca `scrollY`. Loop tetap jalan tiap frame, tetapi hasilnya sama selama scroll diam. Gelembung transisi 2 ke 3 juga digerakkan scroll, bukan waktu. Efek di tabel ini belum ada satu pun di prototipe; prototipe baru menguji jalur kamera.
@@ -184,14 +184,14 @@ Revisi Bab 2 sampai 4 (10 Desember 2026, setelah review storyboard):
 
 ## 9. Yang perlu disiapkan dari luar (gerak idle)
 
-Dicatat 12 Desember 2026. Gerak idle A dan B (`DESIGN.md` 7.3) bisa diuji tanpa daftar ini; aset di bawah membuat penyu, ikan, dan burung terasa benar-benar hidup, bukan seperti stiker yang digoyang. Cara membuat gambarnya ada di `design/art/STYLE-PROMPT.md` bagian 4c.
+Dicatat 12 Desember 2026. Gerak idle A dan B (`DESIGN.md` 7.3) bisa diuji tanpa daftar ini; aset di bawah membuat penyu dan ikan terasa benar-benar hidup, bukan seperti stiker yang digoyang. Cara membuat gambarnya ada di `design/art/STYLE-PROMPT.md` bagian 4c.
 
 | No | Yang disiapkan | Untuk | Prioritas | Status |
 |---|---|---|---|---|
 | 1 | Penyu dengan sirip terpisah: badan dan dua sirip depan, dipotong dari gambar penyu yang sudah ada | Bab 1 (`bab1-06-penyu`) dan Bab 3 (`bab3-05-penyu-samping`) | Tinggi | Uji potong selesai 12 Des 2026 (bagian 10), menunggu penilaian |
 | 2 | Penyu sirip terpisah untuk bab lain | Bab 2, 4/5, 6 | Rendah, setelah no. 1 dinilai | Belum |
 | 3 | Ikan terpisah: kawanan Bab 4 dipecah jadi ikan satu per satu | Bab 4 (`bab4-04-ikan`) | Sedang | Belum |
-| 4 | Burung laut kecil di kejauhan, tiga pose kepak sayap | Bab 1 (DESIGN.md 7.2 menyebut burung, asetnya belum ada) | Sedang | Belum |
+| 4 | Burung laut kecil di kejauhan | Bab 1 | | Tidak dipakai (12 Des 2026); tidak perlu gambar baru |
 | 5 | Catatan 3–5 momen di rekaman Lettra yang terasa paling hidup: detik ke berapa, apa yang bergerak, dan seberapa besar atau cepat geraknya | Patokan rasa untuk angka di `DESIGN.md` 7.3 | Tinggi | Sebagian (12 Des 2026): daun jatuh terus 0–7 dtk, daun besar berputar utuh 8–16 dtk, kolam bereaksi pada kursor 19–30 dtk. Besar dan kecepatan gerak belum diukur |
 | 6 | Uji di HP asli (kelas menengah) setelah gerak idle masuk prototipe: rasa dan panas/baterai | Batas jumlah partikel di HP | Sedang | Belum |
 
@@ -214,8 +214,8 @@ Cara potong:
 - Pangkal sirip **tidak ditambal**. Bagian pangkal yang tadinya ada di dalam badan tetap disimpan di file badan, tertutup sirip dekat. Saat sirip berputar, yang terlihat di bawahnya adalah warna kulit yang sama, bukan lubang. Cara ini lebih bersih daripada tambalan otomatis, yang hasilnya buram dan bernoda.
 - Sirip jauh diletakkan di belakang badan, jadi pangkalnya tertutup leher dan cangkang.
 - Diuji sampai ±16°: sambungan tidak terlihat di ukuran tampil. Di zoom besar, sisa pangkal sirip dekat sedikit mengintip di sudut ekstrem; batasi sudut sekitar 15°.
-- Penyu Bab 3 menghadap ke kanan, jadi arah putarnya dibalik (lihat `data-arah` di `sirip.html`).
-- `prototype/landing/sirip.html` menampilkan kedua penyu dengan penggeser sudut dan durasi kayuhan. Gambar uji 960 px ada di `prototype/landing/img/sirip/` (sekitar 89 KB untuk enam file).
+- Penyu Bab 3 menghadap ke kanan, jadi arah putarnya dibalik (`sirip.arah` di `BAB` pada `kamera.html`).
+- Dipasang di `prototype/landing/kamera.html`: setiap potongan diekspor lewat `ekspor_web.py` seperti lapisan lain, dan posisinya dihitung dari kotak isinya di `manifest.json` relatif terhadap kotak penyu utuh, jadi tata letak penyu tidak berubah.
 
 Bila hasil ini disetujui, bab lain (Bab 2, 4/5, 6) bisa dipotong dengan cara yang sama.
 
@@ -224,5 +224,5 @@ Bila hasil ini disetujui, bab lain (Bab 2, 4/5, 6) bisa dipotong dengan cara yan
 - Apakah perahu Bab 7 diganti dengan perahu khas Maratua (butuh foto acuan)?
 - Versi tanpa 3D (`Landing Fallback`) memakai lapisan yang sama yang ditumpuk jadi satu gambar per bab, atau gambar terpisah?
 - Gerak idle (`DESIGN.md` 7.3): setuju urutan A dan B untuk Bab 1–3 di prototipe lebih dulu?
-- Riak kursor (C): disarankan ikut sekarang bersama A dan B. Menunggu persetujuan.
+- Riak kursor (C): sudah di prototipe, menunggu penilaian rasa dan keterbacaan.
 - Sirip terpisah untuk bab lain menunggu penilaian hasil Bab 1 dan 3.
