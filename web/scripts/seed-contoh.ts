@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Kampung, Klaster } from '../src/types/contract'
 import { slugProgram } from '../src/lib/cms/collections/Program'
+import { bawaanMaratua } from '../src/lib/cms/globals/Maratua'
 
 const kartu: [Klaster, string, string][] = [
   ['saintek', 'Airlindung Maratua', 'Panen dan saring air hujan untuk rumah tangga'],
@@ -41,6 +42,85 @@ const foto = [
   'pesisir-pulau',
   'senja-laut',
 ]
+const galeri = [
+  ['dermaga-kampung', 'Dermaga kampung'],
+  ['penyu', 'Penyu di laguna'],
+  ['gua-tebing', 'Gua di sisi timur'],
+  ['kano-laguna', 'Kano di laguna'],
+  ['pantai-dermaga', 'Pantai dekat dermaga'],
+  ['laut-speedboat', 'Menyeberang dengan speedboat'],
+  ['senja-laut', 'Senja di laut'],
+]
+const jaga = [
+  {
+    tab: 'alam',
+    judul: 'Penyu dan sarangnya',
+    isi: 'Program Sahabat Laut Maratua mengajak warga dan anak-anak menjaga telur penyu.',
+    slug: 'sahabat-laut-maratua',
+    foto: 'penyu',
+  },
+  {
+    tab: 'alam',
+    judul: 'Terumbu karang',
+    isi: 'Transplantasi dan pemantauan karang di perairan sekitar kampung.',
+    slug: 'bioreeftek',
+  },
+  {
+    tab: 'alam',
+    judul: 'Garis pantai',
+    isi: 'Peta drone untuk melihat zona abrasi dan vegetasi pantai.',
+    slug: 'jaga-pesisir',
+  },
+  {
+    tab: 'masyarakat',
+    judul: 'Kesehatan warga',
+    isi: 'Pemeriksaan dan edukasi kesehatan bersama kader kampung.',
+    slug: 'cekatan',
+    foto: 'dermaga-pantai',
+  },
+  {
+    tab: 'masyarakat',
+    judul: 'Gizi keluarga',
+    isi: 'Edukasi gizi dari bahan pangan laut di sekitar kampung.',
+    slug: 'gizi-bahari',
+  },
+  {
+    tab: 'masyarakat',
+    judul: 'Pemandu lokal',
+    isi: 'Anak muda kampung dilatih menjadi pemandu wisata Maratua.',
+    slug: 'maratua-guide-battle',
+  },
+  {
+    tab: 'ekonomi',
+    judul: 'Olahan hasil laut',
+    isi: 'Mengolah hasil laut warga menjadi produk yang tahan lama dan siap jual.',
+    slug: 'surya-bahari-maratua',
+    foto: 'kano-laguna',
+  },
+  {
+    tab: 'ekonomi',
+    judul: 'Produk lokal',
+    isi: 'Produk baru dari bahan kampung dan uji pasar bersama UMKM pesisir.',
+    slug: 'ragam-rasa-bahari',
+  },
+  {
+    tab: 'ekonomi',
+    judul: 'Kebun kelapa',
+    isi: 'Sabut kelapa diolah menjadi media tanam untuk kebun warga.',
+    slug: 'cocogrow-maratua',
+  },
+] as const
+const kosong = {
+  fotoHero: null,
+  kartuHero: { ...bawaanMaratua.kartuHero, foto: null },
+  galeri: [],
+  profil: [],
+  fotoProfil: null,
+  jaga: [],
+  kampung: bawaanMaratua.kampung,
+  caraKeSana: { dariBerau: [], dariLuar: [] },
+  contoh: false,
+}
 const detail = {
   kenapa:
     'Penyu dan terumbu karang adalah bagian dari keseharian Maratua: dari laut tempat warga mencari nafkah sampai pantai tempat penyu bertelur. Menjaga keduanya berarti menjaga masa depan kampung sendiri.',
@@ -80,6 +160,7 @@ async function seed(hapus: boolean) {
   const namaMedia = (nama: string) => 'contoh-program-' + nama + '.webp'
   try {
     if (hapus) {
+      await payload.updateGlobal({ slug: 'maratua', data: kosong, context: context() })
       await payload.delete({
         collection: 'programs',
         where: { contoh: { equals: true } },
@@ -92,6 +173,7 @@ async function seed(hapus: boolean) {
       })
       return
     }
+    const mediaId: Record<string, number> = {}
     for (const [i, [klaster, nama, subjudul]] of kartu.entries()) {
       let fotoUtama: number | null = null
       if (i < foto.length) {
@@ -117,6 +199,7 @@ async function seed(hapus: boolean) {
           })
         }
         fotoUtama = media.id
+        mediaId[sumber] = media.id
       }
       const slug = slugProgram(nama)
       const {
@@ -143,6 +226,43 @@ async function seed(hapus: boolean) {
         await payload.update({ collection: 'programs', id: lama.id, data, context: context() })
       else await payload.create({ collection: 'programs', data, context: context() })
     }
+    const { docs } = await payload.find({
+      collection: 'programs',
+      where: { slug: { in: jaga.map((k) => k.slug) } },
+      pagination: false,
+      depth: 0,
+      context: context(),
+    })
+    const programId = new Map(docs.map((p) => [p.slug, p.id]))
+    await payload.updateGlobal({
+      slug: 'maratua',
+      context: context(),
+      data: {
+        ...kosong,
+        contoh: true,
+        fotoHero: mediaId['pesisir-pulau'],
+        kartuHero: { ...bawaanMaratua.kartuHero, foto: mediaId['dermaga-kampung'] },
+        fotoProfil: mediaId.penyu,
+        galeri: galeri.map(([nama, keterangan]) => ({ foto: mediaId[nama], keterangan })),
+        jaga: jaga.map((k) => ({
+          tab: k.tab,
+          judul: k.judul,
+          isi: k.isi,
+          foto: 'foto' in k ? mediaId[k.foto] : null,
+          program: programId.get(k.slug) ?? null,
+        })),
+        kampung: {
+          telukHarapan: {
+            ...kosong.kampung.telukHarapan,
+            ringkasan: '[Deskripsi 2 kalimat: menunggu tim unit Teluk Harapan]',
+          },
+          payungPayung: {
+            ...kosong.kampung.payungPayung,
+            ringkasan: '[Deskripsi 2 kalimat: menunggu tim unit Payung-Payung]',
+          },
+        },
+      },
+    })
   } finally {
     await payload.destroy()
   }

@@ -34,7 +34,7 @@ Fase 6 dibagi mengikuti page di `design/manguyung.pen`. Setiap subfase memuat pe
 | **6.0 Fondasi** | Scaffold `web/`, token, font, CI, halaman "Segera hadir" | Belum ada, sinkron branch saja | 14–20 Des 2026 |
 | **6.1 Komponen dan kerangka** (page 00) | Semua komponen page 00 (React + CSS Modules), navbar dan footer di layout, katalog `/dev/komponen` | Users dan peran, alur review (tahap review, catatan revisi, hook server), Media (alt wajib, izin foto, ukuran hp/desktop/og), global Pengaturan, `getPengaturan()`, uji akses, admin berbahasa Indonesia | 21 Des 2026 – 3 Jan 2027 |
 | **6.2 Program** (page 01, 02) | Daftar Program dengan filter klaster dan kampung, state kosong/memuat/galat, Detail Program (hero, varian tanpa foto, varian V1), program lainnya, 404, metadata dan OG | Koleksi Program, `getProgramList`, `getProgramBySlug`, `getProgramLain`, revalidasi, seed contoh, uji | 4–12 Jan 2027 |
-| **6.3 Maratua** (page 03) | Hero, bento, dua profil kampung setara, kartu jaga, angka, peta dengan pin yang bisa diketuk, atribusi OSM | Global Halaman Maratua (dua blok kampung identik), `getMaratua()`, jumlah program per kampung | 11–19 Jan 2027 |
+| **6.3 Maratua** (page 03) | Hero dengan kartu dua kampung, bento dan Bento Terbuka, profil, kartu jaga bertab, angka, peta lukisan atol dengan dua pin setara yang bisa diketuk dan atribusi OSM, Cara ke Maratua, keadaan kosong jurnal | Global Halaman Maratua (dua blok kampung identik), `getMaratua()`, jumlah program per kampung | 11–19 Jan 2027 |
 | **6.4 Tim dan Mitra** (page 06, 07) | DPL, anggota per klaster dengan avatar inisial, struktur divisi; logo per tingkat, ajakan kontak, state kosong | Koleksi Anggota/DPL dan Mitra, `getTim()`, `getMitra()`, uji | 18–26 Jan 2027 |
 | **6.5 Landing** (page 08) | 6.5a poster dan HTML semua bab; 6.5b mesin Three.js dan Bab 0–3, termasuk gerak idle (DESIGN.md 7.3); 6.5c Bab 4–7, transisi, dan gerak idle bab itu; 6.5d kartu kampung/masalah/klaster, indikator bab, Lewati cerita, uji HP | Global Teks Landing, `getTeksLanding()` | 11 Jan – 7 Feb 2027 |
 | **6.6 QA dan rilis V1** | Perbaikan, checklist PRD 10, gate rilis, komponen admin yang menyembunyikan Publish untuk kontributor | Playwright 375/1440, Lighthouse CI, sitemap dan robots, `pnpm export:content` | 8–21 Feb 2027 |
@@ -45,7 +45,7 @@ Jalur kritis: 6.5 Landing. Bila sampai 31 Januari 2027 Bab 4–7 belum stabil di
 Topik diskusi yang sudah terlihat dari pen.dev:
 - **6.1:** chip filter dan tag klaster di HP; perilaku navbar saat scroll; isi menu HP; warna Multidisipliner.
 - **6.2:** filter tersimpan di URL; urutan lima kelompok klaster; kapan state "Memuat" dipakai pada halaman statis.
-- **6.3:** bagian jurnal di V1; gambar peta; isi kartu jaga.
+- **6.3:** bagian jurnal di V1 (diputuskan: keadaan kosong sampai 6.7); gambar peta (diputuskan: lukisan atol Bab 2 untuk V1, peta nyata menyusul); isi kartu jaga (diputuskan: diatur admin di global Maratua).
 - **6.4:** struktur divisi masuk V1 atau tidak; anggota yang tidak mau difoto; urutan tingkat mitra.
 - **6.5:** rasa scroll, batas waktu pemuat, ambang fallback, perahu Bab 7, besar dan kecepatan gerak idle, riak kursor (catatan-landing bagian 9 dan Pertanyaan terbuka).
 

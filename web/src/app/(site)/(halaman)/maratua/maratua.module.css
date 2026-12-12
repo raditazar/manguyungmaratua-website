@@ -1,0 +1,305 @@
+/* Hero: kartu foto ber-inset (pen.dev Hero Wrap), bukan foto selebar layar, jadi navbar tetap gaya biasa. */
+.alasHero {
+  padding-inline: var(--space-3);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 600px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--brand-navy-900);
+}
+
+.latarHero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Gradasi navy (pen.dev #1F1F4D ke 90%). Gradasi mencapai 90% tepat di batas atas teks,
+ * bukan di persen tinggi blok, supaya judul putih tetap AA walau foto hero berlangit terang.
+ */
+.isiHero {
+  --tanjakan: 14rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--tanjakan) var(--space-5) var(--space-5);
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--tanjakan) * 0.4),
+    color-mix(
+        in srgb,
+        color-mix(in srgb, var(--brand-navy-900) 50%, var(--brand-navy-950)) 90%,
+        transparent
+      )
+      var(--tanjakan)
+  );
+  color: rgb(255 255 255 / 0.9);
+}
+
+.teksHero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 47.5rem;
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+}
+
+.teksHero p {
+  max-width: 38.75rem;
+}
+
+.judulHero {
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.kartuHero {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: min(100%, 23.75rem);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--sand-50);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.fotoKartu {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.judulKartu {
+  color: var(--brand-navy-900);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+
+.tautanKartu {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: calc(-1 * var(--space-2));
+  color: var(--brand-teal-800);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.tautanKartu:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contoh {
+  margin-top: var(--space-6);
+  padding: var(--space-2) var(--space-4);
+  background: var(--brand-orange-400);
+  color: var(--brand-navy-900);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.seksi {
+  padding-top: clamp(4rem, 2rem + 6vw, 7.5rem);
+}
+
+.akhir {
+  padding-bottom: clamp(4rem, 2rem + 6vw, 7.5rem);
+}
+
+.pembuka {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  max-width: 35rem;
+  margin-bottom: var(--space-12);
+  color: var(--text-muted);
+}
+
+/* Profil: foto dan panel ber-inset 24px seperti hero (pen.dev Profile Section). */
+.profil {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(4rem, 2rem + 6vw, 7.5rem) var(--space-3) 0;
+}
+
+.fotoProfil {
+  width: 100%;
+  height: 320px;
+  border-radius: 32px;
+  object-fit: cover;
+}
+
+.panelProfil {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: var(--space-8) var(--space-5);
+  border-radius: 32px;
+  background: var(--sand-100);
+}
+
+.panelProfil > :last-child {
+  align-self: flex-start;
+}
+
+.daftarProfil {
+  margin: 0;
+}
+
+.daftarProfil div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-4) var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+  line-height: var(--leading-normal);
+}
+
+.daftarProfil dt {
+  color: var(--brand-navy-900);
+  font-weight: var(--weight-semibold);
+}
+
+.daftarProfil dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.kepalaAngka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+  margin-bottom: var(--space-10);
+}
+
+.kepalaAngka p {
+  max-width: 26.25rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.angka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 var(--space-10);
+  border-top: 1px solid var(--border);
+}
+
+.angka div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  padding-block: var(--space-8);
+}
+
+.angka dd {
+  margin: 0;
+  color: var(--brand-teal-800);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2rem + 5vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.angka dt {
+  color: var(--brand-navy-900);
+}
+
+.kunjungan {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.teksKunjungan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .alasHero,
+  .profil {
+    padding-inline: var(--space-6);
+  }
+
+  .isiHero {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    --tanjakan: 12.5rem;
+
+    gap: var(--space-12);
+    padding: var(--tanjakan) var(--space-12) var(--space-12);
+  }
+
+  .kartuHero {
+    flex: none;
+  }
+
+  .angka {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    min-height: 760px;
+  }
+
+  .profil {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .tanpaFoto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fotoProfil {
+    height: 720px;
+  }
+
+  .panelProfil {
+    padding: var(--space-16);
+  }
+
+  .daftarProfil div {
+    grid-template-columns: 8.75rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .kunjungan {
+    grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+}

@@ -93,9 +93,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     pengaturan: Pengaturan;
+    maratua: Maratua;
   };
   globalsSelect: {
     pengaturan: PengaturanSelect<false> | PengaturanSelect<true>;
+    maratua: MaratuaSelect<false> | MaratuaSelect<true>;
   };
   locale: null;
   widgets: {
@@ -539,6 +541,79 @@ export interface Pengaturan {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "maratua".
+ */
+export interface Maratua {
+  id: number;
+  fotoHero?: (number | null) | Media;
+  kartuHero: {
+    judul: string;
+    isi: string;
+    foto?: (number | null) | Media;
+  };
+  galeri?:
+    | {
+        foto: number | Media;
+        keterangan?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  profil?:
+    | {
+        judul: string;
+        isi: string;
+        id?: string | null;
+      }[]
+    | null;
+  fotoProfil?: (number | null) | Media;
+  jaga?:
+    | {
+        tab: 'alam' | 'masyarakat' | 'ekonomi';
+        judul: string;
+        isi: string;
+        foto?: (number | null) | Media;
+        program?: (number | null) | Program;
+        id?: string | null;
+      }[]
+    | null;
+  kampung: {
+    telukHarapan: {
+      ringkasan?: string | null;
+      foto?: (number | null) | Media;
+      kalimatWarga?: string | null;
+      pinX: number;
+      pinY: number;
+    };
+    payungPayung: {
+      ringkasan?: string | null;
+      foto?: (number | null) | Media;
+      kalimatWarga?: string | null;
+      pinX: number;
+      pinY: number;
+    };
+  };
+  caraKeSana?: {
+    dariBerau?:
+      | {
+          judul: string;
+          isi: string;
+          id?: string | null;
+        }[]
+      | null;
+    dariLuar?:
+      | {
+          judul: string;
+          isi: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  contoh?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pengaturan_select".
  */
 export interface PengaturanSelect<T extends boolean = true> {
@@ -550,6 +625,89 @@ export interface PengaturanSelect<T extends boolean = true> {
   whatsapp?: T;
   email?: T;
   proposal?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "maratua_select".
+ */
+export interface MaratuaSelect<T extends boolean = true> {
+  fotoHero?: T;
+  kartuHero?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+        foto?: T;
+      };
+  galeri?:
+    | T
+    | {
+        foto?: T;
+        keterangan?: T;
+        id?: T;
+      };
+  profil?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+        id?: T;
+      };
+  fotoProfil?: T;
+  jaga?:
+    | T
+    | {
+        tab?: T;
+        judul?: T;
+        isi?: T;
+        foto?: T;
+        program?: T;
+        id?: T;
+      };
+  kampung?:
+    | T
+    | {
+        telukHarapan?:
+          | T
+          | {
+              ringkasan?: T;
+              foto?: T;
+              kalimatWarga?: T;
+              pinX?: T;
+              pinY?: T;
+            };
+        payungPayung?:
+          | T
+          | {
+              ringkasan?: T;
+              foto?: T;
+              kalimatWarga?: T;
+              pinX?: T;
+              pinY?: T;
+            };
+      };
+  caraKeSana?:
+    | T
+    | {
+        dariBerau?:
+          | T
+          | {
+              judul?: T;
+              isi?: T;
+              id?: T;
+            };
+        dariLuar?:
+          | T
+          | {
+              judul?: T;
+              isi?: T;
+              id?: T;
+            };
+      };
+  contoh?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

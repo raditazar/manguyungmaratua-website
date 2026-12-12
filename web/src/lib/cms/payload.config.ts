@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { Dokumen } from './collections/Dokumen'
 import { Program } from './collections/Program'
 import { Pengaturan } from './globals/Pengaturan'
+import { Maratua } from './globals/Maratua'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -24,7 +25,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Dokumen, Program],
-  globals: [Pengaturan],
+  globals: [Pengaturan, Maratua],
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
   plugins: [
     vercelBlobStorage({
