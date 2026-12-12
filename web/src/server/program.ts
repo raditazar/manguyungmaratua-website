@@ -8,6 +8,7 @@ import {
   type ProgramRingkas,
   type ProgramDetail,
 } from '@/types/contract'
+import { kunciCache } from './cache'
 import { toGambar } from './gambar'
 
 const publik = { collection: 'programs', draft: false, depth: 1, overrideAccess: false } as const
@@ -39,7 +40,7 @@ function ringkas(p: Program): ProgramRingkas {
 
 export const getProgramList = unstable_cache(
   async (): Promise<ProgramRingkas[]> => (await daftar()).map(ringkas),
-  ['program-list'],
+  kunciCache('program-list'),
   cache,
 )
 
@@ -59,7 +60,7 @@ export const getProgramBySlug = unstable_cache(
       waktu: p.waktu ?? null,
     }
   },
-  ['program-detail'],
+  kunciCache('program-detail'),
   cache,
 )
 
@@ -68,7 +69,7 @@ export const getProgramLain = unstable_cache(
     const docs = await daftar({ klaster: { equals: klaster }, slug: { not_equals: slug } })
     return docs.slice(0, Math.max(0, batas)).map(ringkas)
   },
-  ['program-lain'],
+  kunciCache('program-lain'),
   cache,
 )
 
@@ -78,6 +79,6 @@ export const getSlugProgram = unstable_cache(
     const { docs } = await payload.find({ ...publik, pagination: false, select: { slug: true } })
     return docs.map((p) => p.slug)
   },
-  ['program-slug'],
+  kunciCache('program-slug'),
   cache,
 )

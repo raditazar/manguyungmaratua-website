@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 
 import { bawaanPengaturan } from '@/lib/cms/globals/Pengaturan'
 import type { Pengaturan } from '@/types/contract'
+import { kunciCache } from './cache'
 
 const formatTanggal = (tanggal: string): string =>
   new Intl.DateTimeFormat('id-ID', {
@@ -52,6 +53,6 @@ export const getPengaturan = unstable_cache(
         typeof data.proposal === 'object' && data.proposal ? (data.proposal.url ?? null) : null,
     }
   },
-  ['pengaturan'],
+  kunciCache('pengaturan'),
   { tags: ['pengaturan'] },
 )
