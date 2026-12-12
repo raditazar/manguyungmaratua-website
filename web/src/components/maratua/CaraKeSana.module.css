@@ -1,0 +1,69 @@
+.pilihan {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--sand-100);
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--brand-navy-900);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.tab:hover {
+  background: rgb(255 255 255 / 0.55);
+}
+
+.tab[aria-selected='true'] {
+  background: var(--white);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel:focus-visible {
+  outline-offset: var(--space-2);
+}
+
+.langkah {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langkah li {
+  display: flex;
+  gap: var(--space-5);
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.nomor {
+  flex: none;
+  min-width: 1.75rem;
+  color: var(--brand-teal-800);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.judul {
+  margin-bottom: var(--space-1);
+  color: var(--brand-navy-900);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
