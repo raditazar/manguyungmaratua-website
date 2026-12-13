@@ -152,3 +152,25 @@ export interface HalamanMitra {
   kontak: { email: string | null; wa: string | null }
   contoh: boolean
 }
+
+export type KunciMasalah = 'air' | 'sampah' | 'pesisir' | 'sehat' | 'usaha'
+
+export const URUTAN_MASALAH: readonly KunciMasalah[] = ['air', 'sampah', 'pesisir', 'sehat', 'usaha']
+
+export interface MasalahLanding {
+  kata: string
+  kalimat: string
+  isi: string
+  program: { slug: string; nama: string } | null
+}
+
+export interface TeksLanding {
+  pemuat: string
+  bab1: { judul: string; kalimat: string; ajakan: string }
+  bab2: { judul: string; isi: string }
+  bab3: { masalah: Record<KunciMasalah, MasalahLanding>; penutup: string }
+  bab4: { judul: string; isi: string; klaster: Record<Klaster, { bidang: string; fokus: string }> }
+  bab5: { judul: string; isi: string; programUnggulan: string[] }
+  bab6: { judul: string; persiapan: string }
+  bab7: { kalimat: string }
+}

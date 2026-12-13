@@ -17,6 +17,7 @@ import { Pengaturan } from './globals/Pengaturan'
 import { Maratua } from './globals/Maratua'
 import { HalamanTim } from './globals/HalamanTim'
 import { HalamanMitra } from './globals/HalamanMitra'
+import { TeksLanding } from './globals/TeksLanding'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -29,7 +30,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Dokumen, Program, Anggota, Mitra],
-  globals: [Pengaturan, Maratua, HalamanTim, HalamanMitra],
+  globals: [Pengaturan, Maratua, HalamanTim, HalamanMitra, TeksLanding],
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
   plugins: [
     vercelBlobStorage({
