@@ -222,7 +222,9 @@ Berdasarkan `prototype/landing/kamera.html` dan [catatan-landing.md](catatan-lan
   - `camera/napas.ts`: geser dan putar kecil di atas pose dari `path.ts`, plus parallax kursor di desktop. Kamera menyusul target scroll dengan peredaman berbasis waktu (bukan per frame), jadi terasa sama di 60 dan 144 fps.
   - Gerak benda (melayang, bergoyang, berdenyut) memakai fase acak per benda supaya tidak serentak. Sirip penyu dan ikan terpisah (catatan-landing bagian 9 dan 10) diputar di titik sendi masing-masing; titik putar sirip penyu Bab 1 dan 3 tercatat di catatan-landing bagian 10.
   - Render dijeda saat `document.visibilityState` bukan `visible`. Di HP, jumlah partikel dikurangi lewat `config.ts`.
-- `Landing.tsx`: komponen client yang memasang canvas setelah teks dan poster tampil (PRD B3), dengan `dynamic(() => import(...), { ssr: false })`.
+- `components/landing/Panggung.tsx`: komponen client yang membungkus bagian Bab 1 sampai 3 dan memuat `scenes/mesin.ts` lewat `import()` saat peramban senggang, setelah teks dan poster tampil (PRD B3). Kanvas menempel (`position: sticky`) di belakang bagian bab yang sama dengan versi poster.
+- Segmen scroll diukur dari DOM, bukan dari angka tetap. Bagian bab bertanda `data-segmen="diam-N"` adalah segmen diam; elemen `.sela` bertanda `data-segmen="pindah-..."` di antara bab adalah segmen pindah. Tinggi `.sela` dari `PANJANG_PINDAH` di `config.ts` dan elemen itu hanya tampil di mode 3D, jadi versi poster tidak berubah.
+- Pin Bab 2 dan kata Bab 3 tetap elemen HTML. Mesin menggeser letaknya setiap frame ke titik adegan yang sesuai dan menyembunyikannya di luar bab yang sedang diam.
 
 **Teks dan interaksi:**
 - Semua teks bab dari global Teks Landing dirender sebagai HTML di server (PRD B5) dan ditumpuk di atas canvas.
