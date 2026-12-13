@@ -161,8 +161,38 @@ async function seed(hapus: boolean) {
   const namaMedia = (nama: string) => 'contoh-program-' + nama + '.webp'
   const namaLogo = 'contoh-mitra-logo.webp'
   const contoh = { contoh: { equals: true } }
+  function isiLanding(programId: Map<string, number>) {
+    const unggulan = [
+      'airlindung-maratua',
+      'sahabat-laut-maratua',
+      'ragam-rasa-bahari',
+      'cekatan',
+      'manguyung-cup',
+    ]
+    return payload.updateGlobal({
+      slug: 'teksLanding',
+      context: context(),
+      data: {
+        bab3: {
+          masalah: {
+            air: { program: programId.get('airlindung-maratua') ?? null },
+            sampah: { program: programId.get('pilah-bahari') ?? null },
+            pesisir: { program: programId.get('jaga-pesisir') ?? null },
+            sehat: { program: programId.get('cekatan') ?? null },
+            usaha: { program: programId.get('ragam-rasa-bahari') ?? null },
+          },
+        },
+        bab5: {
+          programUnggulan: unggulan
+            .map((slug) => programId.get(slug))
+            .filter((id) => id !== undefined),
+        },
+      },
+    })
+  }
   try {
     if (hapus) {
+      await isiLanding(new Map())
       await payload.updateGlobal({ slug: 'maratua', data: kosong, context: context() })
       for (const collection of ['programs', 'anggota', 'mitra'] as const)
         await payload.delete({ collection, where: contoh, context: context() })
@@ -228,12 +258,15 @@ async function seed(hapus: boolean) {
     }
     const { docs } = await payload.find({
       collection: 'programs',
-      where: { slug: { in: jaga.map((k) => k.slug) } },
+      where: {
+        slug: { in: [...jaga.map((k) => k.slug), ...kartu.map(([, nama]) => slugProgram(nama))] },
+      },
       pagination: false,
       depth: 0,
       context: context(),
     })
     const programId = new Map(docs.map((p) => [p.slug, p.id]))
+    await isiLanding(programId)
     await payload.updateGlobal({
       slug: 'maratua',
       context: context(),

@@ -1,17 +1,91 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
-import { Bab1Poster } from '@/components/landing/Bab1Poster'
+import { Footer } from '@/components/kerangka/Footer'
+import { Navbar } from '@/components/kerangka/Navbar'
+import { Landing } from '@/components/landing/Landing'
+import { PosterBab } from '@/components/landing/PosterBab'
+import { getTeksLanding } from '@/server/landing'
+import { getMaratua } from '@/server/maratua'
+import { getMitra } from '@/server/mitra'
 import { getPengaturan } from '@/server/pengaturan'
+import { getProgramList } from '@/server/program'
+import { getTim } from '@/server/tim'
 import styles from './page.module.css'
+import { siteUrl } from './siteUrl'
+import { situsTerkunci } from './situs'
 
-export const metadata: Metadata = {
-  title: { absolute: 'Maratua | Manguyung Maratua 2027' },
-  description:
-    'Satu pulau atol, dua kampung, satu musim KKN bersama warga. Website lengkap hadir Februari 2027.',
+// Penanda "Sekarang di sini" Bab 6 bergantung pada tanggal hari ini.
+export const revalidate = 3600
+
+export function generateMetadata(): Metadata {
+  if (situsTerkunci()) {
+    return {
+      title: { absolute: 'Maratua | Manguyung Maratua 2027' },
+      description:
+        'Satu pulau atol, dua kampung, satu musim KKN bersama warga. Website lengkap hadir Februari 2027.',
+    }
+  }
+  return {
+    title: { absolute: 'Manguyung Maratua 2027' },
+    description:
+      'Satu pulau atol, dua kampung, satu musim KKN bersama warga. Tim KKN-PPM UGM 2027 di Teluk Harapan dan Payung-Payung, Pulau Maratua.',
+  }
 }
 
-export default async function SegeraHadir() {
+export default async function Beranda() {
+  if (situsTerkunci()) return <SegeraHadir />
+
+  const [teks, { kampung }, program, tim, mitra, pengaturan] = await Promise.all([
+    getTeksLanding(),
+    getMaratua(),
+    getProgramList(),
+    getTim(),
+    getMitra(),
+    getPengaturan(),
+  ])
+  const sosial = [
+    pengaturan.instagram,
+    pengaturan.tiktok,
+    pengaturan.email && { ...pengaturan.email, label: 'Email tim' },
+    pengaturan.whatsapp,
+  ].filter((t) => t !== null)
+  const organisasi = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Manguyung Maratua 2027',
+    url: siteUrl.href,
+    logo: new URL('/logo.svg', siteUrl).href,
+    sameAs: [pengaturan.instagram.href, pengaturan.tiktok.href],
+  }
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organisasi) }}
+      />
+      <a className="lewati" href="#isi">
+        Lewati ke isi
+      </a>
+      {/* Tombol proposal navbar disembunyikan supaya hanya ada satu aksen oranye (DESIGN.md 7.2). */}
+      <Navbar proposalUrl={null} />
+      <main id="isi">
+        <Landing
+          teks={teks}
+          kampung={kampung}
+          program={program}
+          tim={tim}
+          mitra={mitra}
+          pengaturan={pengaturan}
+        />
+      </main>
+      <Footer labelStatus={pengaturan.labelStatus} sosial={sosial} />
+    </>
+  )
+}
+
+async function SegeraHadir() {
   const { instagram, tiktok, proposalUrl } = await getPengaturan()
   // Tombol oranye untuk aksi terpenting: proposal bila sudah diunggah, selain itu Instagram.
   const tautan = [
@@ -22,7 +96,7 @@ export default async function SegeraHadir() {
 
   return (
     <div className={styles.layar}>
-      <Bab1Poster />
+      <PosterBab bab={1} prioritas />
 
       <header className={styles.kepala}>
         <Image

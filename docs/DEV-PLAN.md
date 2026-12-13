@@ -71,6 +71,29 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 
 **Selesai bila:** `pnpm dev` membuka "Segera hadir" dan `/admin` di lokal, CI hijau, dan URL pratinjau Vercel bisa dibuka.
 
+## 6.5 Landing
+
+**Keputusan (13 Desember 2026):**
+- 6.5 dikerjakan per bagian, setiap bagian satu siklus dengan diskusi dan merge sendiri. 6.5a: global Teks Landing dan semua bab sebagai HTML di atas poster. 6.5b: mesin Three.js dan Bab 0–3. 6.5c: Bab 4–7 dan transisi. 6.5d: kartu interaktif, indikator bab, Lewati cerita, uji HP.
+- Poster memakai lapisan WebP yang sama dengan adegan 3D, ditumpuk lewat CSS. Posisi lapisan per bab (desktop dan HP) diukur dari frame page 08 dan disimpan di `web/src/scenes/config.ts`, supaya mesin 3D memakai data yang sama.
+- Versi poster adalah versi tanpa 3D (PRD B4): tanpa indikator bab dan tanpa Lewati cerita, tombol Unduh proposal menempel di bawah sampai Bab 7. Isi kartu Bab 2 (kampung), Bab 3 (masalah), dan Bab 4 (klaster) tampil sebagai daftar statis di bawah poster.
+- Kartu kampung Bab 2 memakai blok `kampung` dari global Halaman Maratua, jadi isinya cukup diisi di satu tempat.
+- Angka di teks landing dihitung dari data: jumlah program per kampung, jumlah anggota, dan jumlah program. Teks admin memakai token `{jumlah}`; bila datanya belum ada, angkanya tidak ditampilkan.
+- Penanda "Sekarang di sini" Bab 6 dihitung dari tanggal penerjunan dan penarikan di Pengaturan, tanpa field admin.
+- `/` menampilkan landing di lokal dan pratinjau. Di produksi selama `SITE_LIVE` belum `true`, `/` tetap "Segera hadir".
+- Theatre.js hanya alat penyetel di `next dev` (`?studio`). Angka hasil setelan disalin ke `scenes/config.ts`; Theatre tidak ikut ke bundle produksi.
+
+**Pola transisi antarbab** (dikerjakan di 6.5b–c; pola "tutup layar, ganti adegan, buka" dari `prototype/landing/kamera.html`):
+
+| Perpindahan | Pola |
+|---|---|
+| 1 ke 2 | Awan penutup (shader fbm): tutup, ganti adegan, buka sambil kamera Bab 2 turun dan berputar pelan |
+| 2 ke 3 | Menyelam menembus permukaan lewat jalur kamera, dengan kilat permukaan dan gelembung |
+| 3 ke 4 | Menerus: kamera naik di kolom air (`transisi-kolom-air`), karang dekat lewat di kiri dan kanan (`transisi-karang-dekat`) |
+| 4 ke 5 | Menerus: kamera terus naik di kolom yang sama, warna latar dari biru dalam ke toska terang |
+| 5 ke 6 | Buih penutup: shader yang sama dengan awan 1 ke 2, warna dan uniform buih, tanpa gambar baru |
+| 6 ke 7 | Menerus: kamera bergeser ke kanan menyusuri pantai, strip laut dan pasir berulang, langit pagi berubah ke senja dari kode, butir pasir melayang |
+
 ## Keputusan
 
 - Fase 6 dibagi mengikuti page pen.dev, setiap subfase memuat antarmuka dan backend (11 Desember 2026).

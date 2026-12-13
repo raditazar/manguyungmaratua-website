@@ -100,12 +100,14 @@ export interface Config {
     maratua: Maratua;
     halamanTim: HalamanTim;
     halamanMitra: HalamanMitra;
+    teksLanding: TeksLanding;
   };
   globalsSelect: {
     pengaturan: PengaturanSelect<false> | PengaturanSelect<true>;
     maratua: MaratuaSelect<false> | MaratuaSelect<true>;
     halamanTim: HalamanTimSelect<false> | HalamanTimSelect<true>;
     halamanMitra: HalamanMitraSelect<false> | HalamanMitraSelect<true>;
+    teksLanding: TeksLandingSelect<false> | TeksLandingSelect<true>;
   };
   locale: null;
   widgets: {
@@ -731,6 +733,104 @@ export interface HalamanMitra {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teksLanding".
+ */
+export interface TeksLanding {
+  id: number;
+  pemuat?: string | null;
+  bab1?: {
+    judul?: string | null;
+    kalimat?: string | null;
+    ajakan?: string | null;
+  };
+  bab2?: {
+    judul?: string | null;
+    isi?: string | null;
+  };
+  bab3?: {
+    masalah?: {
+      air?: {
+        kata?: string | null;
+        kalimat?: string | null;
+        isi?: string | null;
+        program?: (number | null) | Program;
+      };
+      sampah?: {
+        kata?: string | null;
+        kalimat?: string | null;
+        isi?: string | null;
+        program?: (number | null) | Program;
+      };
+      pesisir?: {
+        kata?: string | null;
+        kalimat?: string | null;
+        isi?: string | null;
+        program?: (number | null) | Program;
+      };
+      sehat?: {
+        kata?: string | null;
+        kalimat?: string | null;
+        isi?: string | null;
+        program?: (number | null) | Program;
+      };
+      usaha?: {
+        kata?: string | null;
+        kalimat?: string | null;
+        isi?: string | null;
+        program?: (number | null) | Program;
+      };
+    };
+    penutup?: string | null;
+  };
+  bab4?: {
+    /**
+     * {jumlah} diganti jumlah anggota secara otomatis.
+     */
+    judul?: string | null;
+    isi?: string | null;
+    klaster?: {
+      saintek?: {
+        bidang?: string | null;
+        fokus?: string | null;
+      };
+      soshum?: {
+        bidang?: string | null;
+        fokus?: string | null;
+      };
+      agro?: {
+        bidang?: string | null;
+        fokus?: string | null;
+      };
+      medika?: {
+        bidang?: string | null;
+        fokus?: string | null;
+      };
+      multidisipliner?: {
+        bidang?: string | null;
+        fokus?: string | null;
+      };
+    };
+  };
+  bab5?: {
+    judul?: string | null;
+    /**
+     * {jumlah} diganti jumlah program secara otomatis.
+     */
+    isi?: string | null;
+    programUnggulan?: (number | Program)[] | null;
+  };
+  bab6?: {
+    judul?: string | null;
+    persiapan?: string | null;
+  };
+  bab7?: {
+    kalimat?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pengaturan_select".
  */
 export interface PengaturanSelect<T extends boolean = true> {
@@ -866,6 +966,136 @@ export interface HalamanMitraSelect<T extends boolean = true> {
       };
   emailSponsorship?: T;
   waSponsorship?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teksLanding_select".
+ */
+export interface TeksLandingSelect<T extends boolean = true> {
+  pemuat?: T;
+  bab1?:
+    | T
+    | {
+        judul?: T;
+        kalimat?: T;
+        ajakan?: T;
+      };
+  bab2?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+      };
+  bab3?:
+    | T
+    | {
+        masalah?:
+          | T
+          | {
+              air?:
+                | T
+                | {
+                    kata?: T;
+                    kalimat?: T;
+                    isi?: T;
+                    program?: T;
+                  };
+              sampah?:
+                | T
+                | {
+                    kata?: T;
+                    kalimat?: T;
+                    isi?: T;
+                    program?: T;
+                  };
+              pesisir?:
+                | T
+                | {
+                    kata?: T;
+                    kalimat?: T;
+                    isi?: T;
+                    program?: T;
+                  };
+              sehat?:
+                | T
+                | {
+                    kata?: T;
+                    kalimat?: T;
+                    isi?: T;
+                    program?: T;
+                  };
+              usaha?:
+                | T
+                | {
+                    kata?: T;
+                    kalimat?: T;
+                    isi?: T;
+                    program?: T;
+                  };
+            };
+        penutup?: T;
+      };
+  bab4?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+        klaster?:
+          | T
+          | {
+              saintek?:
+                | T
+                | {
+                    bidang?: T;
+                    fokus?: T;
+                  };
+              soshum?:
+                | T
+                | {
+                    bidang?: T;
+                    fokus?: T;
+                  };
+              agro?:
+                | T
+                | {
+                    bidang?: T;
+                    fokus?: T;
+                  };
+              medika?:
+                | T
+                | {
+                    bidang?: T;
+                    fokus?: T;
+                  };
+              multidisipliner?:
+                | T
+                | {
+                    bidang?: T;
+                    fokus?: T;
+                  };
+            };
+      };
+  bab5?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+        programUnggulan?: T;
+      };
+  bab6?:
+    | T
+    | {
+        judul?: T;
+        persiapan?: T;
+      };
+  bab7?:
+    | T
+    | {
+        kalimat?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
