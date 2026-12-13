@@ -1,16 +1,17 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useModeLanding } from '@/hooks/useModeLanding'
-import { BATAS_PEMUAT_MS } from '@/scenes/config'
+import { ALUR, BATAS_PEMUAT_MS, JUDUL_BAB } from '@/scenes/config'
 import styles from './Panggung.module.css'
 
 type Tahap = 'menunggu' | '3d' | 'poster'
 
 /**
- * Panggung Bab 1 sampai 3: poster tampil lebih dulu (PRD B3), adegan 3D dimuat diam-diam di belakangnya,
+ * Panggung tujuh bab: poster tampil lebih dulu (PRD B3), adegan 3D dimuat di belakangnya,
  * lalu menggantikan poster dengan komposisi yang sama. Gagal, terlalu lambat, atau FPS rendah: tetap poster.
  */
 export function Panggung({
@@ -27,7 +28,6 @@ export function Panggung({
   const [kemajuan, setKemajuan] = useState(0)
   const panggung = useRef<HTMLDivElement>(null)
   const wadah = useRef<HTMLDivElement>(null)
-  const kilat = useRef<HTMLDivElement>(null)
   const jangkar = useRef<{ el: HTMLElement; geser: number } | null>(null)
   const diam = useRef({ nilai: false })
   const [jeda, setJeda] = useState(false)
@@ -36,7 +36,8 @@ export function Panggung({
     if (mode !== '3d') return
     let status: 'memuat' | 'aktif' | 'mati' = 'memuat'
     let henti: (() => void) | null = null
-    if (new URLSearchParams(location.search).has('diam')) diam.current.nilai = true
+    const opsi = new URLSearchParams(location.search)
+    if (opsi.has('diam')) diam.current.nilai = true
 
     const matikan = (alasan: unknown) => {
       if (status === 'mati') return
@@ -44,11 +45,8 @@ export function Panggung({
         console.info('[landing] kembali ke poster:', alasan)
       if (status === 'aktif') {
         // Simpan posisi baca supaya halaman tidak melompat saat jarak antarbab hilang.
-        const bab = [
-          ...(panggung.current?.querySelectorAll<HTMLElement>('[data-segmen^="diam"]') ?? []),
-        ]
-        const el = bab.find((b) => b.getBoundingClientRect().bottom > 0)
-        if (el) jangkar.current = { el, geser: Math.max(0, -el.getBoundingClientRect().top) }
+        const el = panggung.current?.querySelector<HTMLElement>('[data-segmen][data-aktif]')
+        if (el) jangkar.current = { el, geser: 0 }
       }
       status = 'mati'
       clearTimeout(batas)
@@ -56,27 +54,31 @@ export function Panggung({
       henti = null
       setTahap('poster')
     }
-    const batas = setTimeout(() => {
-      if (status === 'memuat') matikan('batas waktu')
-    }, BATAS_PEMUAT_MS)
+    const batas = setTimeout(
+      () => {
+        if (status === 'memuat') matikan('batas waktu')
+      },
+      opsi.get('mode') === '3d' ? 45000 : BATAS_PEMUAT_MS,
+    )
 
     const muat = () =>
       import('@/scenes/mesin').then(({ mulai }) => {
         const el = panggung.current
-        if (status !== 'memuat' || !el || !wadah.current || !kilat.current) return
+        if (status !== 'memuat' || !el || !wadah.current) return
         henti = mulai({
           panggung: el,
           wadah: wadah.current,
-          kilat: kilat.current,
           diam: diam.current,
           kemajuan: setKemajuan,
           siap() {
             if (status !== 'memuat') return
             const bab1 = el.querySelector<HTMLElement>('[data-segmen]')
-            // Hanya beralih selama pembaca masih di Bab 1, supaya scroll tidak melompat.
-            if (bab1 && scrollY > bab1.offsetHeight / 2) return matikan('pembaca sudah lewat Bab 1')
+            // Di luar pratinjau paksa, pertahankan posisi baca bila sudah melewati Bab 1.
+            if (opsi.get('mode') !== '3d' && bab1 && scrollY > bab1.offsetHeight / 2)
+              return matikan('pembaca sudah lewat Bab 1')
             status = 'aktif'
             clearTimeout(batas)
+            setJeda(diam.current.nilai)
             setTahap('3d')
           },
           gagal: matikan,
@@ -98,6 +100,24 @@ export function Panggung({
   }, [mode])
 
   useLayoutEffect(() => {
+    if (tahap === '3d' && wadah.current) {
+      // Tautan uji mulai sedikit sebelum transisi yang ingin ditinjau.
+      const opsi = new URLSearchParams(location.search)
+      const bab = Number(opsi.get('bab'))
+      const tujuan = [
+        0,
+        ALUR.atol,
+        ALUR.laut + 0.6,
+        ALUR.terumbu,
+        ALUR.program,
+        ALUR.pantai,
+        ALUR.akhir,
+      ][bab - 1]
+      if (opsi.get('mode') === '3d' && tujuan !== undefined) {
+        scrollTo({ top: tujuan * wadah.current.clientHeight, behavior: 'instant' })
+      }
+      return
+    }
     const j = jangkar.current
     if (tahap !== 'poster' || !j) return
     jangkar.current = null
@@ -110,13 +130,13 @@ export function Panggung({
     <div
       ref={panggung}
       className={`${styles.panggung} ${className ?? ''}`}
-      data-mode={tahap === '3d' ? '3d' : undefined}
+      data-mode={coba3d && tahap === '3d' ? '3d' : undefined}
+      style={coba3d && tahap === '3d' ? { height: (1 + ALUR.akhir) * 100 + 'svh' } : undefined}
     >
       {coba3d ? (
         <div ref={wadah} className={styles.wadah} aria-hidden="true">
           <div className={styles.redup} data-redup="2" />
           <div className={styles.redup} data-redup="3" />
-          <div ref={kilat} className={styles.kilat} />
         </div>
       ) : null}
       {coba3d && tahap === 'menunggu' ? (
@@ -135,19 +155,37 @@ export function Panggung({
           </span>
         </div>
       ) : null}
-      {tahap === '3d' ? (
+      {coba3d ? (
         // Gerak idle berjalan terus, jadi pembaca perlu cara menghentikannya (WCAG 2.2.2).
         <div className={styles.kendali}>
+          <ol aria-label="Posisi cerita" className={styles.indeks}>
+            {JUDUL_BAB.map((judul, i) => (
+              <li key={judul} data-indeks>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <span>{judul}</span>
+              </li>
+            ))}
+          </ol>
+          <span className={styles.jalur} aria-hidden="true">
+            <span />
+          </span>
           <button
             type="button"
             className={styles.tombolJeda}
+            aria-label={jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
+            title={jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
             onClick={() => {
               diam.current.nilai = !jeda
               setJeda(!jeda)
             }}
           >
-            {jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d={jeda ? 'M4 2 14 8 4 14Z' : 'M3 2H6V14H3Z M10 2H13V14H10Z'} />
+            </svg>
           </button>
+          <Link href="/program" className={styles.lewati}>
+            Lewati cerita <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       ) : null}
       {children}

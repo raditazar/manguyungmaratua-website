@@ -1,96 +1,114 @@
 import { CatmullRomCurve3, Euler, MathUtils, Quaternion, Vector3 } from 'three'
+import { ALUR, PETA, PIN_KAMPUNG, TR } from '../config'
+import { tinggiPandang } from '../tata'
 
-import { JALUR_MENYELAM, MAJU_DIAM, POSE, TR } from '../config'
-
-/** Garis waktu scroll Bab 1 sampai 3: diam, pindah (awan), diam, pindah (menyelam), diam. */
-export const SEGMEN = [
-  { jenis: 'diam', bab: 0 },
-  { jenis: 'pindah', bab: 0 },
-  { jenis: 'diam', bab: 1 },
-  { jenis: 'pindah', bab: 1 },
-  { jenis: 'diam', bab: 2 },
-] as const
-
-const arah = (pitch: number) =>
-  new Quaternion().setFromEuler(new Euler(MathUtils.degToRad(pitch), 0, 0, 'YXZ'))
-const posisi = ([x, y, z]: number[]) => new Vector3(x, y, z)
-
-export const POSE_BAB = POSE.map((p) => ({ p: posisi(p), r: arah(p[3]) }))
-const JALUR = JALUR_MENYELAM.map((p) => ({ p: posisi(p), r: arah(p[3]) }))
-const KURVA = new CatmullRomCurve3(JALUR.map((k) => k.p))
-
-const halus = (t: number) => MathUtils.smoothstep(t, 0, 1)
-const lentur = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
-
-export interface Cerita {
-  k: number
-  jenis: 'diam' | 'pindah'
-  bab: number
-  u: number
-  p: Vector3
-  r: Quaternion
-  /** Bab (0, 1, 2) yang perlu digambar. */
-  aktif: number[]
-  /** Awan penutup 0 (terbuka) sampai 1 (tertutup penuh). */
-  tutup: number
-  zoom: number
-  putar: number
+export const langkah = (s: number, a: number, b: number) => MathUtils.smoothstep(s, a, b)
+const rad = MathUtils.degToRad
+const titik = (x: number, y: number, z: number) => new Vector3(x, y, z)
+export const PAN_PASIR = 1.45
+export const langkahPantai = (jalan: number) => langkah(jalan, 0, 0.9)
+export const ujungPantai = (aspek: number) => 12 + PAN_PASIR + 13 * Math.max(1, aspek)
+// Ikuti belokan pendek di atas pasir sebelum menyusuri pantai ke dermaga.
+export const PAN_BELOK = 0.56
+export function susurPantai(aspek: number, senja: number) {
+  return (ujungPantai(aspek) - 12 - PAN_PASIR - PAN_BELOK) * senja * langkah(senja, 0, 0.47)
 }
 
-const MAJU = new Vector3()
-
-/** Kamera dan bab aktif dari posisi scroll saja (s = indeks segmen + kemajuan di dalamnya). */
-export function cerita(s: number): Cerita {
-  const k = Math.min(SEGMEN.length - 1, Math.max(0, Math.floor(s)))
-  const u = MathUtils.clamp(s - k, 0, 1)
-  const { jenis, bab } = SEGMEN[k]
-  const c: Cerita = {
-    k,
-    jenis,
-    bab,
-    u,
-    p: new Vector3(),
-    r: new Quaternion(),
-    aktif: [bab],
-    tutup: 0,
-    zoom: 0,
-    putar: 0,
+/** Sumbu Y = ketinggian dari permukaan laut. Titik (0,0,0) berada di air laguna. */
+export function buatJalur(aspek: number) {
+  const tegak = aspek < 0.95
+  const tinggi = tegak ? Math.max(54, 23 / aspek) : 42
+  // Sisakan tempat untuk kartu kampung di kiri pin dan panel atol di kanan.
+  const teluk = (PIN_KAMPUNG.telukHarapan[0] / 100 - 0.5) * PETA.lebar
+  const sisi = teluk + tinggiPandang(tinggi) * aspek * (tegak ? 0.21 : 0.18)
+  const depan = tegak ? 9 : 0.5
+  const naik = new CatmullRomCurve3([
+    titik(0, 3, 11),
+    titik(-0.35, 5.5, 12),
+    titik(-0.6, 12, 15),
+    titik(sisi * 0.24, 23, 14),
+    titik(sisi * 0.72, tinggi * 0.87, 7 + depan * 0.6),
+    titik(sisi, tinggi, depan),
+  ])
+  const turun = new CatmullRomCurve3([
+    titik(sisi, tinggi, depan),
+    titik(sisi * 0.48, tinggi * 0.72, depan * 0.55),
+    titik(0.7, tinggi * 0.4, 1.6),
+    titik(0, 7, 0.4),
+    titik(0, 1, 0.2),
+    titik(0, -4, -0.1),
+    titik(-0.35, -11, -1.5),
+    titik(0, -15, -6),
+  ])
+  const p = new Vector3()
+  const r = new Quaternion()
+  const putar = new Euler()
+  return {
+    baca(s: number) {
+      const terbang = langkah(s, ALUR.terbang, ALUR.atol)
+      const selam = langkah(s, ALUR.selam, ALUR.laut)
+      const renang = langkah(s, ALUR.laut, ALUR.naik)
+      const karang = langkah(s, ALUR.naik, ALUR.terumbu)
+      const tim = langkah(s, ALUR.terumbu, ALUR.dangkal)
+      const dangkal = langkah(s, ALUR.dangkal, ALUR.program)
+      const kartu = langkah(s, ALUR.program, ALUR.muncul)
+      const muncul = langkah(s, ALUR.muncul, ALUR.pantai)
+      const jalan = langkah(s, ALUR.pantai, ALUR.pulang)
+      const menujuAir = langkah(s, ALUR.pulang, ALUR.lepas)
+      const senja = langkah(s, ALUR.lepas - 0.1, ALUR.dermaga)
+      let pitch = -90
+      let bank = 0
+      if (s < ALUR.terbang) {
+        const u = langkah(s, 0, ALUR.terbang)
+        p.set(0, 2.5 + 0.5 * u, 13 - 2 * u)
+        pitch = -3.1 - 3.9 * u
+      } else if (s < ALUR.atol) {
+        naik.getPoint(terbang, p)
+        pitch = -7 - 83 * terbang
+        bank = TR.bank * Math.sin(terbang * Math.PI * 1.5) * Math.sin(terbang * Math.PI)
+      } else if (s < ALUR.laut) {
+        turun.getPoint(selam, p)
+        pitch = -90 + 90 * langkah(selam, 0.54, 1)
+        bank = -TR.bank * 0.65 * Math.sin(selam * Math.PI) ** 2
+      } else if (s < ALUR.naik) {
+        p.set(0.21 * renang * aspek, -15 + 0.12 * Math.sin(renang * Math.PI), -6 - renang * 0.7)
+        pitch = 0
+      } else {
+        // Leher terumbu, air dangkal, lalu bergerak sejajar pantai.
+        const belok = Math.sin(karang * Math.PI)
+        p.set(
+          MathUtils.lerp(0.21 * aspek, 1.5, karang) +
+            0.7 * tim +
+            1.8 * dangkal +
+            5 * kartu +
+            3 * muncul +
+            PAN_PASIR * langkahPantai(jalan) +
+            PAN_BELOK * menujuAir +
+            susurPantai(aspek, senja),
+          -15 + 6 * karang + 0.6 * tim + 4.7 * dangkal + 0.7 * kartu + 6 * muncul - 0.9 * senja,
+          -6.7 - 7.3 * karang - 1.7 * tim - 5.3 * dangkal - 3 * kartu - 3 * muncul - 2 * senja,
+        )
+        pitch = 9 * belok + 5 * Math.sin(dangkal * Math.PI) - 16 * muncul + 17.8 * senja
+        bank = -2 * belok + 1.2 * Math.sin(muncul * 2 * Math.PI)
+      }
+      r.setFromEuler(putar.set(rad(pitch), 0, rad(bank), 'YXZ'))
+      return {
+        p,
+        r,
+        terbang,
+        selam,
+        renang,
+        pitch,
+        karang,
+        tim,
+        dangkal,
+        kartu,
+        muncul,
+        jalan,
+        menujuAir,
+        senja,
+      }
+    },
   }
-
-  if (jenis === 'diam') {
-    c.p.copy(POSE_BAB[bab].p)
-    c.r.copy(POSE_BAB[bab].r)
-    c.p.add(
-      MAJU.set(0, 0, -1)
-        .applyQuaternion(c.r)
-        .multiplyScalar(u * MAJU_DIAM),
-    )
-  } else if (bab === 0) {
-    // Awan penutup: Bab 1 maju sedikit, layar tertutup, adegan berganti, awan membuka ke Bab 2 yang turun dari atas.
-    c.zoom = u * TR.zoom
-    if (u < TR.ganti) {
-      const e = halus(u / TR.ganti)
-      c.p.copy(POSE_BAB[0].p).add(MAJU.set(0, TR.naikA * e, -TR.majuA * e))
-      c.r.copy(POSE_BAB[0].r)
-      c.tutup = halus((u - TR.tutup) / (TR.ganti - TR.tutup))
-    } else {
-      const b = (u - TR.ganti) / (1 - TR.ganti)
-      const e = 1 - (1 - b) ** 3
-      c.p.copy(POSE_BAB[1].p).add(MAJU.set(0, TR.tinggiB * (1 - e), 0))
-      c.r.copy(POSE_BAB[1].r)
-      c.putar = MathUtils.degToRad(TR.putarB) * (1 - e)
-      c.aktif = [1]
-      c.tutup = 1 - halus((u - TR.ganti) / (TR.buka - TR.ganti))
-    }
-  } else {
-    // Menyelam menembus permukaan lewat jalur kamera.
-    const t = lentur(u)
-    const n = JALUR.length - 1
-    const f = Math.min(n - 1e-6, t * n)
-    const i = Math.floor(f)
-    KURVA.getPoint(t, c.p)
-    c.r.copy(JALUR[i].r).slerp(JALUR[i + 1].r, halus(f - i))
-    c.aktif = [1, 2]
-  }
-  return c
 }
+export type Pose = ReturnType<ReturnType<typeof buatJalur>['baca']>
