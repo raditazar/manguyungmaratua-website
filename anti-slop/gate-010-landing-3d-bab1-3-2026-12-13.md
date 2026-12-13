@@ -80,3 +80,10 @@ Design Read: beranda cerita tujuh bab untuk warga, kampus, dan calon sponsor, di
 **Catatan terbuka**
 - Uji HP asli (kelas menengah) masuk 6.5d.
 - Saat dijeda, kamera kembali ke pose diam tanpa napas, jadi ada geser kecil saat jeda dan lanjut.
+
+**Pratinjau (13 Desember 2026)**
+- Build pratinjau `9a4e24a` berhasil (status GitHub Vercel: success).
+- `/` di pratinjau, jendela 1480 px: poster lalu `data-mode="3d"`, kanvas, dan tombol "Jeda gerak"; tanpa overflow horizontal; 0 gambar gagal dimuat.
+- Bab 2 dengan dua pin di atas kampung dan Bab 3 dengan lima kata bergaris bawah tampil sama dengan lokal.
+- Console: hanya galat dari ekstensi dompet kripto di peramban penguji (`requestProvider.js`).
+- Production belum berubah sampai merge; sesudah merge `/` harus tetap "Segera hadir".
