@@ -71,6 +71,8 @@ export interface Config {
     media: Media;
     dokumen: Dokumen;
     programs: Program;
+    anggota: Anggota;
+    mitra: Mitra;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +84,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     dokumen: DokumenSelect<false> | DokumenSelect<true>;
     programs: ProgramsSelect<false> | ProgramsSelect<true>;
+    anggota: AnggotaSelect<false> | AnggotaSelect<true>;
+    mitra: MitraSelect<false> | MitraSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -94,10 +98,14 @@ export interface Config {
   globals: {
     pengaturan: Pengaturan;
     maratua: Maratua;
+    halamanTim: HalamanTim;
+    halamanMitra: HalamanMitra;
   };
   globalsSelect: {
     pengaturan: PengaturanSelect<false> | PengaturanSelect<true>;
     maratua: MaratuaSelect<false> | MaratuaSelect<true>;
+    halamanTim: HalamanTimSelect<false> | HalamanTimSelect<true>;
+    halamanMitra: HalamanMitraSelect<false> | HalamanMitraSelect<true>;
   };
   locale: null;
   widgets: {
@@ -264,6 +272,38 @@ export interface Program {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "anggota".
+ */
+export interface Anggota {
+  id: number;
+  nama: string;
+  peran: 'anggota' | 'dpl';
+  klaster?: ('saintek' | 'soshum' | 'agro' | 'medika' | 'multidisipliner') | null;
+  prodi?: string | null;
+  fakultas: string;
+  foto?: (number | null) | Media;
+  urutan?: number | null;
+  contoh?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mitra".
+ */
+export interface Mitra {
+  id: number;
+  nama: string;
+  logo: number | Media;
+  tingkat: 'utama' | 'pendukung' | 'media';
+  tautan?: string | null;
+  urutan?: number | null;
+  contoh?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -301,6 +341,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'programs';
         value: number | Program;
+      } | null)
+    | ({
+        relationTo: 'anggota';
+        value: number | Anggota;
+      } | null)
+    | ({
+        relationTo: 'mitra';
+        value: number | Mitra;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -484,6 +532,36 @@ export interface ProgramsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "anggota_select".
+ */
+export interface AnggotaSelect<T extends boolean = true> {
+  nama?: T;
+  peran?: T;
+  klaster?: T;
+  prodi?: T;
+  fakultas?: T;
+  foto?: T;
+  urutan?: T;
+  contoh?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mitra_select".
+ */
+export interface MitraSelect<T extends boolean = true> {
+  nama?: T;
+  logo?: T;
+  tingkat?: T;
+  tautan?: T;
+  urutan?: T;
+  contoh?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -614,6 +692,45 @@ export interface Maratua {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "halamanTim".
+ */
+export interface HalamanTim {
+  id: number;
+  divisi?:
+    | {
+        nama: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "halamanMitra".
+ */
+export interface HalamanMitra {
+  id: number;
+  alasan?:
+    | {
+        judul: string;
+        isi: string;
+        id?: string | null;
+      }[]
+    | null;
+  fotoAlasan?: (number | null) | Media;
+  labelTingkat?: {
+    utama?: string | null;
+    pendukung?: string | null;
+    media?: string | null;
+  };
+  emailSponsorship?: string | null;
+  waSponsorship?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pengaturan_select".
  */
 export interface PengaturanSelect<T extends boolean = true> {
@@ -708,6 +825,47 @@ export interface MaratuaSelect<T extends boolean = true> {
             };
       };
   contoh?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "halamanTim_select".
+ */
+export interface HalamanTimSelect<T extends boolean = true> {
+  divisi?:
+    | T
+    | {
+        nama?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "halamanMitra_select".
+ */
+export interface HalamanMitraSelect<T extends boolean = true> {
+  alasan?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+        id?: T;
+      };
+  fotoAlasan?: T;
+  labelTingkat?:
+    | T
+    | {
+        utama?: T;
+        pendukung?: T;
+        media?: T;
+      };
+  emailSponsorship?: T;
+  waSponsorship?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

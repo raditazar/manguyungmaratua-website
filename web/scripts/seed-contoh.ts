@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import type { Kampung, Klaster } from '../src/types/contract'
+import sharp from 'sharp'
+import type { Kampung, Klaster, TingkatMitra } from '../src/types/contract'
 import { slugProgram } from '../src/lib/cms/collections/Program'
 import { bawaanMaratua } from '../src/lib/cms/globals/Maratua'
 
@@ -158,17 +159,16 @@ async function seed(hapus: boolean) {
   // Konteks baru mencegah flag skipCloudStorage dari plugin terbawa ke unggahan berikutnya.
   const context = () => ({ lewatiRevalidasi: true })
   const namaMedia = (nama: string) => 'contoh-program-' + nama + '.webp'
+  const namaLogo = 'contoh-mitra-logo.webp'
+  const contoh = { contoh: { equals: true } }
   try {
     if (hapus) {
       await payload.updateGlobal({ slug: 'maratua', data: kosong, context: context() })
-      await payload.delete({
-        collection: 'programs',
-        where: { contoh: { equals: true } },
-        context: context(),
-      })
+      for (const collection of ['programs', 'anggota', 'mitra'] as const)
+        await payload.delete({ collection, where: contoh, context: context() })
       await payload.delete({
         collection: 'media',
-        where: { filename: { in: foto.map(namaMedia) } },
+        where: { filename: { in: [...foto.map(namaMedia), namaLogo] } },
         context: context(),
       })
       return
@@ -263,6 +263,63 @@ async function seed(hapus: boolean) {
         },
       },
     })
+    const anggota = await payload.find({ collection: 'anggota', where: contoh, pagination: false })
+    const fakultas = '[Fakultas]'
+    if (!anggota.docs.some((a) => a.nama === '[Nama DPL contoh]'))
+      await payload.create({
+        collection: 'anggota',
+        context: context(),
+        data: { nama: '[Nama DPL contoh]', peran: 'dpl', fakultas, contoh: true },
+      })
+    for (const klaster of ['saintek', 'soshum', 'agro', 'medika'] as const) {
+      const label = klaster[0].toUpperCase() + klaster.slice(1)
+      for (let n = 1; n <= 4; n++) {
+        const nama = `Anggota Contoh ${label} ${n}`
+        if (!anggota.docs.some((a) => a.nama === nama))
+          await payload.create({
+            collection: 'anggota',
+            context: context(),
+            data: { nama, peran: 'anggota', klaster, prodi: '[Prodi]', fakultas, contoh: true },
+          })
+      }
+    }
+
+    const media = await payload.find({
+      collection: 'media',
+      where: { filename: { equals: namaLogo } },
+      limit: 1,
+    })
+    let logo = media.docs[0]
+    if (!logo) {
+      const data = await sharp({ text: { text: 'Logo contoh', font: 'sans 48' } })
+        .png()
+        .toBuffer()
+      logo = await payload.create({
+        collection: 'media',
+        context: context(),
+        data: { alt: 'Logo contoh', memuatOrang: false },
+        file: { data, size: data.length, mimetype: 'image/png', name: 'contoh-mitra-logo.png' },
+      })
+    }
+    const mitra = await payload.find({ collection: 'mitra', where: contoh, pagination: false })
+    const tingkatan: TingkatMitra[] = [
+      'utama',
+      'utama',
+      'pendukung',
+      'pendukung',
+      'pendukung',
+      'media',
+      'media',
+    ]
+    for (const [i, tingkat] of tingkatan.entries()) {
+      const nama = 'Mitra Contoh ' + (i + 1)
+      if (!mitra.docs.some((m) => m.nama === nama))
+        await payload.create({
+          collection: 'mitra',
+          context: context(),
+          data: { nama, tingkat, logo: logo.id, contoh: true },
+        })
+    }
   } finally {
     await payload.destroy()
   }

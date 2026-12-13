@@ -122,3 +122,33 @@ export const KAMPUNG_DARI_KUNCI: Record<KunciKampung, Kampung> = {
   telukHarapan: 'teluk-harapan',
   payungPayung: 'payung-payung',
 }
+
+export type TingkatMitra = 'utama' | 'pendukung' | 'media'
+
+export interface Anggota {
+  nama: string
+  prodi: string | null
+  fakultas: string
+  foto: Gambar | null
+}
+
+export interface HalamanTim {
+  dpl: Anggota[]
+  klaster: Record<Klaster, Anggota[]>
+  divisi: string[]
+  contoh: boolean
+}
+
+export interface Mitra {
+  nama: string
+  logo: Gambar
+  tautan: string | null
+}
+
+export interface HalamanMitra {
+  alasan: PoinProfil[]
+  fotoAlasan: Gambar | null
+  tingkat: { kunci: TingkatMitra; label: string; mitra: Mitra[] }[]
+  kontak: { email: string | null; wa: string | null }
+  contoh: boolean
+}
