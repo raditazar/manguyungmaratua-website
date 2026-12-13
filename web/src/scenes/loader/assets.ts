@@ -12,7 +12,8 @@ export function buatPemuat(lebar: 960 | 1920, anisotropi: number) {
   function muat(nama: string) {
     let janji = cache.get(nama)
     if (!janji) {
-      janji = pemuat.loadAsync(`/landing/${nama.slice(0, 4)}/${lebar}/${nama}.webp`).then((t) => {
+      const folder = nama.split('-')[0]
+      janji = pemuat.loadAsync(`/landing/${folder}/${lebar}/${nama}.webp`).then((t) => {
         t.colorSpace = SRGBColorSpace
         t.anisotropy = anisotropi
         return t
@@ -20,19 +21,6 @@ export function buatPemuat(lebar: 960 | 1920, anisotropi: number) {
       cache.set(nama, janji)
     }
     return janji
-  }
-
-  /** Muat beberapa berkas sekaligus dan laporkan kemajuan 0 sampai 1. */
-  async function muatSemua(nama: string[], kemajuan?: (p: number) => void) {
-    let selesai = 0
-    return Promise.all(
-      nama.map((n) =>
-        muat(n).then((t) => {
-          kemajuan?.(++selesai / nama.length)
-          return t
-        }),
-      ),
-    )
   }
 
   async function buang() {
@@ -44,7 +32,7 @@ export function buatPemuat(lebar: 960 | 1920, anisotropi: number) {
     cache.clear()
   }
 
-  return { muat, muatSemua, buang }
+  return { muat, buang }
 }
 
 export type Pemuat = ReturnType<typeof buatPemuat>

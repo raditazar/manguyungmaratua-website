@@ -1,85 +1,157 @@
-import { Mesh, Object3D, type CanvasTexture, type MeshBasicMaterial } from 'three'
-
-import { KATA_MASALAH, OBJEK_MASALAH, PARTIKEL } from './config'
-import { kataTekstur } from './effects/kata'
-import { awanPartikel } from './effects/partikel'
-import { susunLapisan, type Bab, type Konteks } from './lapisan'
+import {
+  Group,
+  MathUtils,
+  MirroredRepeatWrapping,
+  Vector3,
+  type PerspectiveCamera,
+  type Scene,
+} from 'three'
+import { URUTAN_MASALAH, type KunciMasalah } from '@/types/contract'
+import { ADEGAN, OBJEK_MASALAH } from './config'
+import { langkah } from './camera/path'
+import { kawanan } from './effects/ikan'
+import { awanPartikel, acakTetap, type Seragam } from './effects/partikel'
+import { objekLaut } from './effects/objek'
+import { panorama, proyeksi, type Bingkai, type Tekstur } from './lapisan'
 import { tinggiPandang } from './tata'
-import { URUTAN_MASALAH } from '@/types/contract'
 
-/** Kata selalu sedikit di depan objeknya dan di atas lapisan mana pun. */
-const DEPAN = 0.5
+// Titik tengah dan tinggi maksimum dalam pecahan layar. Ada ruang di atas untuk kata.
+type Susunan = Record<KunciMasalah, [number, number, number]>
+const lebar: Susunan = {
+  air: [0.135, 0.41, 0.275],
+  sampah: [0.315, 0.49, 0.17],
+  pesisir: [0.505, 0.373, 0.24],
+  sehat: [0.691, 0.49, 0.153],
+  usaha: [0.873, 0.38, 0.19],
+}
+const tegak: Susunan = {
+  air: [0.25, 0.396, 0.163],
+  sampah: [0.742, 0.363, 0.115],
+  pesisir: [0.747, 0.559, 0.135],
+  sehat: [0.262, 0.61, 0.114],
+  usaha: [0.72, 0.764, 0.115],
+}
 
-/** Bab 3: air dalam (latar layar), terumbu, lima objek melayang dengan katanya, penyu bersirip, plankton, gelembung. */
-export function buildBab(ctx: Konteks): Bab {
-  const bab = susunLapisan(3, ctx)
-  const n = ctx.hp ? 1 : 0
-  bab.grup.add(
-    awanPartikel(
+export function posisiObjek(id: KunciMasalah, aspek: number, rasio: number) {
+  const potret = aspek < 0.95
+  const [x, y, h] = (potret ? tegak : lebar)[id]
+  return { x, y, tinggi: Math.min(h, (aspek * (potret ? 0.345 : 0.148)) / rasio) }
+}
+
+export function buatTerumbu(
+  scene: Scene,
+  cam: PerspectiveCamera,
+  t: Tekstur,
+  panggung: HTMLElement,
+  waktu: Seragam,
+  px: number,
+) {
+  const grup = new Group()
+  const ikan = kawanan(waktu)
+  grup.add(ikan)
+  scene.add(grup)
+  const { acak } = acakTetap(104)
+  const jauh = panorama(t('bab3-02-terumbu-jauh'), -40, 0.04, 0.25)
+  jauh.material.map!.wrapS = MirroredRepeatWrapping
+  jauh.material.map!.repeat.x = 3
+  jauh.scale.set(285, 13, 1)
+  jauh.position.set(18, -31.8, -48)
+  grup.add(jauh)
+  const karangDekat = panorama(t('transisi-karang-dekat'), 14, 0.09, 0.16)
+  grup.add(karangDekat)
+  const benda = URUTAN_MASALAH.map((id, i) => {
+    const nama = OBJEK_MASALAH[id]
+    const [w, h] = ADEGAN[3].lapisan.find((l) => l.nama === nama)!.ukuran
+    const obj = objekLaut(t(nama))
+    const el = panggung.querySelector<HTMLElement>('[data-kata="' + id + '"]')!
+    grup.add(obj)
+    const z = 19 + 1.1 * Math.sin(i * 1.84)
+    return { id, el, obj, z, rasio: w / h, fase: acak() * 6.28 }
+  })
+  const titik = new Vector3()
+  function partikel(cincin: boolean, jumlah: number, cepat: [number, number]) {
+    const obj = awanPartikel(
       {
-        jumlah: PARTIKEL.plankton[n],
-        z: [12, 44],
-        ukuran: [1.5, 3.5],
-        cepat: [0.004, 0.012],
-        warna: '#CFF6F0',
-        opasitas: 0.45,
-        urutan: -13,
+        jumlah: cam.aspect < 0.95 ? Math.round(jumlah * 0.55) : jumlah,
+        z: [4, 24],
+        ukuran: cincin ? [4, 15] : [1, 4],
+        cepat,
+        warna: cincin ? '#c5f6ff' : '#fffeec',
+        opasitas: 0,
+        urutan: 18,
+        cincin,
       },
-      ctx.p.aspek,
-      ctx.uWaktu,
-      ctx.px,
-    ),
-    awanPartikel(
-      {
-        jumlah: PARTIKEL.gelembung[n],
-        z: [10, 40],
-        ukuran: [4, 11],
-        cepat: [0.03, 0.07],
-        warna: '#FFFFFF',
-        opasitas: 0.7,
-        urutan: -11,
-        cincin: true,
-      },
-      ctx.p.aspek,
-      ctx.uWaktu,
-      ctx.px,
-    ),
-  )
-
-  const tekstur: CanvasTexture[] = []
-  for (const k of URUTAN_MASALAH) {
-    const objek = bab.lapisan.get(OBJEK_MASALAH[k])
-    const el = ctx.panggung.querySelector<HTMLElement>(`[data-kata="${k}"]`)
-    if (!objek || !el) continue
-    const z = objek.z - DEPAN
-    const vh = tinggiPandang(z)
-    const vw = vh * ctx.p.aspek
-    // Di layar potret kata berada di bawah gradasi gelap judul, jadi tautan HTML tetap tampil sendiri
-    // di atasnya dan mesin hanya menggeser letaknya; teksturnya tidak dibuat.
-    const { bidang, lebarPx, tinggiPx } = ctx.p.potret
-      ? { bidang: new Object3D(), lebarPx: el.offsetWidth, tinggiPx: el.offsetHeight }
-      : kataTekstur(el, Math.min(devicePixelRatio, 2) * 2)
-    const w = (lebarPx / ctx.p.lebar) * vw
-    const h = (tinggiPx / ctx.p.tinggi) * vh
-    const [x, y] = ctx.p.potret ? KATA_MASALAH[k].m : KATA_MASALAH[k].d
-    if (bidang instanceof Mesh) bidang.scale.setScalar(w)
-    // Kata menempel pada objek, jadi ikut melayang; posisinya dihitung relatif terhadap posisi diam objek.
-    bidang.position.set(
-      -vw / 2 + (x / 100) * vw + w / 2 - objek.obj.position.x,
-      vh / 2 - (y / 100) * vh - h / 2 - objek.obj.position.y,
-      DEPAN,
+      2.6,
+      waktu,
+      px,
     )
-    bidang.renderOrder = 10
-    objek.obj.add(bidang)
-    if (bidang instanceof Mesh)
-      tekstur.push((bidang.material as MeshBasicMaterial).map as CanvasTexture)
-    bab.jangkar.push({ el, titik: bidang, pusat: true })
+    cam.add(obj)
+    return obj
   }
-
-  const buangLapisan = bab.buang
-  bab.buang = () => {
-    buangLapisan()
-    for (const t of tekstur) t.dispose()
+  const plankton = partikel(false, 340, [0.004, 0.018])
+  const gelembung = partikel(true, 130, [0.03, 0.075])
+  const busa = partikel(true, 220, [0.34, 0.86])
+  return ({ selam, waktu: t, aspek, pitch, karang, muncul, dangkal }: Bingkai, dt: number) => {
+    const bening = langkah(selam, 0.46, 0.76) * (1 - langkah(muncul, 0.23, 0.56))
+    for (const obj of [plankton, gelembung]) obj.visible = bening > 0
+    plankton.material.uniforms.uOpasitas.value = bening * 0.67
+    gelembung.material.uniforms.uOpasitas.value = bening * 0.58
+    busa.material.uniforms.uOpasitas.value =
+      langkah(selam, 0.39, 0.57) * (1 - langkah(selam, 0.57, 0.89))
+    busa.visible = selam > 0.39 && selam < 0.89
+    grup.visible = selam > 0.64 && dangkal < 1
+    if (!grup.visible) return
+    ikan.position.y = karang * 5
+    ikan.material.uniforms.tampil.value = 0.52 * langkah(selam, 0.72, 1) * (1 - dangkal)
+    if (karang === 1) {
+      jauh.visible = false
+      karangDekat.visible = false
+      for (const { obj } of benda) obj.visible = false
+      return
+    }
+    jauh.visible = karangDekat.visible = true
+    const miring = Math.tan(Math.max(-0.72, (pitch * Math.PI) / 180))
+    jauh.position.y = cam.position.y - 16.8 + 58 * miring
+    jauh.material.opacity = langkah(selam, 0.72, 0.94) * (1 - karang)
+    const w = tinggiPandang(9) * Math.max(1.54, aspek * 1.16)
+    karangDekat.position.set(
+      cam.position.x * 0.92,
+      cam.position.y - w * 0.175 + 14 * miring - karang * 7,
+      -15,
+    )
+    karangDekat.scale.set(w, w * 0.5625, 1)
+    karangDekat.material.opacity = 0.86 * langkah(selam, 0.76, 1) * (1 - karang)
+    const jarakMasuk = 12 * (1 - langkah(selam, 0.68, 1))
+    benda.forEach(({ id, el, obj, z, rasio, fase }) => {
+      const { x, y, tinggi } = posisiObjek(id, aspek, rasio)
+      const u = obj.material.uniforms
+      obj.visible = karang < 0.58
+      if (!obj.visible) return
+      const aktif = el.hasAttribute('data-sorot') || el.getAttribute('aria-expanded') === 'true'
+      const target = aktif ? 1 : 0
+      u.sorot.value = dt ? MathUtils.damp(u.sorot.value, target, 10, dt) : target
+      u.waktu.value = t + fase
+      u.muncul.value =
+        langkah(selam, 0.74, 1) * (0.73 + 0.27 * u.sorot.value) * (1 - langkah(karang, 0.06, 0.58))
+      const besar = tinggiPandang(z) * tinggi * (1 + 0.085 * u.sorot.value)
+      obj.position.set(
+        (x - 0.5) * aspek * tinggiPandang(z) + Math.sin(t * 0.66 + fase) * 0.068,
+        -15 -
+          karang * 8 +
+          (0.5 - y) * tinggiPandang(z) +
+          0.098 * Math.sin(t * 0.91 + fase) +
+          (cam.position.z + 6 + z + jarakMasuk) * Math.min(0, miring),
+        -6 - z - jarakMasuk - karang * 13,
+      )
+      obj.rotation.z = 0.055 * Math.sin(t * 0.64 + fase)
+      obj.scale.set(besar * rasio, besar, 1)
+      if (selam < 0.88) return
+      titik.copy(obj.position)
+      titik.y += besar * 0.5
+      proyeksi(el, titik, cam)
+      const bidang = (100 * besar) / tinggiPandang(cam.position.z - obj.position.z)
+      el.style.setProperty('--bidang', bidang + 'svh')
+      el.style.setProperty('--lebar-benda', bidang * rasio + 'svh')
+    })
   }
-  return bab
 }

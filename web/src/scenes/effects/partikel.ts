@@ -1,11 +1,4 @@
-import {
-  AdditiveBlending,
-  BufferGeometry,
-  Color,
-  Float32BufferAttribute,
-  Points,
-  ShaderMaterial,
-} from 'three'
+import { BufferGeometry, Color, Float32BufferAttribute, Points, ShaderMaterial } from 'three'
 
 import { tinggiPandang } from '../tata'
 
@@ -32,8 +25,9 @@ const FRAG = /* glsl */ `
   void main() {
     float d = length(gl_PointCoord - 0.5);
     float a = uCincin > 0.5
-      ? smoothstep(0.5, 0.42, d) * (0.25 + 0.75 * smoothstep(0.28, 0.44, d))
-      : smoothstep(0.5, 0.0, d);
+      ? (1.-smoothstep(0.42, 0.5, d)) * (0.16 + 0.84 * smoothstep(0.28, 0.44, d))
+      : 1.-smoothstep(0.0, 0.5, d);
+    if(uCincin>.5) a+=.68*(1.-smoothstep(.01,.13,length(gl_PointCoord-vec2(.28,.25))));
     gl_FragColor = vec4(uWarna, a * vA * uOpasitas);
     #include <colorspace_fragment>
   }`
@@ -95,59 +89,6 @@ export function awanPartikel(o: OpsiPartikel, aspek: number, uWaktu: Seragam, px
   })
   const titik = new Points(g, m)
   titik.renderOrder = o.urutan
-  titik.frustumCulled = false
-  return titik
-}
-
-/** Kilau matahari di laut Bab 1: titik kecil berkelip, lebih rapat dekat cakrawala. */
-export function kilau(
-  jumlah: number,
-  laut: { x: number; y: number; w: number; h: number; z: number },
-  uWaktu: Seragam,
-  px: number,
-) {
-  const { acak } = acakTetap(11)
-  const pos: number[] = []
-  const fase: number[] = []
-  const atas = laut.y + laut.h / 2
-  for (let i = 0; i < jumlah; i++) {
-    pos.push(
-      laut.x + (acak() - 0.5) * laut.w * 0.8,
-      atas - acak() ** 1.8 * laut.h * 0.4,
-      -laut.z + 0.2,
-    )
-    fase.push(acak())
-  }
-  const g = new BufferGeometry()
-  g.setAttribute('position', new Float32BufferAttribute(pos, 3))
-  g.setAttribute('aFase', new Float32BufferAttribute(fase, 1))
-  const m = new ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: AdditiveBlending,
-    uniforms: { uWaktu, uPx: { value: px } },
-    vertexShader: /* glsl */ `
-      uniform float uWaktu, uPx;
-      attribute float aFase;
-      varying float vA;
-      void main() {
-        float k = pow(max(0.0, sin(uWaktu * (1.2 + aFase) + aFase * 40.0)), 8.0);
-        vA = k;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = (3.0 + 7.0 * k) * uPx;
-      }`,
-    fragmentShader: /* glsl */ `
-      varying float vA;
-      void main() {
-        vec2 c = gl_PointCoord - 0.5;
-        float a = smoothstep(0.5, 0.0, length(c))
-          + 0.6 * smoothstep(0.06, 0.0, min(abs(c.x), abs(c.y))) * smoothstep(0.5, 0.1, length(c));
-        gl_FragColor = vec4(1.0, 0.97, 0.88, a * vA * 0.8);
-        #include <colorspace_fragment>
-      }`,
-  })
-  const titik = new Points(g, m)
-  titik.renderOrder = -laut.z + 1
   titik.frustumCulled = false
   return titik
 }

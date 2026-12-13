@@ -1,4 +1,4 @@
-/* Panggung Bab 1 sampai 3: kanvas menempel di belakang bagian bab yang sama dengan versi poster. */
+/* Kanvas menempel di belakang bagian bab yang sama dengan versi poster. */
 .panggung {
   position: relative;
   isolation: isolate;
@@ -18,14 +18,6 @@
 
 .panggung[data-mode='3d'] > .wadah {
   opacity: 1;
-}
-
-/* Kilat permukaan air saat kamera menembus laut (Bab 2 ke 3); opasitasnya diatur mesin. */
-.kilat {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: radial-gradient(ellipse at 50% 40%, #e9fffb 0%, #7fe3d6 45%, #1f7fa0 100%);
 }
 
 /* Bab 0: poster Bab 1 sudah tampil, pemuat hanya memberi tahu bahwa adegan sedang disiapkan. */
@@ -70,31 +62,157 @@
   opacity: 0;
 }
 
-/* Tombol jeda menempel di kiri bawah selama panggung terlihat, lalu ikut tergulir di akhir Bab 3. */
+.panggung[data-mode='3d'] {
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  overflow-anchor: none;
+}
+.panggung[data-mode='3d'] > .wadah {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin: 0;
+}
+.panggung:not([data-mode]) .kendali,
+.panggung[data-bab='7'] .lewati {
+  display: none;
+}
 .kendali {
   position: sticky;
-  top: calc(100svh - 44px - var(--space-4));
-  z-index: 2;
-  height: 0;
-  padding-left: var(--space-4);
+  grid-area: 1 / 1;
+  align-self: start;
+  top: 0;
+  height: 100svh;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 0 var(--gutter) 1.5rem;
 }
-
-.tombolJeda {
-  min-height: 44px;
-  padding-inline: var(--space-4);
-  border: 1px solid rgb(46 46 102 / 0.15);
-  border-radius: var(--radius-md);
-  background: rgb(255 255 255 / 0.95);
-  color: var(--brand-navy-900);
-  font-size: var(--text-sm);
+.indeks {
+  position: absolute;
+  top: 50%;
+  left: clamp(1.25rem, 3vw, 4.5rem);
+  translate: 0 -50%;
+  display: grid;
+  gap: clamp(0.4rem, 1.5svh, 1.25rem);
+  padding: 1.1rem;
+  list-style: none;
+  margin: 0;
+  border: 1px solid #ffffff35;
+  border-radius: 1.4rem;
+  color: white;
+  background: #092e468a;
+  backdrop-filter: blur(12px);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.indeks li {
+  display: flex;
+  gap: 0.8rem;
+  opacity: 0.78;
+  transition: opacity 0.3s;
+}
+.indeks [aria-current] {
+  opacity: 1;
+  font-weight: 700;
+}
+.indeks [aria-current] span:first-child {
+  color: #ffdc99;
+}
+.panggung:is([data-bab='2'], [data-bab='3']) .indeks {
+  left: 0.65rem;
+  padding-inline: 0.55rem;
+}
+.panggung:is([data-bab='2'], [data-bab='3']) .indeks span + span {
+  display: none;
+}
+.jalur {
+  position: absolute;
+  top: 81px;
+  inset-inline: 0;
+  height: 2px;
+  background: #fff2;
+}
+.jalur > span {
+  display: block;
+  height: 100%;
+  background: white;
+  transform-origin: left;
+  transform: scaleX(var(--kemajuan, 0));
+}
+.tombolJeda,
+.lewati {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid #ffffff61;
+  border-radius: 50%;
+  background: #04284273;
+  color: white;
   cursor: pointer;
 }
-
-.tombolJeda:hover {
-  background: #fff;
-  border-color: var(--brand-teal-700);
+.lewati {
+  padding: 0 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  text-decoration: none;
+  border-radius: 24px;
 }
-
-.tombolJeda:active {
-  translate: 0 1px;
+.tombolJeda {
+  width: 44px;
+  margin-left: max(0px, 74px - var(--gutter));
+}
+.tombolJeda:hover,
+.lewati:hover {
+  background: #072f49;
+}
+@media (max-width: 63.99rem) {
+  .jalur {
+    top: 65px;
+  }
+  .tombolJeda {
+    position: absolute;
+    top: 78px;
+    right: var(--gutter);
+  }
+  .panggung[data-detail] .tombolJeda {
+    position: static;
+  }
+  .lewati {
+    margin-left: auto;
+    padding: 0 0.8rem;
+  }
+}
+@media (max-width: 63.99rem), (max-height: 560px), (max-aspect-ratio: 0.95) {
+  .panggung .indeks,
+  .panggung[data-bab] .indeks {
+    top: 74px;
+    translate: none;
+    left: var(--gutter);
+    padding: 0.4rem 0.75rem;
+    line-height: 1.35;
+    font-size: 0.75rem;
+  }
+  .indeks li:not([aria-current]),
+  .panggung[data-detail] .indeks {
+    display: none;
+  }
+  .panggung[data-bab='2'] .indeks li span + span {
+    display: inline;
+  }
+}
+@media (min-width: 64rem) and (max-width: 76rem) {
+  .indeks {
+    left: 1rem;
+    padding: 0.8rem;
+  }
+  .panggung[data-bab='2'] .indeks {
+    padding-inline: 0.42rem;
+    left: 0.35rem;
+  }
 }
