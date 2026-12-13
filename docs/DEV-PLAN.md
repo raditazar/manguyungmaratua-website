@@ -46,7 +46,7 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - **6.1:** chip filter dan tag klaster di HP; perilaku navbar saat scroll; isi menu HP; warna Multidisipliner.
 - **6.2:** filter tersimpan di URL; urutan lima kelompok klaster; kapan state "Memuat" dipakai pada halaman statis.
 - **6.3:** bagian jurnal di V1 (diputuskan: keadaan kosong sampai 6.7); gambar peta (diputuskan: lukisan atol Bab 2 untuk V1, peta nyata menyusul); isi kartu jaga (diputuskan: diatur admin di global Maratua).
-- **6.4:** struktur divisi masuk V1 atau tidak; anggota yang tidak mau difoto; urutan tingkat mitra.
+- **6.4:** struktur divisi masuk V1 atau tidak (diputuskan: masuk, daftar diatur admin di global Halaman Tim); anggota yang tidak mau difoto (diputuskan: foto opsional dan hanya tampil dengan izin, tanpa foto memakai avatar inisial); urutan tingkat mitra (diputuskan: Sponsor utama, Pendukung, Media partner, label diatur admin).
 - **6.5:** rasa scroll, batas waktu pemuat, ambang fallback, perahu Bab 7, besar dan kecepatan gerak idle, riak kursor (catatan-landing bagian 9 dan Pertanyaan terbuka).
 
 ---
