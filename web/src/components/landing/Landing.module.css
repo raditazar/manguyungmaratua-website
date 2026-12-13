@@ -55,7 +55,9 @@
 }
 
 /* ---------- Bab 2 ---------- */
-.bab2 > .layar::after {
+/* Gradasi yang sama dipakai lapisan redup di wadah kanvas pada mode 3D (Panggung). */
+.bab2 > .layar::after,
+.panggung [data-redup='2'] {
   background: linear-gradient(rgb(20 20 58 / 0.45), transparent 20%);
 }
 
@@ -208,7 +210,8 @@
 }
 
 /* ---------- Bab 3 ---------- */
-.bab3 > .layar::after {
+.bab3 > .layar::after,
+.panggung [data-redup='3'] {
   background:
     linear-gradient(rgb(4 30 50 / 0.55), transparent 30%),
     linear-gradient(to top, rgb(4 30 50 / 0.6), transparent 45%);
@@ -581,7 +584,8 @@
     text-align: left;
   }
 
-  .bab3 > .layar::after {
+  .bab3 > .layar::after,
+  .panggung [data-redup='3'] {
     background: linear-gradient(rgb(4 30 50 / 0.6) 30%, transparent 45%);
   }
 
@@ -634,5 +638,48 @@
   .cta {
     left: 50%;
     translate: -50% 0;
+  }
+}
+
+/* ---------- Mode 3D Bab 1 sampai 3 (6.5b) ---------- */
+
+/* Jarak scroll untuk transisi; dalam mode poster tidak ada. */
+.sela {
+  display: none;
+  height: var(--panjang);
+}
+
+.panggung[data-mode='3d'] .sela {
+  display: block;
+}
+
+/* Gradasi bagian bab pindah ke wadah kanvas yang menempel di layar, supaya tidak tampak sebagai pita
+   yang naik saat bab berikutnya masuk dari bawah. Opasitasnya diatur mesin. */
+.panggung[data-mode='3d'] .layar::after {
+  display: none;
+}
+
+/* Lukisan poster digantikan kanvas; pin dan kata tetap HTML dan ditempatkan mesin setiap frame. */
+.panggung[data-mode='3d'] [data-poster] {
+  background: transparent;
+}
+
+.panggung[data-mode='3d'] [data-poster] img {
+  visibility: hidden;
+}
+
+/* Daftar kampung dan masalah melintas di atas adegan yang tetap berjalan, sampai kartu 6.5d. */
+.panggung[data-mode='3d'] .pita {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* Kata digambar di kanvas supaya ikut beriak; tautannya tetap di sini untuk keyboard dan klik.
+   Di layar potret kata tetap HTML karena berada di bawah gradasi judul (lihat scenes/bab3.ts). */
+@media not (max-aspect-ratio: 3/4) {
+  .panggung[data-mode='3d'] .kata {
+    background: transparent;
+    color: transparent;
   }
 }

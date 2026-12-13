@@ -7,7 +7,7 @@ import { TagKlaster } from '@/components/dasar/TagKlaster'
 import { Tombol } from '@/components/dasar/Tombol'
 import { FotoGambar } from '@/components/program/FotoGambar'
 import { KartuProgram } from '@/components/program/KartuProgram'
-import { CAHAYA_KLASTER, KATA_MASALAH, PIN_KAMPUNG } from '@/scenes/config'
+import { CAHAYA_KLASTER, KATA_MASALAH, PANJANG_PINDAH, PIN_KAMPUNG } from '@/scenes/config'
 import {
   KAMPUNG_DARI_KUNCI,
   LABEL_KAMPUNG,
@@ -21,6 +21,7 @@ import {
   type ProgramRingkas,
   type TeksLanding,
 } from '@/types/contract'
+import { Panggung } from './Panggung'
 import { PosterBab } from './PosterBab'
 import styles from './Landing.module.css'
 
@@ -50,6 +51,18 @@ function posisi(d: number[], m: number[]) {
     '--my': `${m[1]}%`,
     ...(d[2] === undefined ? {} : { '--d': `${d[2]}vw`, '--md': `${m[2]}vw` }),
   } as CSSProperties
+}
+
+/** Jarak scroll antarbab untuk transisi 3D; hanya terlihat (dan menambah panjang halaman) dalam mode 3D. */
+function Sela({ panjang, segmen }: { panjang: number; segmen: string }) {
+  return (
+    <div
+      className={styles.sela}
+      style={{ '--panjang': `${panjang}svh` } as CSSProperties}
+      data-segmen={segmen}
+      aria-hidden="true"
+    />
+  )
 }
 
 type Tahap = 'persiapan' | 'penerjunan' | 'pelaksanaan'
@@ -90,121 +103,134 @@ export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: Data
   return (
     <>
       <div className={styles.cerita}>
-        <section className={`${styles.layar} ${styles.bab1}`} aria-labelledby="bab-1">
-          <PosterBab bab={1} prioritas />
-          <div className={styles.pembuka}>
-            <h1 id="bab-1" className={styles.hero}>
-              {teks.bab1.judul}
-            </h1>
-            <p className={styles.kalimatHero}>{teks.bab1.kalimat}</p>
-            <p className={styles.ajakan}>{teks.bab1.ajakan}</p>
-          </div>
-        </section>
+        <Panggung className={styles.panggung} teksPemuat={teks.pemuat}>
+          <section
+            className={`${styles.layar} ${styles.bab1}`}
+            aria-labelledby="bab-1"
+            data-segmen="diam-1"
+            data-layar
+          >
+            <PosterBab bab={1} prioritas />
+            <div className={styles.pembuka}>
+              <h1 id="bab-1" className={styles.hero}>
+                {teks.bab1.judul}
+              </h1>
+              <p className={styles.kalimatHero}>{teks.bab1.kalimat}</p>
+              <p className={styles.ajakan}>{teks.bab1.ajakan}</p>
+            </div>
+          </section>
 
-        <section className={styles.bab2} aria-labelledby="bab-2">
-          <div className={styles.layar}>
-            <PosterBab
-              bab={2}
-              peta={KUNCI_KAMPUNG.map((k) => (
-                <a
-                  key={k}
-                  href={`#kampung-${KAMPUNG_DARI_KUNCI[k]}`}
-                  className={styles.pin}
-                  style={{ left: `${PIN_KAMPUNG[k][0]}%`, top: `${PIN_KAMPUNG[k][1]}%` }}
-                >
-                  <span className={styles.titikPin} aria-hidden="true" />
-                  <span className={styles.labelPin}>{LABEL_KAMPUNG[KAMPUNG_DARI_KUNCI[k]]}</span>
-                </a>
-              ))}
-            />
-            <div className={`wadah ${styles.rakPanel}`}>
-              <div className={styles.panel}>
-                <h2 id="bab-2" className={styles.judulPanel}>
-                  {teks.bab2.judul}
-                </h2>
-                <p>{teks.bab2.isi}</p>
-                <Link href="/maratua" className={styles.tautanPanel}>
-                  Kenali Maratua lebih jauh
-                </Link>
+          <Sela panjang={PANJANG_PINDAH.awan} segmen="pindah-awan" />
+
+          <section className={styles.bab2} aria-labelledby="bab-2" data-segmen="diam-2">
+            <div className={styles.layar} data-layar>
+              <PosterBab
+                bab={2}
+                peta={KUNCI_KAMPUNG.map((k) => (
+                  <a
+                    key={k}
+                    href={`#kampung-${KAMPUNG_DARI_KUNCI[k]}`}
+                    className={styles.pin}
+                    data-pin={k}
+                    style={{ left: `${PIN_KAMPUNG[k][0]}%`, top: `${PIN_KAMPUNG[k][1]}%` }}
+                  >
+                    <span className={styles.titikPin} aria-hidden="true" />
+                    <span className={styles.labelPin}>{LABEL_KAMPUNG[KAMPUNG_DARI_KUNCI[k]]}</span>
+                  </a>
+                ))}
+              />
+              <div className={`wadah ${styles.rakPanel}`}>
+                <div className={styles.panel}>
+                  <h2 id="bab-2" className={styles.judulPanel}>
+                    {teks.bab2.judul}
+                  </h2>
+                  <p>{teks.bab2.isi}</p>
+                  <Link href="/maratua" className={styles.tautanPanel}>
+                    Kenali Maratua lebih jauh
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-          <div className={styles.pita}>
-            <ul className={`wadah ${styles.daftarKartu}`}>
-              {KUNCI_KAMPUNG.map((k) => {
-                const blok = kampung[k]
-                const slug = KAMPUNG_DARI_KUNCI[k]
-                const jumlah = program.filter((p) => p.kampung.includes(slug)).length
-                return (
-                  <li key={k} id={`kampung-${slug}`} className={styles.kartu}>
-                    {blok.foto ? (
-                      <FotoGambar
-                        gambar={blok.foto}
-                        className={styles.fotoKartu}
-                        sizes="(min-width: 48rem) 560px, 100vw"
-                      />
-                    ) : null}
-                    <h3 className={styles.judulKartu}>{LABEL_KAMPUNG[slug]}</h3>
-                    <p>{blok.ringkasan ?? 'Kampung pesisir di sisi laguna.'}</p>
-                    {blok.kalimatWarga ? (
-                      <blockquote className={styles.kutipan}>{blok.kalimatWarga}</blockquote>
-                    ) : null}
-                    {jumlah > 0 ? (
-                      <p className={styles.keterangan}>{jumlah} program di kampung ini</p>
-                    ) : null}
-                    <Link href="/maratua" className={styles.tautanKartu}>
-                      Lihat di halaman Maratua
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        </section>
-
-        <section className={styles.bab3} aria-labelledby="bab-3">
-          <div className={styles.layar}>
-            <PosterBab bab={3} />
-            {URUTAN_MASALAH.map((k) => (
-              <a
-                key={k}
-                href={`#masalah-${k}`}
-                className={styles.kata}
-                style={posisi(KATA_MASALAH[k].d, KATA_MASALAH[k].m)}
-              >
-                {teks.bab3.masalah[k].kata}
-              </a>
-            ))}
-            <div className={`wadah ${styles.fokus}`}>
-              <h2 id="bab-3" className={styles.judulLaut}>
-                Laut kami
-              </h2>
-              <p className={styles.kalimatLaut}>{teks.bab3.penutup}</p>
+            <div className={styles.pita}>
+              <ul className={`wadah ${styles.daftarKartu}`}>
+                {KUNCI_KAMPUNG.map((k) => {
+                  const blok = kampung[k]
+                  const slug = KAMPUNG_DARI_KUNCI[k]
+                  const jumlah = program.filter((p) => p.kampung.includes(slug)).length
+                  return (
+                    <li key={k} id={`kampung-${slug}`} className={styles.kartu}>
+                      {blok.foto ? (
+                        <FotoGambar
+                          gambar={blok.foto}
+                          className={styles.fotoKartu}
+                          sizes="(min-width: 48rem) 560px, 100vw"
+                        />
+                      ) : null}
+                      <h3 className={styles.judulKartu}>{LABEL_KAMPUNG[slug]}</h3>
+                      <p>{blok.ringkasan ?? 'Kampung pesisir di sisi laguna.'}</p>
+                      {blok.kalimatWarga ? (
+                        <blockquote className={styles.kutipan}>{blok.kalimatWarga}</blockquote>
+                      ) : null}
+                      {jumlah > 0 ? (
+                        <p className={styles.keterangan}>{jumlah} program di kampung ini</p>
+                      ) : null}
+                      <Link href="/maratua" className={styles.tautanKartu}>
+                        Lihat di halaman Maratua
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
-          </div>
-          <div className={styles.pita}>
-            <ol className={`wadah ${styles.daftarKartu}`}>
-              {URUTAN_MASALAH.map((k) => {
-                const m = teks.bab3.masalah[k]
-                return (
-                  <li key={k} id={`masalah-${k}`} className={styles.kartu}>
-                    <h3 className={styles.judulKartu}>{m.kata}</h3>
-                    <p className={styles.kalimatKartu}>{m.kalimat}</p>
-                    <p>{m.isi}</p>
-                    {m.program ? (
-                      <>
-                        <p className={styles.keterangan}>Program terkait: {m.program.nama}</p>
-                        <Link href={`/program/${m.program.slug}`} className={styles.tautanKartu}>
-                          Lihat program {m.program.nama}
-                        </Link>
-                      </>
-                    ) : null}
-                  </li>
-                )
-              })}
-            </ol>
-          </div>
-        </section>
+          </section>
+
+          <Sela panjang={PANJANG_PINDAH.menyelam} segmen="pindah-menyelam" />
+
+          <section className={styles.bab3} aria-labelledby="bab-3" data-segmen="diam-3">
+            <div className={styles.layar} data-layar>
+              <PosterBab bab={3} />
+              {URUTAN_MASALAH.map((k) => (
+                <a
+                  key={k}
+                  href={`#masalah-${k}`}
+                  className={styles.kata}
+                  data-kata={k}
+                  style={posisi(KATA_MASALAH[k].d, KATA_MASALAH[k].m)}
+                >
+                  {teks.bab3.masalah[k].kata}
+                </a>
+              ))}
+              <div className={`wadah ${styles.fokus}`}>
+                <h2 id="bab-3" className={styles.judulLaut}>
+                  Laut kami
+                </h2>
+                <p className={styles.kalimatLaut}>{teks.bab3.penutup}</p>
+              </div>
+            </div>
+            <div className={styles.pita}>
+              <ol className={`wadah ${styles.daftarKartu}`}>
+                {URUTAN_MASALAH.map((k) => {
+                  const m = teks.bab3.masalah[k]
+                  return (
+                    <li key={k} id={`masalah-${k}`} className={styles.kartu}>
+                      <h3 className={styles.judulKartu}>{m.kata}</h3>
+                      <p className={styles.kalimatKartu}>{m.kalimat}</p>
+                      <p>{m.isi}</p>
+                      {m.program ? (
+                        <>
+                          <p className={styles.keterangan}>Program terkait: {m.program.nama}</p>
+                          <Link href={`/program/${m.program.slug}`} className={styles.tautanKartu}>
+                            Lihat program {m.program.nama}
+                          </Link>
+                        </>
+                      ) : null}
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          </section>
+        </Panggung>
 
         <section className={styles.bab4} aria-labelledby="bab-4">
           <div className={styles.layar}>

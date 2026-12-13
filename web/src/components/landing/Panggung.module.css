@@ -1,0 +1,100 @@
+/* Panggung Bab 1 sampai 3: kanvas menempel di belakang bagian bab yang sama dengan versi poster. */
+.panggung {
+  position: relative;
+  isolation: isolate;
+}
+
+.wadah {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.panggung[data-mode='3d'] > .wadah {
+  opacity: 1;
+}
+
+/* Kilat permukaan air saat kamera menembus laut (Bab 2 ke 3); opasitasnya diatur mesin. */
+.kilat {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 40%, #e9fffb 0%, #7fe3d6 45%, #1f7fa0 100%);
+}
+
+/* Bab 0: poster Bab 1 sudah tampil, pemuat hanya memberi tahu bahwa adegan sedang disiapkan. */
+.pemuat {
+  position: absolute;
+  top: calc(100svh - var(--space-16) - var(--space-4));
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.95);
+  color: var(--brand-navy-900);
+  font-size: var(--text-sm);
+  width: max-content;
+  max-width: calc(100% - var(--space-8));
+  translate: -50% 0;
+}
+
+.batang {
+  width: 4rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(46 46 102 / 0.15);
+}
+
+.isiBatang {
+  display: block;
+  height: 100%;
+  background: var(--brand-teal-700);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Gradasi keterbacaan Bab 2 dan 3 dalam mode 3D; warnanya di Landing.module.css, opasitasnya dari mesin. */
+.redup {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Tombol jeda menempel di kiri bawah selama panggung terlihat, lalu ikut tergulir di akhir Bab 3. */
+.kendali {
+  position: sticky;
+  top: calc(100svh - 44px - var(--space-4));
+  z-index: 2;
+  height: 0;
+  padding-left: var(--space-4);
+}
+
+.tombolJeda {
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid rgb(46 46 102 / 0.15);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.95);
+  color: var(--brand-navy-900);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.tombolJeda:hover {
+  background: #fff;
+  border-color: var(--brand-teal-700);
+}
+
+.tombolJeda:active {
+  translate: 0 1px;
+}

@@ -265,3 +265,142 @@ export const CAHAYA_KLASTER: Record<
   medika: { d: [75.7, 60, 17.4], m: [52.6, 71.1, 38.5] },
   multidisipliner: { d: [66.7, 48.9, 12.5], m: [35.9, 64.6, 28.2] },
 }
+
+/* ---------- Adegan 3D (6.5b): angka dari prototype/landing/kamera.html ---------- */
+
+export type Gerak = 'awan' | 'melayang' | 'penyu' | 'putar'
+
+/** Potongan penyu bersirip (catatan-landing bagian 10): kotak dan titik putar dalam pecahan gambar penyu utuh. */
+export interface Sirip {
+  badan: Kotak
+  dekat: { kotak: Kotak; titik: [number, number] }
+  jauh: { kotak: Kotak; titik: [number, number] }
+  /** 1 menghadap ke kiri, -1 menghadap ke kanan. */
+  arah: 1 | -1
+}
+
+export interface Ruang {
+  /** Jarak dari kamera bab dalam satuan dunia; makin kecil makin dekat. */
+  z: number
+  gerak?: Gerak
+  sirip?: Sirip
+  /** Latar layar penuh: dipasang sebagai scene.background supaya tepinya tidak pernah terlihat. */
+  latar?: boolean
+}
+
+/** Kedalaman dan gerak per lapisan Bab 1 sampai 3. Posisi diam tetap dari ADEGAN, jadi sama dengan poster. */
+export const RUANG: Record<string, Ruang> = {
+  'bab1-01-langit': { z: 0, latar: true },
+  'bab1-02-awan': { z: 70, gerak: 'awan' },
+  'bab1-03-pulau-jauh': { z: 45 },
+  'bab1-04-laut': { z: 30 },
+  'bab1-06-penyu': {
+    z: 14,
+    gerak: 'penyu',
+    sirip: {
+      badan: [0, 0, 1, 0.7392],
+      dekat: { kotak: [0.2734, 0.4133, 0.2921, 0.5867], titik: [0.3488, 0.4729] },
+      jauh: { kotak: [0.1631, 0.3757, 0.1077, 0.4387], titik: [0.2244, 0.3934] },
+      arah: 1,
+    },
+  },
+  'bab2-02-pulau': { z: 40 },
+  'bab2-06-penyu-atas': { z: 39, gerak: 'putar' },
+  'bab2-05-awan-dekat': { z: 16, gerak: 'awan' },
+  'bab3-01-air-dalam': { z: 0, latar: true },
+  'bab3-02-terumbu-jauh': { z: 45 },
+  'bab3-03a-air': { z: 26, gerak: 'melayang' },
+  'bab3-03b-sampah': { z: 22, gerak: 'melayang' },
+  'bab3-03c-pesisir': { z: 30, gerak: 'melayang' },
+  'bab3-03d-sehat': { z: 24, gerak: 'melayang' },
+  'bab3-03e-usaha': { z: 28, gerak: 'melayang' },
+  'bab3-05-penyu-samping': {
+    z: 18,
+    gerak: 'penyu',
+    sirip: {
+      badan: [0, 0, 1, 0.7394],
+      dekat: { kotak: [0.4347, 0.425, 0.286, 0.5667], titik: [0.6445, 0.5088] },
+      jauh: { kotak: [0.731, 0.393, 0.101, 0.4219], titik: [0.7896, 0.4261] },
+      arah: -1,
+    },
+  },
+}
+
+/** Objek Bab 3 tempat kata menempel. */
+export const OBJEK_MASALAH: Record<KunciMasalah, string> = {
+  air: 'bab3-03a-air',
+  sampah: 'bab3-03b-sampah',
+  pesisir: 'bab3-03c-pesisir',
+  sehat: 'bab3-03d-sehat',
+  usaha: 'bab3-03e-usaha',
+}
+
+export const FOV = 50
+
+/** Pose kamera per bab di dunia: posisi dan sudut [pitch] dalam derajat. Bab 2 memandang lurus ke bawah. */
+export const POSE: [number, number, number, number][] = [
+  [0, 0, 0, 0],
+  [0, 400, -300, -90],
+  [0, 330, -300, 0],
+]
+
+/** Permukaan laut Bab 2: kamera Bab 2 di y 400, pulau 40 satuan di bawahnya. */
+export const LAUT = 360
+export const WARNA_LAUT_LEPAS = '#296282'
+
+/** Lintasan menyelam Bab 2 ke 3: [x, y, z, pitch derajat]. */
+export const JALUR_MENYELAM: [number, number, number, number][] = [
+  [0, 400, -300, -90],
+  [0, LAUT + 6, -300, -90],
+  [0, LAUT - 4, -300, -80],
+  [0, LAUT - 22, -298, -30],
+  [0, 330, -300, 0],
+]
+
+/** Panjang segmen pindah dalam persen tinggi layar (svh). Segmen diam diukur dari tinggi bagian bab di DOM. */
+export const PANJANG_PINDAH = { awan: 130, menyelam: 150 }
+
+/** Kamera maju pelan selama bab diam (satuan dunia sepanjang segmen). */
+export const MAJU_DIAM = 4
+
+/** Transisi Bab 1 ke 2 (DESIGN.md 7.3): pecahan segmen pindah dan bentuk awan. Disetel lewat ?studio. */
+export const TR = {
+  tutup: 0.2,
+  ganti: 0.5,
+  buka: 0.86,
+  majuA: 8,
+  naikA: 2,
+  tinggiB: 24,
+  putarB: 12,
+  zoom: 2.4,
+  tepi: 0.14,
+  skala: 2.2,
+}
+
+/** Gerak idle (DESIGN.md 7.3). Satuan: detik, derajat, atau pecahan lebar/tinggi pandang. Disetel lewat ?studio. */
+export const IDLE = {
+  susulScroll: 9,
+  napas: { geser: 0.006, putar: 0.3, siklus: [9, 11, 10] as [number, number, number] },
+  parallax: 0.012,
+  melayang: {
+    tinggi: [0.006, 0.012] as [number, number],
+    siklus: [4, 7] as [number, number],
+    miring: 2,
+  },
+  awan: { geser: 0.02, siklus: 46 },
+  sirip: { sudut: 15, jauh: 0.7, kayuh: 2.8 },
+  riak: { maks: 8, umur: 1.6, kuat: 0.018, cepat: 0.32 },
+}
+
+/** Jumlah partikel [laptop, HP]. */
+export const PARTIKEL = {
+  kilau: [140, 70],
+  plankton: [180, 90],
+  gelembung: [45, 22],
+  tembus: [60, 30],
+}
+
+/** Bila 3D belum siap dalam waktu ini, landing tetap memakai poster. */
+export const BATAS_PEMUAT_MS = 8000
+/** Fallback ke poster bila rata-rata FPS di bawah ambang selama jendela uji pertama. */
+export const UJI_FPS = { ambang: 30, lamaMs: 2000 }
