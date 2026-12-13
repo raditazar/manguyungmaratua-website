@@ -24,6 +24,7 @@
 
 /* pen.dev Why Section: nomor Fraunces teal, garis sand di antara butir. */
 .alasan {
+  max-width: 41rem;
   margin: 0;
   padding: 0;
   list-style: none;

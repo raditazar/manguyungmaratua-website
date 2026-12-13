@@ -98,16 +98,7 @@ export default async function MitraPage() {
       {terisi.length === 0 && (
         <div className={`wadah ${styles.seksi}`}>
           <div className={styles.kosong}>
-            <KeadaanKosong
-              judul="Jadilah mitra pertama kami"
-              aksi={
-                unduh ?? (
-                  <Tombol varian="sekunder" href={instagram.href} rel="noopener">
-                    Hubungi lewat Instagram
-                  </Tombol>
-                )
-              }
-            >
+            <KeadaanKosong judul="Jadilah mitra pertama kami" aksi={unduh}>
               Kami sedang membuka kerja sama untuk KKN 2027.
               {proposalUrl ? ' Unduh proposal untuk melihat program dan bentuk dukungan.' : ''}
             </KeadaanKosong>

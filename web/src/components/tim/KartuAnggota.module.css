@@ -43,6 +43,11 @@
   font-size: 0.8125rem;
 }
 
+/* agro-600 di atas agro-50 hanya 2,95:1, di bawah batas 3:1 untuk teks besar. */
+[data-klaster='agro'] .avatar {
+  color: var(--klaster-900);
+}
+
 /* pen.dev DPL Card: mendatar, avatar 72px sand-100 dengan inisial teal. */
 .dpl {
   flex-direction: row;

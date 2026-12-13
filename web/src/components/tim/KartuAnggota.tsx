@@ -3,8 +3,7 @@ import type { Anggota, Klaster } from '@/types/contract'
 import styles from './KartuAnggota.module.css'
 
 const inisial = (nama: string) =>
-  nama
-    .split(/\s+/)
+  (nama.match(/\p{L}+/gu) ?? [])
     .slice(0, 2)
     .map((k) => k[0])
     .join('')
