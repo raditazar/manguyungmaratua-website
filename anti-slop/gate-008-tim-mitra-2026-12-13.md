@@ -100,3 +100,10 @@ Design Read: dua halaman kredibilitas untuk warga, kampus, dan calon sponsor, de
 **Catatan terbuka**
 - Logo seed dibuat `sharp` dari teks, sehingga tampil putih di atas hitam. Logo ini hanya placeholder dev dan dihapus `--hapus`.
 - Tampilan dengan foto anggota dan foto alasan belum dicek di browser karena seed tidak memuat foto.
+
+**Pratinjau (13 Desember 2026)**
+- Build pratinjau `612a9d4` pertama gagal dengan "password authentication failed for user 'neondb_owner'", karena env Preview masih memakai branch Neon `dev` yang sudah kedaluwarsa. Setelah env diganti, redeploy berhasil.
+- `/tim` di pratinjau: 1 DPL berinisial "ND", 16 anggota, 8 divisi, label contoh tampil, tanpa overflow.
+- `/mitra` di pratinjau: 3 alasan, tiga tingkat dengan 7 logo termuat, tautan Instagram di panel kontak, tanpa overflow.
+- Console hanya memuat galat skrip ekstensi browser.
+- Production tetap terkunci: `/` 200, sedangkan `/tim` dan `/mitra` 404 dengan `noindex`.
