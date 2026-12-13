@@ -44,7 +44,7 @@ export function PosterBab({
   const { warna, lapisan } = ADEGAN[bab]
 
   return (
-    <div className={styles.adegan} style={{ '--warna': warna } as CSSProperties}>
+    <div className={styles.adegan} style={{ '--warna': warna } as CSSProperties} data-poster>
       {lapisan.map((l) => {
         const folder = l.nama.slice(0, 4)
         const gambar = (

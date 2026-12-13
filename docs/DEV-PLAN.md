@@ -83,6 +83,14 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - `/` menampilkan landing di lokal dan pratinjau. Di produksi selama `SITE_LIVE` belum `true`, `/` tetap "Segera hadir".
 - Theatre.js hanya alat penyetel di `next dev` (`?studio`). Angka hasil setelan disalin ke `scenes/config.ts`; Theatre tidak ikut ke bundle produksi.
 
+**Keputusan 6.5b (13 Desember 2026):**
+- Pemuat Bab 0 adalah poster Bab 1 itu sendiri: poster tampil langsung, di bawahnya bilah tipis (logo, teks pemuat, batang tanpa persen). Bila 3D belum siap dalam 8 detik, halaman tetap poster.
+- Mode 3D memakai DOM yang sama dengan poster. Bab 1 sampai 3 dibungkus panggung dengan kanvas yang menempel; gambar poster disembunyikan saat 3D aktif.
+- 3D hanya diaktifkan bila pembaca masih di Bab 1 saat siap, supaya scroll tidak melompat. Bila FPS di bawah 30 selama 2 detik pertama, mesin dibuang dan halaman kembali ke poster di posisi baca yang sama.
+- Kata Bab 3 digambar sebagai tekstur yang ikut beriak, dengan tautan HTML transparan di posisi yang sama untuk keyboard dan klik. Di layar potret kata tetap HTML karena berada di bawah gradasi judul.
+- Ada tombol "Jeda gerak" di kiri bawah selama Bab 1 sampai 3 (WCAG 2.2.2).
+- `three` di dependencies; `@theatre/core` dan `@theatre/studio` 0.7.2 di devDependencies.
+
 **Pola transisi antarbab** (dikerjakan di 6.5b–c; pola "tutup layar, ganti adegan, buka" dari `prototype/landing/kamera.html`):
 
 | Perpindahan | Pola |
