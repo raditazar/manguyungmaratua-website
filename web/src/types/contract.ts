@@ -155,7 +155,13 @@ export interface HalamanMitra {
 
 export type KunciMasalah = 'air' | 'sampah' | 'pesisir' | 'sehat' | 'usaha'
 
-export const URUTAN_MASALAH: readonly KunciMasalah[] = ['air', 'sampah', 'pesisir', 'sehat', 'usaha']
+export const URUTAN_MASALAH: readonly KunciMasalah[] = [
+  'air',
+  'sampah',
+  'pesisir',
+  'sehat',
+  'usaha',
+]
 
 export interface MasalahLanding {
   kata: string
