@@ -2,16 +2,9 @@ import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 import { bawaanMaratua as bawaan } from '@/lib/cms/globals/Maratua'
-import type { Media } from '@/lib/cms/payload-types'
 import type { HalamanMaratua, KunciKampung, PoinProfil } from '@/types/contract'
 import { kunciCache } from './cache'
-import { toGambar } from './gambar'
-
-function gambar(media?: Media | number | null) {
-  if (!media || typeof media !== 'object' || !media.url || !media.width || !media.height)
-    return null
-  return toGambar(media)
-}
+import { gambar } from './gambar'
 
 function poin(data: PoinProfil[] | null | undefined, awal: PoinProfil[]) {
   return (data?.length ? data : awal).map(({ judul, isi }, i) => ({

@@ -21,3 +21,9 @@ export function toGambar(media: Media): Gambar {
     ukuran,
   }
 }
+
+export function gambar(media?: Media | number | null) {
+  if (!media || typeof media !== 'object' || !media.url || !media.width || !media.height)
+    return null
+  return toGambar(media)
+}

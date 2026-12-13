@@ -1,0 +1,74 @@
+/* pen.dev Member Card (Dx9EY): rata tengah, avatar inisial berwarna klaster. */
+.kartu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-pill);
+  background: var(--klaster-50);
+  color: var(--klaster-600);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  object-fit: cover;
+}
+
+.teks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nama {
+  color: var(--brand-navy-900);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+/* agro-600 di atas agro-50 hanya 2,95:1, di bawah batas 3:1 untuk teks besar. */
+[data-klaster='agro'] .avatar {
+  color: var(--klaster-900);
+}
+
+/* pen.dev DPL Card: mendatar, avatar 72px sand-100 dengan inisial teal. */
+.dpl {
+  flex-direction: row;
+  gap: var(--space-4);
+  max-width: 32.5rem;
+  padding: var(--space-5);
+  text-align: left;
+}
+
+.dpl .avatar {
+  width: 72px;
+  height: 72px;
+  background: var(--sand-100);
+  color: var(--brand-teal-800);
+  font-size: 1.625rem;
+}
+
+.dpl .nama {
+  font-size: var(--text-lg);
+}
+
+.dpl .detail {
+  font-size: var(--text-sm);
+}

@@ -11,8 +11,12 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Dokumen } from './collections/Dokumen'
 import { Program } from './collections/Program'
+import { Anggota } from './collections/Anggota'
+import { Mitra } from './collections/Mitra'
 import { Pengaturan } from './globals/Pengaturan'
 import { Maratua } from './globals/Maratua'
+import { HalamanTim } from './globals/HalamanTim'
+import { HalamanMitra } from './globals/HalamanMitra'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -24,8 +28,8 @@ export default buildConfig({
       importMapFile: path.resolve(dirname, '../../app/(payload)/admin/importMap.js'),
     },
   },
-  collections: [Users, Media, Dokumen, Program],
-  globals: [Pengaturan, Maratua],
+  collections: [Users, Media, Dokumen, Program, Anggota, Mitra],
+  globals: [Pengaturan, Maratua, HalamanTim, HalamanMitra],
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
   plugins: [
     vercelBlobStorage({

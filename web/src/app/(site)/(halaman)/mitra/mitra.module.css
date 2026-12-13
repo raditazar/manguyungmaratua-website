@@ -1,0 +1,211 @@
+.kepala {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.contoh {
+  padding: var(--space-2) var(--space-4);
+  background: var(--brand-orange-400);
+  color: var(--brand-navy-900);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.seksi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+}
+
+.akhir {
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+/* pen.dev Why Section: nomor Fraunces teal, garis sand di antara butir. */
+.alasan {
+  max-width: 41rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alasan li {
+  display: flex;
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.alasan h3 {
+  color: var(--brand-navy-900);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: var(--weight-semibold);
+}
+
+.alasan p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.nomor {
+  flex: none;
+  min-width: 3.75rem;
+  color: var(--brand-teal-800);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.9rem + 1.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+.alasanFoto {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.labelTingkat {
+  color: var(--brand-teal-800);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+}
+
+.logo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Slot logo putih bergaris (pen.dev slim6); logo tampil dengan warna aslinya. */
+.slot {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.logo[data-tingkat='utama'] .slot {
+  height: 96px;
+}
+
+a.slot:hover {
+  border-color: var(--brand-teal-800);
+}
+
+.gambarLogo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.kosong {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+/* pen.dev CTA Panel: teal-800, judul putih, saluran sand-100. */
+.kontak {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--brand-teal-800);
+}
+
+.kontak h2 {
+  color: var(--white);
+}
+
+.saluran {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saluran a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sand-100);
+  font-size: 0.9375rem;
+  text-underline-offset: 3px;
+}
+
+.saluran a:hover {
+  color: var(--white);
+}
+
+.kontak > :last-child:not(div) {
+  align-self: flex-start;
+}
+
+@media (min-width: 48rem) {
+  .kepala {
+    padding-block: var(--space-16) var(--space-10);
+  }
+
+  .seksi {
+    gap: var(--space-6);
+  }
+
+  .logo {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .logo[data-tingkat='utama'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .slot {
+    height: 104px;
+  }
+
+  .logo[data-tingkat='utama'] .slot {
+    height: 140px;
+  }
+
+  .kontak {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: var(--space-12) 3.5rem;
+  }
+
+  .kontak > :last-child:not(div) {
+    align-self: center;
+    flex: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .alasanFoto {
+    grid-template-columns: minmax(0, 1fr) 480px;
+    gap: var(--space-16);
+  }
+
+  .alasan li {
+    gap: 1.75rem;
+  }
+}
