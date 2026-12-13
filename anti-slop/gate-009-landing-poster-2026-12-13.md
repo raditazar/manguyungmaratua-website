@@ -91,3 +91,8 @@ Design Read: beranda cerita tujuh bab untuk warga, kampus, dan calon sponsor, me
 **Catatan terbuka**
 - Foto kampung dan kalimat warga belum ada di seed, jadi kartu kampung dengan foto belum dicek di browser.
 - Uji HP asli belum dilakukan (masuk 6.5d).
+
+**Pratinjau (13 Desember 2026)**
+- Build pratinjau `ca6971f` berhasil (status GitHub Vercel: success).
+- `/` di pratinjau menampilkan landing: `h1` "Maratua", enam `h2` bab, 5 kartu program di rak Bab 5, 0 gambar gagal dimuat, tanpa overflow horizontal.
+- Production belum berubah sampai merge; sesudah merge `/` harus tetap "Segera hadir".
