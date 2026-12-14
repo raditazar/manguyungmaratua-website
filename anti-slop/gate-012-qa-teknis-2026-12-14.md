@@ -68,3 +68,11 @@ Mode: DURING.
 - Bila proses e2e terputus sebelum teardown, akun `e2e-*@contoh.test` bisa tertinggal, karena berkas daftar akunnya ada di `test-results/` yang dibersihkan Playwright. Kata sandinya acak dan tidak disimpan.
 - Performa ≥ 90 (PRD 10) diukur ulang dengan PageSpeed Insights di produksi berkonten asli pada 6.6b.
 - Pemilik proyek perlu menyalakan Web Analytics di dashboard Vercel.
+
+**Pratinjau (14 Desember 2026)**
+- Build pratinjau `7c12253` berhasil (status GitHub Vercel: success).
+- `/` di pratinjau, jendela desktop: `data-mode="3d"`, tanpa overflow horizontal, 0 galat console.
+- `/sitemap.xml`: 29 URL dengan domain produksi (`manguyungmaratua-website.vercel.app`). `/robots.txt`: `Disallow: /` (bukan produksi) dan baris `Sitemap`.
+- `/jurnal`: `noindex, follow`.
+- Analytics terpasang (`window.va` ada). Data baru tercatat setelah Web Analytics dinyalakan di dashboard Vercel.
+- CI baru (seed, e2e, Lighthouse) hanya berjalan pada pull request dan push ke `main`, jadi belum berjalan untuk branch ini.
