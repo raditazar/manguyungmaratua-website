@@ -76,3 +76,8 @@ Mode: DURING.
 - `/jurnal`: `noindex, follow`.
 - Analytics terpasang (`window.va` ada). Data baru tercatat setelah Web Analytics dinyalakan di dashboard Vercel.
 - CI baru (seed, e2e, Lighthouse) hanya berjalan pada pull request dan push ke `main`, jadi belum berjalan untuk branch ini.
+
+**Koreksi di 6.6b (14 Desember 2026)**
+- Klaim "penolakan di server (`tegakkanReview`)" di R-26 keliru untuk Program. Hook itu sengaja tidak dipasang di Program (kontrak 6.2), dan kontributor memang boleh menerbitkan perubahan status program klasternya.
+- Akibatnya, menyembunyikan tombol Publish di Program membuat perubahan status dari kontributor hanya tersimpan sebagai draf.
+- Pemilik proyek memutuskan mengikuti 6.2. Di 6.6b `TombolPublish` dilepas dari Program, komponennya dihapus, dan uji e2e kontributor diganti. Rinciannya ada di gate-013.

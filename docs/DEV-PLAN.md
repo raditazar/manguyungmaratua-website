@@ -37,8 +37,8 @@ Fase 6 dibagi mengikuti page di `design/manguyung.pen`. Setiap subfase memuat pe
 | **6.3 Maratua** (page 03) | Hero dengan kartu dua kampung, bento dan Bento Terbuka, profil, kartu jaga bertab, angka, peta lukisan atol dengan dua pin setara yang bisa diketuk dan atribusi OSM, Cara ke Maratua, keadaan kosong jurnal | Global Halaman Maratua (dua blok kampung identik), `getMaratua()`, jumlah program per kampung | 11–19 Jan 2027 |
 | **6.4 Tim dan Mitra** (page 06, 07) | DPL, anggota per klaster dengan avatar inisial, struktur divisi; logo per tingkat, ajakan kontak, state kosong | Koleksi Anggota/DPL dan Mitra, `getTim()`, `getMitra()`, uji | 18–26 Jan 2027 |
 | **6.5 Landing** (page 08) | 6.5a poster dan HTML semua bab; 6.5b mesin Three.js dan Bab 0–3, termasuk gerak idle (DESIGN.md 7.3); 6.5c Bab 4–7, transisi, dan gerak idle bab itu; 6.5d kartu kampung/masalah/klaster, indikator bab, Lewati cerita, uji HP | Global Teks Landing, `getTeksLanding()` | 11 Jan – 7 Feb 2027 |
-| **6.6 QA dan rilis V1** (dipecah 6.6a dan 6.6b, lihat bagian 6.6) | Perbaikan, checklist PRD 10, gate rilis, komponen admin yang menyembunyikan Publish untuk kontributor | Playwright 375/1440, Lighthouse CI, sitemap dan robots, `pnpm export:content` | 6.6a Desember 2026; 6.6b 8–21 Feb 2027 |
-| **6.7 V2** (page 04, 05) | Jurnal, Galeri, riwayat progress di Detail Program, jurnal terbaru di Bab 6 | Jurnal, Album, Catatan progress, jadwal terbit, Draft Mode | Maret 2027 – 1 Juni 2027 |
+| **6.6 QA dan rilis V1** (dipecah 6.6a, 6.6b, dan 6.6c, lihat bagian 6.6) | Perbaikan, panel Kesiapan rilis, panduan konten, checklist PRD 10, gate rilis | Playwright 375/1440, Lighthouse CI, sitemap dan robots, `pnpm export:content`, `getKesiapanRilis()` | 6.6a dan 6.6b Desember 2026; 6.6c 8–21 Feb 2027 |
+| **6.7 V2** (page 04, 05) | Jurnal, Galeri, riwayat progress di Detail Program, jurnal terbaru di Bab 6 | Jurnal, Album, Catatan progress, jadwal terbit, Draft Mode, komponen admin yang menyembunyikan Publish untuk kontributor | Maret 2027 – 1 Juni 2027 |
 
 Jalur kritis: 6.5 Landing. Bila sampai 31 Januari 2027 Bab 4–7 belum stabil di HP kelas menengah, V1 dirilis dengan versi poster untuk bab itu (PRD B4 tetap terpenuhi), dan 3D-nya menyusul.
 
@@ -121,15 +121,21 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 
 **Keputusan (14 Desember 2026):**
 - Penutup 6.5 (gate-011, dokumen 6.5c/d) dikerjakan sebagai langkah pertama 6.6 dan di-merge bersama 6.6a.
-- 6.6 dipecah dua:
-  - **6.6a QA teknis** (Desember 2026): sitemap dan robots, tombol Publish disembunyikan untuk kontributor, Playwright, Lighthouse CI, `pnpm export:content`, Vercel Web Analytics, dan perbaikan.
-  - **6.6b Rilis** (saat konten asli siap, target Februari 2027): checklist PRD 10, backup `pg_dump`, gate rilis, lalu `SITE_LIVE=true`.
+- 6.6 dipecah tiga:
+  - **6.6a QA teknis** (Desember 2026): sitemap dan robots, Playwright, Lighthouse CI, `pnpm export:content`, Vercel Web Analytics, dan perbaikan.
+  - **6.6b Persiapan rilis** (Desember 2026, tanpa konten asli): panel Kesiapan rilis di dasbor admin dan `docs/PANDUAN-KONTEN.md`.
+  - **6.6c Rilis** (saat konten asli siap, target Februari 2027): checklist PRD 10, backup `pg_dump`, runbook rilis dan cek OG, performa ≥ 90, gate rilis, lalu `SITE_LIVE=true`.
 - `/jurnal` dan `/galeri` tetap di navbar seperti pen.dev, tetapi diberi `noindex` dan tidak masuk sitemap sampai V2.
 - Vercel Web Analytics hanya mencatat page view, karena paket Hobby tidak menerima custom event. Analytics hanya dipasang di Vercel (`process.env.VERCEL`), supaya build lokal dan CI tidak meminta skrip yang tidak ada.
-- Lighthouse CI mengukur Beranda versi poster (`/?mode=poster`), `/program`, dan `/program/airlindung-maratua` (pengganti detail jurnal yang baru ada di V2). Mode 3D tidak diukur Lighthouse, karena peramban lab tanpa GPU dan biaya muat 3D (TBT 1,6–2,8 detik) bukan ukuran versi yang dipakai HP lemah. Mode 3D dinilai lewat FPS dan uji HP asli di 6.6b.
-- Di CI, accessibility, SEO, dan best practices di bawah 0,9 menggagalkan build. Performa hanya peringatan sampai 6.6b: skor lokal terbaik poster 0,77–0,85, `/program` 0,75–0,91, detail 0,79–0,85, dan angka lokal tidak stabil. Target performa ≥ 90 (PRD 10) diukur dengan PageSpeed Insights di produksi berkonten asli pada 6.6b.
+- Lighthouse CI mengukur Beranda versi poster (`/?mode=poster`), `/program`, dan `/program/airlindung-maratua` (pengganti detail jurnal yang baru ada di V2). Mode 3D tidak diukur Lighthouse, karena peramban lab tanpa GPU dan biaya muat 3D (TBT 1,6–2,8 detik) bukan ukuran versi yang dipakai HP lemah. Mode 3D dinilai lewat FPS dan uji HP asli di 6.6c.
+- Di CI, accessibility, SEO, dan best practices di bawah 0,9 menggagalkan build. Performa hanya peringatan sampai 6.6c: skor lokal terbaik poster 0,77–0,85, `/program` 0,75–0,91, detail 0,79–0,85, dan angka lokal tidak stabil. Target performa ≥ 90 (PRD 10) diukur dengan PageSpeed Insights di produksi berkonten asli pada 6.6c.
 - Perbaikan performa tidak boleh mengubah tampilan. Setiap perbaikan dibandingkan dengan tangkapan layar sebelumnya.
 - Uji e2e 3D (`@3d`) hanya dijalankan di lokal dengan `pnpm test:e2e --grep @3d --headed`, karena WebGL perangkat lunak di headless dan CI terlalu lambat.
+- Keputusan 6.6b:
+  - **Panel Kesiapan rilis** tampil di dasbor admin untuk admin dan editor, tidak untuk kontributor. Panel menilai data yang dilihat pengunjung, termasuk nilai bawaan yang diisi getter: data contoh, teks berkurung siku (penanda sementara), program terbit, DPL, anggota setiap klaster, ringkasan dua kampung, PDF proposal, kontak sponsorship, tanggal KKN, dan status KKN yang sesuai tanggal (per hari WITA). Divisi, mitra, serta email dan WhatsApp publik hanya saran dan tidak menahan rilis.
+  - Penanda sementara di konten tidak boleh memakai kurung siku, supaya panel bisa menangkapnya. Aturan ini tertulis di panduan konten.
+  - **Koreksi 6.6a:** kontributor boleh menerbitkan perubahan status program klasternya (keputusan 6.2). Tombol Publish yang disembunyikan di 6.6a dilepas dari Program. Komponen penggantinya dibuat lagi bersama Jurnal di V2, satu-satunya tempat aturan "kontributor tidak bisa publish" berlaku.
+  - Ditunda ke 6.6c karena menunggu konten atau keputusan pemilik proyek: backup `pg_dump` (kunci `age` belum ada pemegangnya), runbook rilis dan cek OG, checklist PRD 10, dan perbaikan performa.
 
 ## Keputusan
 
