@@ -1,3 +1,5 @@
+import { preload } from 'react-dom'
+
 import type { Gambar } from '@/types/contract'
 
 // Foto dari Vercel Blob sudah dikecilkan ke ukuran hp dan desktop oleh Payload, jadi cukup <img> dengan srcset.
@@ -15,6 +17,14 @@ export function FotoGambar({
   const varian = [gambar.ukuran.hp, gambar.ukuran.desktop].filter((u) => u !== undefined)
   const srcSet = varian.map((u) => `${u.url} ${u.width}w`).join(', ')
   const utama = gambar.ukuran.desktop ?? gambar
+  // Foto utama ada di host Blob lain: preload di <head> membuka koneksinya sebelum <body> diurai.
+  if (prioritas)
+    preload(utama.url, {
+      as: 'image',
+      imageSrcSet: srcSet || undefined,
+      imageSizes: sizes,
+      fetchPriority: 'high',
+    })
 
   return (
     // eslint-disable-next-line @next/next/no-img-element -- ukuran sudah dibuat di server CMS

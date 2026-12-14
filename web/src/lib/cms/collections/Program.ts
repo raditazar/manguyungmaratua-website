@@ -25,7 +25,13 @@ export const Program: CollectionConfig = {
   slug: 'programs',
   labels: { singular: 'Program', plural: 'Program' },
   versions: { drafts: true },
-  admin: { useAsTitle: 'nama', defaultColumns: ['nama', 'klaster', 'status'] },
+  admin: {
+    useAsTitle: 'nama',
+    defaultColumns: ['nama', 'klaster', 'status'],
+    components: {
+      edit: { PublishButton: '/components/admin/TombolPublish#TombolPublish' },
+    },
+  },
   access: {
     read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
     readVersions: ({ req }) => Boolean(req.user),

@@ -1,11 +1,17 @@
 import 'dotenv/config'
 import { defineConfig, devices } from '@playwright/test'
 
+const ci = !!process.env.CI
+
 export default defineConfig({
   testDir: './tests/e2e',
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  globalSetup: './tests/e2e/global-setup.ts',
+  globalTeardown: './tests/e2e/global-teardown.ts',
+  // FPS SwiftShader di runner CI acak, jadi uji 3D hanya dijalankan di lokal.
+  grepInvert: ci ? /@3d/ : undefined,
+  forbidOnly: ci,
+  retries: ci ? 2 : 0,
+  workers: ci ? 1 : undefined,
   reporter: 'html',
   use: {
     baseURL: 'http://localhost:3000',
@@ -19,8 +25,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
-    reuseExistingServer: true,
+    command: ci ? 'pnpm start' : 'pnpm dev',
+    reuseExistingServer: !ci,
     url: 'http://localhost:3000',
+    timeout: 180_000,
   },
 })

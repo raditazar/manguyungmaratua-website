@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
@@ -33,6 +34,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <body>
         <SmoothScroll />
         {children}
+        {/* Skrip analytics hanya ada di Vercel; di luar Vercel permintaannya 404. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   )

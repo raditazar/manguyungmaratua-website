@@ -9,6 +9,7 @@ import { formatTanggal } from '../tanggal'
 
 export const metadata: Metadata = {
   title: 'Jurnal',
+  robots: { index: false, follow: true },
   description:
     'Catatan harian tim KKN Manguyung Maratua: kegiatan, warga yang kami temui, dan hal yang kami pelajari.',
 }
