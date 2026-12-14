@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ogCadangan } from '@/app/(site)/ogCadangan'
 import { BadgeStatus } from '@/components/dasar/BadgeStatus'
 import { JudulSeksi } from '@/components/dasar/JudulSeksi'
 import { LABEL_KLASTER, LABEL_STATUS } from '@/components/dasar/label'
@@ -29,15 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: program.nama,
     description: program.subjudul,
+    alternates: { canonical: `/program/${program.slug}` },
     openGraph: {
       type: 'article',
       locale: 'id_ID',
       siteName: 'Manguyung Maratua 2027',
       title: program.nama,
       description: program.subjudul,
-      ...(og
-        ? { images: [{ url: og.url, width: og.width, height: og.height, alt: program.foto?.alt }] }
-        : {}),
+      images: og
+        ? [{ url: og.url, width: og.width, height: og.height, alt: program.foto?.alt }]
+        : [ogCadangan],
     },
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { ogCadangan } from '@/app/(site)/ogCadangan'
 import { JudulSeksi } from '@/components/dasar/JudulSeksi'
 import { LABEL_KLASTER } from '@/components/dasar/label'
 import { PageHeader } from '@/components/dasar/PageHeader'
@@ -18,7 +19,8 @@ const DESKRIPSI =
 export const metadata: Metadata = {
   title: 'Tim',
   description: DESKRIPSI,
-  openGraph: { title: 'Tim Manguyung Maratua 2027', description: DESKRIPSI },
+  alternates: { canonical: '/tim' },
+  openGraph: { title: 'Tim Manguyung Maratua 2027', description: DESKRIPSI, images: [ogCadangan] },
 }
 
 export default async function TimPage() {

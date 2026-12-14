@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: 'Program',
   description:
     'Program kerja tim KKN Manguyung Maratua 2027 di Teluk Harapan dan Payung-Payung, dikelompokkan per klaster.',
+  alternates: { canonical: '/program' },
 }
 
 export default async function ProgramPage() {
