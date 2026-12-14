@@ -213,18 +213,19 @@ Vercel Hobby hanya mengizinkan cron sekali sehari. Karena itu cron Vercel dijala
 Berdasarkan `prototype/landing/kamera.html` dan [catatan-landing.md](catatan-landing.md).
 
 **Struktur kode (`web/src/scenes/`, antarmuka di `web/src/components/landing/`):**
-- `config.ts`: satu tempat untuk pose kamera per bab, durasi, warna dasar per bab, jarak scroll, dan posisi objek HP (tabel catatan-landing bagian 6).
-- `scenes/bab1.ts` sampai `bab7.ts`: setiap file mengekspor `buildBab(ctx)` yang menambahkan bidang gambar ke grup bab dan mengembalikan `update(t)` dan `dispose()`.
-- `camera/path.ts`: jalur `CatmullRomCurve3` di antara pose bab. Scroll bergantian antara diam (kamera maju pelan) dan pindah. Transisi melewati benda penghubung (awan, permukaan air, karang, buih, strip laut dan pasir), tanpa fade.
+- `config.ts`: satu tempat untuk lapisan dan posisi objek per bab (desktop dan HP, dipakai poster dan 3D), timeline scroll `ALUR`, judul indikator bab, gerak idle, batas waktu pemuat, dan ambang FPS.
+- `scenes/bab1.ts` sampai `bab7.ts`: setiap file mengekspor satu pembuat adegan (`buatLangit`, `buatLaut`, `buatTerumbu`, `buatKlaster`, `buatDangkal`, `buatPantai`, `buatDermaga`) yang menambahkan objeknya ke satu `Scene` dan mengembalikan fungsi gerak per frame. `scenes/penyu.ts` membuat satu penyu yang menemani ketujuh bab. `mesin.ts` menjalankan loop render dan membersihkan semuanya saat berhenti.
+- `camera/path.ts`: `buatJalur(aspek).baca(s)` mengubah kemajuan scroll `s` (dalam tinggi layar) menjadi pose kamera, dengan kurva `CatmullRomCurve3` dan batas segmen dari `ALUR`. Transisi melewati benda penghubung (awan, permukaan air, karang, kolom air, garis pantai, strip laut dan pasir), tanpa fade. Pola per perpindahan dicatat di DEV-PLAN bagian 6.5.
 - `loader/assets.ts`: membaca `manifest.json`, memuat bab aktif dan satu bab berikutnya, memilih 960 atau 1920 lewat lebar layar dan `devicePixelRatio`, dan menampilkan warna dasar bab selama gambar dimuat.
-- `effects/`: gelembung, kaustik, kilau air, cahaya klaster Bab 4, lampu dermaga Bab 7, jejak penyu Bab 6, riak dan bayangan penyu, riak kursor dan sentuhan di air Bab 1 dan 3, kata Bab 3 yang ikut beriak, partikel halus (plankton, gelembung kecil, butir pasir). Semua parameter ada di `config.ts`.
+- `effects/`: pembiasan lensa saat menembus permukaan (`selam`), riak kursor dan sentuhan (`riak`), partikel halus (`partikel`), objek bawah laut (`objek`), kawanan ikan (`ikan`), bekas sirip di pasir (`jejak`), jalur penyu kembali ke laut (`pulang`), dan ombak di dermaga (`airDermaga`).
 - Gerak idle (DESIGN.md 7.3, masih usulan): loop render memberi setiap bab dua masukan, kemajuan scroll dan waktu berjalan (detik), sehingga `update` menjadi `update(scroll, waktu)`. Posisi kamera dan bab aktif hanya dihitung dari scroll; waktu hanya dipakai untuk gerak idle.
   - `camera/napas.ts`: geser dan putar kecil di atas pose dari `path.ts`, plus parallax kursor di desktop. Kamera menyusul target scroll dengan peredaman berbasis waktu (bukan per frame), jadi terasa sama di 60 dan 144 fps.
   - Gerak benda (melayang, bergoyang, berdenyut) memakai fase acak per benda supaya tidak serentak. Sirip penyu dan ikan terpisah (catatan-landing bagian 9 dan 10) diputar di titik sendi masing-masing; titik putar sirip penyu Bab 1 dan 3 tercatat di catatan-landing bagian 10.
   - Render dijeda saat `document.visibilityState` bukan `visible`. Di HP, jumlah partikel dikurangi lewat `config.ts`.
-- `components/landing/Panggung.tsx`: komponen client yang membungkus bagian Bab 1 sampai 3 dan memuat `scenes/mesin.ts` lewat `import()` saat peramban senggang, setelah teks dan poster tampil (PRD B3). Kanvas menempel (`position: sticky`) di belakang bagian bab yang sama dengan versi poster.
-- Segmen scroll diukur dari DOM, bukan dari angka tetap. Bagian bab bertanda `data-segmen="diam-N"` adalah segmen diam; elemen `.sela` bertanda `data-segmen="pindah-..."` di antara bab adalah segmen pindah. Tinggi `.sela` dari `PANJANG_PINDAH` di `config.ts` dan elemen itu hanya tampil di mode 3D, jadi versi poster tidak berubah.
-- Pin Bab 2 dan kata Bab 3 tetap elemen HTML. Mesin menggeser letaknya setiap frame ke titik adegan yang sesuai dan menyembunyikannya di luar bab yang sedang diam.
+- `components/landing/Panggung.tsx`: komponen client yang membungkus ketujuh bab dan memuat `scenes/mesin.ts` lewat `import()` saat peramban senggang, setelah teks dan poster tampil (PRD B3). Di mode 3D tinggi panggung `(1 + ALUR.akhir) × 100svh` dan kanvasnya menempel (`position: sticky`) di belakang bagian bab yang sama dengan versi poster.
+- Segmen scroll adalah angka tetap di `ALUR` (dalam tinggi layar), bukan ukuran DOM. Kemajuan `s = (scrollY - puncak panggung) / tinggi layar`. `components/landing/interaksi.ts` membaca `s` yang sama untuk memudarkan teks bab, memberi `inert` pada bab yang tidak tampil, menandai indikator bab, menggeser rak program Bab 5, dan memunculkan ajakan dan logo mitra Bab 7. Versi poster tetap aliran dokumen biasa.
+- Pin Bab 2, kata Bab 3, dan cahaya klaster Bab 4 tetap tautan HTML. Mesin menggeser letaknya setiap frame ke titik adegan yang sesuai. Di mode 3D kartu yang ditautkan terbuka di atas adegan.
+- Tekstur dimuat bertahap: lapisan permukaan Bab 1 dan 2 mengisi batang pemuat, lalu terumbu Bab 3, lalu paket Bab 4–5, Bab 6–7, dan dermaga saat scroll mencapai bab sebelumnya. Scroll yang melompat ditahan di batas paket yang sudah siap.
 
 **Teks dan interaksi:**
 - Semua teks bab dari global Teks Landing dirender sebagai HTML di server (PRD B5) dan ditumpuk di atas canvas.
@@ -251,7 +252,7 @@ Versi poster: satu gambar per bab (gabungan lapisan), teks yang sama, dan isi ka
 
 ## 10. Analytics
 
-Vercel Web Analytics (`@vercel/analytics`) di layout situs, tanpa cookie, jadi tidak perlu banner persetujuan. Event khusus: klik "Unduh proposal", klik tautan Instagram dan TikTok, dan selesai membaca landing (Bab 7 tampil). Kuota Hobby terbatas dan data berhenti dicatat sampai periode berikutnya bila habis. Angka kuota dicek di dashboard Vercel saat setup karena dokumentasinya berubah-ubah.
+Vercel Web Analytics (`@vercel/analytics`) di layout situs, tanpa cookie, jadi tidak perlu banner persetujuan. Hanya page view: paket Hobby tidak menerima custom event (dicek 14 Desember 2026). Komponen hanya dipasang saat build di Vercel (`process.env.VERCEL`). Kuota Hobby 50.000 event per bulan; bila habis, data berhenti dicatat sampai periode berikutnya. Analytics dinyalakan pemilik proyek di dashboard Vercel.
 
 ## 11. Keamanan
 
@@ -265,9 +266,9 @@ Vercel Web Analytics (`@vercel/analytics`) di layout situs, tanpa cookie, jadi t
 
 - TypeScript `strict`, ESLint (config Next.js) dan Prettier, dijalankan di CI.
 - Uji unit akses peran (`web/tests/access/`), mengulang skenario uji kelayakan di bagian 14.
-- Playwright: Beranda (versi poster dan 3D), daftar dan detail Program dan Jurnal, login admin, di viewport 375 dan 1440.
-- Lighthouse CI di setiap PR untuk Beranda, Program, dan satu detail jurnal: mobile minimal 90 untuk performa, aksesibilitas, SEO, dan best practices (PRD 10).
-- GitHub Actions: lint, typecheck, uji, build, Lighthouse. PR tidak bisa di-merge bila gagal.
+- Playwright (`web/tests/e2e/`): Beranda versi poster dan 3D, daftar dan detail Program, tautan internal tanpa yang rusak dan tanpa overflow horizontal, login admin, dan tombol Publish yang tersembunyi untuk kontributor, di viewport 375 dan 1440. Uji 3D bertanda `@3d` hanya dijalankan di lokal dengan `--headed`, karena WebGL perangkat lunak di headless dan CI terlalu lambat. Detail Jurnal menyusul di V2.
+- Lighthouse CI (`web/lighthouserc.json`) untuk Beranda versi poster (`/?mode=poster`), `/program`, dan satu detail program, mobile, 3 run. Accessibility, SEO, dan best practices minimal 0,9 wajib lulus. Performa minimal 0,9 baru peringatan sampai 6.6b (DEV-PLAN bagian 6.6). Audit `is-crawlable` dilewati karena robots non-produksi sengaja memblokir.
+- GitHub Actions: lint, format, typecheck, uji, seed contoh, build, Playwright, Lighthouse, lalu seed contoh dihapus. PR tidak bisa di-merge bila gagal.
 
 ## 13. Backup, ekspor, serah terima
 

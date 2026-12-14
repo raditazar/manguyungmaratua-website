@@ -37,7 +37,7 @@ Fase 6 dibagi mengikuti page di `design/manguyung.pen`. Setiap subfase memuat pe
 | **6.3 Maratua** (page 03) | Hero dengan kartu dua kampung, bento dan Bento Terbuka, profil, kartu jaga bertab, angka, peta lukisan atol dengan dua pin setara yang bisa diketuk dan atribusi OSM, Cara ke Maratua, keadaan kosong jurnal | Global Halaman Maratua (dua blok kampung identik), `getMaratua()`, jumlah program per kampung | 11–19 Jan 2027 |
 | **6.4 Tim dan Mitra** (page 06, 07) | DPL, anggota per klaster dengan avatar inisial, struktur divisi; logo per tingkat, ajakan kontak, state kosong | Koleksi Anggota/DPL dan Mitra, `getTim()`, `getMitra()`, uji | 18–26 Jan 2027 |
 | **6.5 Landing** (page 08) | 6.5a poster dan HTML semua bab; 6.5b mesin Three.js dan Bab 0–3, termasuk gerak idle (DESIGN.md 7.3); 6.5c Bab 4–7, transisi, dan gerak idle bab itu; 6.5d kartu kampung/masalah/klaster, indikator bab, Lewati cerita, uji HP | Global Teks Landing, `getTeksLanding()` | 11 Jan – 7 Feb 2027 |
-| **6.6 QA dan rilis V1** | Perbaikan, checklist PRD 10, gate rilis, komponen admin yang menyembunyikan Publish untuk kontributor | Playwright 375/1440, Lighthouse CI, sitemap dan robots, `pnpm export:content` | 8–21 Feb 2027 |
+| **6.6 QA dan rilis V1** (dipecah 6.6a dan 6.6b, lihat bagian 6.6) | Perbaikan, checklist PRD 10, gate rilis, komponen admin yang menyembunyikan Publish untuk kontributor | Playwright 375/1440, Lighthouse CI, sitemap dan robots, `pnpm export:content` | 6.6a Desember 2026; 6.6b 8–21 Feb 2027 |
 | **6.7 V2** (page 04, 05) | Jurnal, Galeri, riwayat progress di Detail Program, jurnal terbaru di Bab 6 | Jurnal, Album, Catatan progress, jadwal terbit, Draft Mode | Maret 2027 – 1 Juni 2027 |
 
 Jalur kritis: 6.5 Landing. Bila sampai 31 Januari 2027 Bab 4–7 belum stabil di HP kelas menengah, V1 dirilis dengan versi poster untuk bab itu (PRD B4 tetap terpenuhi), dan 3D-nya menyusul.
@@ -91,16 +91,45 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - Ada tombol "Jeda gerak" di kiri bawah selama Bab 1 sampai 3 (WCAG 2.2.2).
 - `three` di dependencies; `@theatre/core` dan `@theatre/studio` 0.7.2 di devDependencies.
 
-**Pola transisi antarbab** (dikerjakan di 6.5b–c; pola "tutup layar, ganti adegan, buka" dari `prototype/landing/kamera.html`):
+**Keputusan 6.5c/d (14 Desember 2026, dibangun pemilik proyek di `c618e62` dan `e6b5281`, merge `ded1850`):**
+- Ketujuh bab memakai satu panggung 3D. Tinggi panggung `(1 + ALUR.akhir) × 100svh` dan kanvasnya menempel. Kemajuan scroll dihitung dalam tinggi layar dari puncak panggung. Segmen tidak lagi diukur dari DOM (`data-segmen` dan `.sela` dari 6.5b diganti).
+- Batas segmen ada di satu tabel `ALUR` di `scenes/config.ts`: terbang 0,8; atol 2,25; selam 3,15; laut 4,55; naik 5,7; terumbu 6,6; dangkal 7,5; program 8,2; muncul 9,5; pantai 10,6; pulang 11,4; lepas 12,1; dermaga 13,15; akhir 13,65.
+- `components/landing/interaksi.ts` membaca kemajuan yang sama untuk:
+  - memudarkan teks bab dan memberi `inert` pada bab yang tidak tampil;
+  - menandai indikator bab 01–07 (`aria-current="step"`);
+  - menggeser rak program Bab 5 di desktop;
+  - memunculkan ajakan dan logo mitra Bab 7;
+  - membuka kartu kampung, masalah, dan klaster di atas adegan, serta dialog pratinjau program.
+- Satu penyu (`scenes/penyu.ts`) menemani pembaca dari Bab 1 sampai Bab 7. Efek baru: `selam` (pembiasan lensa saat menembus permukaan), `ikan`, `jejak` (bekas sirip di pasir), `pulang` (jalur penyu kembali ke laut), dan `airDermaga` (ombak di dermaga). `effects/kata.ts` dan `effects/penutup.ts` dihapus.
+- Kata Bab 3, pin Bab 2, dan cahaya klaster Bab 4 tetap tautan HTML yang diletakkan mesin di titik adegannya.
+- Tekstur dimuat bertahap: permukaan (Bab 1 dan 2) mengisi batang pemuat, lalu terumbu, lalu paket Bab 4–5, 6–7, dan dermaga, masing-masing saat scroll mencapai bab sebelumnya. Scroll yang melompat ditahan di batas paket yang sudah siap.
+- "Lewati cerita" menuju `/program` (PRD B8) dan disembunyikan di Bab 7.
+- Parameter uji: `?mode=poster` atau `?mode=3d` memaksa salah satu mode (`?mode=3d` juga mematikan uji FPS), `?diam` menjeda gerak, dan `?mode=3d&bab=N` melompat ke bab N.
+
+**Pola transisi antarbab** (keadaan setelah 6.5c/d; menggantikan tabel "tutup layar" 6.5b):
 
 | Perpindahan | Pola |
 |---|---|
-| 1 ke 2 | Awan penutup (shader fbm): tutup, ganti adegan, buka sambil kamera Bab 2 turun dan berputar pelan |
-| 2 ke 3 | Menyelam menembus permukaan lewat jalur kamera, dengan kilat permukaan dan gelembung |
-| 3 ke 4 | Menerus: kamera naik di kolom air (`transisi-kolom-air`), karang dekat lewat di kiri dan kanan (`transisi-karang-dekat`) |
-| 4 ke 5 | Menerus: kamera terus naik di kolom yang sama, warna latar dari biru dalam ke toska terang |
-| 5 ke 6 | Buih penutup: shader yang sama dengan awan 1 ke 2, warna dan uniform buih, tanpa gambar baru |
-| 6 ke 7 | Menerus: kamera bergeser ke kanan menyusuri pantai, strip laut dan pasir berulang, langit pagi berubah ke senja dari kode, butir pasir melayang |
+| 1 ke 2 | Kamera terbang dari permukaan laut ke atas atol. Awan dekat (`bab2-05-awan-dekat`, `transisi-awan-tembus`) melintas miring di depan kamera, dan tengah pandangan tetap terbuka. Laut dekat, laut lepas (`transisi-laut-atas`), dan atol adalah satu permukaan |
+| 2 ke 3 | Menyelam menembus permukaan lewat jalur kamera, dengan pembiasan lensa (`effects/selam.ts`) |
+| 3 ke 4 | Kamera naik di kolom air, karang dekat (`transisi-karang-dekat`) lewat |
+| 4 ke 5 | Kamera terus naik (`transisi-kolom-air`) ke dasar pasir dan berkas cahaya air dangkal |
+| 5 ke 6 | Kamera muncul di garis pantai dengan pembiasan lensa yang lebih lemah, garis air dan buih dekat (`transisi-garis-air`, `transisi-buih-dekat`) |
+| 6 ke 7 | Penyu berjalan di pasir meninggalkan bekas sirip, lalu kembali ke laut. Kamera menyusuri pantai (`transisi-pasir-strip`, `transisi-laut-strip`), dan langit berubah dari pagi ke senja sampai dermaga dan perahu |
+
+## 6.6 QA dan rilis V1
+
+**Keputusan (14 Desember 2026):**
+- Penutup 6.5 (gate-011, dokumen 6.5c/d) dikerjakan sebagai langkah pertama 6.6 dan di-merge bersama 6.6a.
+- 6.6 dipecah dua:
+  - **6.6a QA teknis** (Desember 2026): sitemap dan robots, tombol Publish disembunyikan untuk kontributor, Playwright, Lighthouse CI, `pnpm export:content`, Vercel Web Analytics, dan perbaikan.
+  - **6.6b Rilis** (saat konten asli siap, target Februari 2027): checklist PRD 10, backup `pg_dump`, gate rilis, lalu `SITE_LIVE=true`.
+- `/jurnal` dan `/galeri` tetap di navbar seperti pen.dev, tetapi diberi `noindex` dan tidak masuk sitemap sampai V2.
+- Vercel Web Analytics hanya mencatat page view, karena paket Hobby tidak menerima custom event. Analytics hanya dipasang di Vercel (`process.env.VERCEL`), supaya build lokal dan CI tidak meminta skrip yang tidak ada.
+- Lighthouse CI mengukur Beranda versi poster (`/?mode=poster`), `/program`, dan `/program/airlindung-maratua` (pengganti detail jurnal yang baru ada di V2). Mode 3D tidak diukur Lighthouse, karena peramban lab tanpa GPU dan biaya muat 3D (TBT 1,6–2,8 detik) bukan ukuran versi yang dipakai HP lemah. Mode 3D dinilai lewat FPS dan uji HP asli di 6.6b.
+- Di CI, accessibility, SEO, dan best practices di bawah 0,9 menggagalkan build. Performa hanya peringatan sampai 6.6b: skor lokal terbaik poster 0,77–0,85, `/program` 0,75–0,91, detail 0,79–0,85, dan angka lokal tidak stabil. Target performa ≥ 90 (PRD 10) diukur dengan PageSpeed Insights di produksi berkonten asli pada 6.6b.
+- Perbaikan performa tidak boleh mengubah tampilan. Setiap perbaikan dibandingkan dengan tangkapan layar sebelumnya.
+- Uji e2e 3D (`@3d`) hanya dijalankan di lokal dengan `pnpm test:e2e --grep @3d --headed`, karena WebGL perangkat lunak di headless dan CI terlalu lambat.
 
 ## Keputusan
 
