@@ -203,7 +203,7 @@ Vercel Hobby hanya mengizinkan cron sekali sehari. Karena itu cron Vercel dijala
 ## 8. SEO dan share
 
 - `generateMetadata` per halaman: title, description (dari ringkasan atau subjudul), OG image (ukuran `og` dari foto, cadangan gambar OG tim).
-- `sitemap.ts` dan `robots.ts` dari Next.js, memakai satu variabel `NEXT_PUBLIC_SITE_URL` supaya domain tidak pernah salah (PRD QA).
+- `sitemap.ts` dan `robots.ts` dari Next.js, memakai satu variabel `NEXT_PUBLIC_SITE_URL` supaya domain tidak pernah salah (PRD QA). Setiap halaman publik punya `alternates.canonical` dengan domain yang sama. Uji `web/tests/e2e/seo.spec.ts` mencocokkan canonical dengan sitemap dan memeriksa tag OG.
 - URL mudah dibaca: `/program/sahabat-laut-maratua`, `/jurnal/malam-pertama-menjaga-sarang-penyu`. Slug terkunci setelah publish pertama, dan perubahan slug membuat redirect.
 - Data terstruktur `Organization` di Beranda dan `Article` di detail jurnal.
 - Admin, pratinjau, dan API diberi `noindex`.
@@ -272,7 +272,7 @@ Vercel Web Analytics (`@vercel/analytics`) di layout situs, tanpa cookie, jadi t
 
 ## 13. Backup, ekspor, serah terima
 
-**Backup.** Neon menyimpan riwayat untuk pemulihan jangka pendek. Tambahan: GitHub Actions menjalankan `pg_dump` setiap bulan dan menyimpannya sebagai artefak dengan masa simpan 90 hari. Repo public, jadi artefak dienkripsi dengan `age` memakai kunci publik admin sebelum diunggah. Foto di Blob dicadangkan ke Drive KKN di akhir KKN.
+**Backup.** Neon menyimpan riwayat untuk pemulihan jangka pendek. Tambahan: workflow `.github/workflows/backup.yml` menjalankan `pg_dump` 18 (server Neon memakai Postgres 18) setiap tanggal 2 pukul 02.00 WITA, atau manual. Hasilnya disimpan sebagai artefak dengan masa simpan 90 hari. Repo public, jadi dump dienkripsi dengan `age` memakai kunci publik pemegang backup (secret `DATABASE_URL_BACKUP`, variable `AGE_PUBLIC_KEY`) sebelum diunggah. Kunci privat dipegang pemilik proyek dan diserahkan saat serah terima. Langkah pemulihan ada di `docs/RILIS.md`. Foto di Blob dicadangkan ke Drive KKN di akhir KKN.
 
 **Ekspor.** Konten bisa diekspor ke JSON lewat skrip `pnpm export:content` (memakai Local API). Ini memenuhi syarat keberlanjutan PRD 7.
 
@@ -368,5 +368,5 @@ Temuan yang dibawa ke development:
 
 1. Domain: masih ditunda (PRD).
 2. Jumlah foto galeri yang realistis selama KKN, untuk memastikan batas transfer Blob.
-3. Siapa yang memegang kunci `age` untuk backup database.
+3. ~~Siapa yang memegang kunci `age` untuk backup database.~~ Pemilik proyek (14 Desember 2026).
 4. Kapan pindah ke Payload 4 (setelah rilis stabil).
