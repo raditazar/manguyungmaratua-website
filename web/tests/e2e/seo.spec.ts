@@ -17,7 +17,8 @@ test('canonical dan metadata berbagi konsisten dengan sitemap', async ({ page, r
     expect(url.origin, loc).toBe(origin)
     await page.goto(url.pathname)
     const head = page.locator('head')
-    await expect(head.locator('link[rel="canonical"]'), loc).toHaveAttribute('href', loc)
+    const href = await head.locator('link[rel="canonical"]').getAttribute('href')
+    expect(new URL(href!).href, loc).toBe(url.href)
     for (const properti of ['og:title', 'og:description']) {
       await expect(head.locator(`meta[property="${properti}"]`), loc).toHaveAttribute(
         'content',
