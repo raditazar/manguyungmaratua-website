@@ -24,11 +24,18 @@ jobs:
         run: |
           test -n "$DATABASE_URL_BACKUP" || { echo "Secret DATABASE_URL_BACKUP belum diisi."; exit 1; }
           case "$AGE_PUBLIC_KEY" in age1*) ;; *) echo "Variable AGE_PUBLIC_KEY belum diisi."; exit 1 ;; esac
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache: false
       # Versi pg_dump harus sama atau lebih baru dari server Neon (Postgres 18).
+      # age dari paket Ubuntu terlalu lama untuk kunci age1pq1, jadi dipasang versi yang membuat kunci.
       - name: Pasang pg_dump 18 dan age
         run: |
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-          sudo apt-get install -y -q postgresql-client-18 age
+          sudo apt-get install -y -q postgresql-client-18
+          go install filippo.io/age/cmd/age@v1.4.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       # Repo public, jadi dump hanya disimpan setelah dienkripsi dengan kunci publik pemegang backup.
       - name: Dump dan enkripsi
         run: |
