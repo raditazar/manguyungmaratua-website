@@ -17,6 +17,7 @@ export function Navbar({ proposalUrl }: { proposalUrl: string | null }) {
   const navRef = useRef<HTMLElement>(null)
   const [tergulir, setTergulir] = useState(false)
   const [melewatiHero, setMelewatiHero] = useState(false)
+  const [melewatiCerita, setMelewatiCerita] = useState(false)
   const adaHero = punyaHero(pathname)
 
   useEffect(() => {
@@ -25,6 +26,9 @@ export function Navbar({ proposalUrl }: { proposalUrl: string | null }) {
       const hero = document.getElementById('hero')
       const tinggiNav = navRef.current?.offsetHeight ?? 0
       setMelewatiHero(!hero || hero.getBoundingClientRect().bottom <= tinggiNav)
+      // Di landing 3D judul diam di bawah navbar, dan baru lewat di belakangnya saat footer masuk.
+      const cerita = document.querySelector('[data-mode="3d"]')
+      setMelewatiCerita(!!cerita && cerita.getBoundingClientRect().bottom < window.innerHeight - 8)
     }
     periksa()
     window.addEventListener('scroll', periksa, { passive: true })
@@ -51,6 +55,7 @@ export function Navbar({ proposalUrl }: { proposalUrl: string | null }) {
       className={styles.navbar}
       data-tergulir={tergulir || undefined}
       data-hero={diAtasHero || undefined}
+      data-lepas={melewatiCerita || undefined}
     >
       <div className={`wadah ${styles.dalam}`}>
         <Merek />
