@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { ogCadangan } from '@/app/(site)/ogCadangan'
 import { JudulSeksi } from '@/components/dasar/JudulSeksi'
 import { PageHeader } from '@/components/dasar/PageHeader'
 import { Tombol } from '@/components/dasar/Tombol'
@@ -15,7 +16,12 @@ const PENGANTAR =
 export const metadata: Metadata = {
   title: 'Mitra & Sponsor',
   description: PENGANTAR,
-  openGraph: { title: 'Mitra & Sponsor Manguyung Maratua 2027', description: PENGANTAR },
+  alternates: { canonical: '/mitra' },
+  openGraph: {
+    title: 'Mitra & Sponsor Manguyung Maratua 2027',
+    description: PENGANTAR,
+    images: [ogCadangan],
+  },
 }
 
 export default async function MitraPage() {

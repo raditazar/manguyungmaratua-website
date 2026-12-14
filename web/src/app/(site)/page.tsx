@@ -30,6 +30,7 @@ export function generateMetadata(): Metadata {
     title: { absolute: 'Manguyung Maratua 2027' },
     description:
       'Satu pulau atol, dua kampung, satu musim KKN bersama warga. Tim KKN-PPM UGM 2027 di Teluk Harapan dan Payung-Payung, Pulau Maratua.',
+    alternates: { canonical: '/' },
   }
 }
 

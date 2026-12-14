@@ -1,0 +1,46 @@
+name: Backup
+
+on:
+  schedule:
+    # Tanggal 2 setiap bulan pukul 02.00 WITA.
+    - cron: '0 18 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL_BACKUP: ${{ secrets.DATABASE_URL_BACKUP }}
+      AGE_PUBLIC_KEY: ${{ vars.AGE_PUBLIC_KEY }}
+    steps:
+      - name: Cek secret dan kunci publik
+        run: |
+          test -n "$DATABASE_URL_BACKUP" || { echo "Secret DATABASE_URL_BACKUP belum diisi."; exit 1; }
+          case "$AGE_PUBLIC_KEY" in age1*) ;; *) echo "Variable AGE_PUBLIC_KEY belum diisi."; exit 1 ;; esac
+      # Versi pg_dump harus sama atau lebih baru dari server Neon (Postgres 18).
+      - name: Pasang pg_dump 18 dan age
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -q postgresql-client-18 age
+      # Repo public, jadi dump hanya disimpan setelah dienkripsi dengan kunci publik pemegang backup.
+      - name: Dump dan enkripsi
+        run: |
+          set -o pipefail
+          berkas="backup-$(TZ=Asia/Makassar date +%F).dump.age"
+          /usr/lib/postgresql/18/bin/pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL_BACKUP" \
+            | age -r "$AGE_PUBLIC_KEY" -o "$berkas"
+          test "$(stat -c %s "$berkas")" -gt 1024 || { echo "Hasil dump terlalu kecil."; exit 1; }
+          echo "BERKAS=$berkas" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BERKAS }}
+          path: ${{ env.BERKAS }}
+          retention-days: 90
+          if-no-files-found: error

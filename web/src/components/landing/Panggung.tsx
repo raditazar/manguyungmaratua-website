@@ -131,7 +131,7 @@ export function Panggung({
       ref={panggung}
       className={`${styles.panggung} ${className ?? ''}`}
       data-mode={coba3d && tahap === '3d' ? '3d' : undefined}
-      style={coba3d && tahap === '3d' ? { height: (1 + ALUR.akhir) * 100 + 'svh' } : undefined}
+      style={coba3d && tahap === '3d' ? { height: (1 + ALUR.akhir) * 100 + 'lvh' } : undefined}
     >
       {coba3d ? (
         <div ref={wadah} className={styles.wadah} aria-hidden="true">

@@ -94,7 +94,7 @@ export function mulai(o: OpsiMesin): () => void {
   function arah(e: PointerEvent) {
     if (o.diam.nilai || !terlihat || e.pointerType !== 'mouse') return
     const x = e.clientX / innerWidth,
-      y = 1 - e.clientY / innerHeight
+      y = 1 - e.clientY / tinggi
     napas.kursor.set(x * 2 - 1, y * 2 - 1)
     if (sLalu >= 0 && sLalu < ALUR.terbang && e.timeStamp - terakhir > 105) {
       riak.tambah(cam, x, y, 0.58)
@@ -109,7 +109,7 @@ export function mulai(o: OpsiMesin): () => void {
       sLalu < ALUR.terbang &&
       !(e.target instanceof Element && e.target.closest('a,button'))
     )
-      riak.tambah(cam, e.clientX / innerWidth, 1 - e.clientY / innerHeight, 1)
+      riak.tambah(cam, e.clientX / innerWidth, 1 - e.clientY / tinggi, 1)
   }
   function hilang() {
     if (!selesai) o.gagal('webgl')

@@ -136,6 +136,17 @@ Topik diskusi yang sudah terlihat dari pen.dev:
   - Penanda sementara di konten tidak boleh memakai kurung siku, supaya panel bisa menangkapnya. Aturan ini tertulis di panduan konten.
   - **Koreksi 6.6a:** kontributor boleh menerbitkan perubahan status program klasternya (keputusan 6.2). Tombol Publish yang disembunyikan di 6.6a dilepas dari Program. Komponen penggantinya dibuat lagi bersama Jurnal di V2, satu-satunya tempat aturan "kontributor tidak bisa publish" berlaku.
   - Ditunda ke 6.6c karena menunggu konten atau keputusan pemilik proyek: backup `pg_dump` (kunci `age` belum ada pemegangnya), runbook rilis dan cek OG, checklist PRD 10, dan perbaikan performa.
+- Keputusan 6.6c:
+  - **Soft launch.** Situs dibuka (`SITE_LIVE=true`) tanpa diumumkan. PageSpeed Insights mobile diukur di produksi berkonten asli, perbaikan dilakukan tanpa mengubah tampilan, lalu situs diumumkan dan tautan dikirim ke sponsor. Situs bisa ditutup lagi dengan satu redeploy. Langkahnya ada di `docs/RILIS.md`.
+  - Kunci `age` untuk backup dipegang pemilik proyek. Backup bulanan dan cara memulihkannya ada di `docs/RILIS.md`.
+  - Domain V1 tetap `manguyungmaratua-website.vercel.app`.
+  - Pekerjaan pemilik proyek sebelum rilis:
+    - membuat ulang branch Neon `ci` tanpa kedaluwarsa (konsol Neon bawaannya menghapus branch baru setelah 1 hari, yang juga mematikan `dev` dan `test` pada 13 Desember);
+    - menyalakan Web Analytics;
+    - uji di HP asli lewat tautan share pratinjau;
+    - membuat kunci `age`;
+    - mengisi konten asli sampai panel Kesiapan rilis hijau.
+  - Assertion performa Lighthouse CI tetap peringatan setelah rilis, karena angka lab CI tidak stabil. Ukuran resmi memakai PageSpeed Insights produksi.
 
 ## Keputusan
 

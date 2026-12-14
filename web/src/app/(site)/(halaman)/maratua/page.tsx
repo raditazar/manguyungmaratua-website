@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { ogCadangan } from '@/app/(site)/ogCadangan'
 import { JudulSeksi } from '@/components/dasar/JudulSeksi'
 import { Tombol } from '@/components/dasar/Tombol'
 import { BentoGaleri } from '@/components/maratua/BentoGaleri'
@@ -25,15 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Maratua',
     description: PENGANTAR,
+    alternates: { canonical: '/maratua' },
     openGraph: {
       type: 'website',
       locale: 'id_ID',
       siteName: 'Manguyung Maratua 2027',
       title: JUDUL,
       description: PENGANTAR,
-      ...(og
-        ? { images: [{ url: og.url, width: og.width, height: og.height, alt: fotoHero?.alt }] }
-        : {}),
+      images: og
+        ? [{ url: og.url, width: og.width, height: og.height, alt: fotoHero?.alt }]
+        : [ogCadangan],
     },
   }
 }

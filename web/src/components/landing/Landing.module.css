@@ -1138,6 +1138,7 @@
 }
 /* Bab 7. Leher langit dibiarkan terlihat antara ajakan dan mitra. */
 .panggung[data-mode='3d'] .bab7 {
+  height: 100lvh;
   background: linear-gradient(#24204699, #28254c63 30%, transparent 53%, #03183294);
 }
 .panggung[data-mode='3d'] .penutup {
