@@ -100,12 +100,16 @@
   left: clamp(0.75rem, 2.4vw, 3.5rem);
   translate: 0 -50%;
   color: var(--white);
-  text-shadow: 0 1px 5px var(--brand-navy-950);
+  text-shadow:
+    0 0 3px var(--brand-navy-950),
+    0 1px 8px var(--brand-navy-950);
   transition: color var(--dur-base) var(--ease-out);
 }
 .panggung:is([data-bab='1'], [data-bab='5'], [data-bab='6']) .pengukur {
   color: var(--brand-navy-950);
-  text-shadow: 0 0 6px var(--white);
+  text-shadow:
+    0 0 4px var(--white),
+    0 0 10px var(--white);
 }
 .pengukur ol {
   margin: 0;
@@ -162,19 +166,12 @@
   padding-right: var(--space-3);
   font-weight: var(--weight-medium);
   white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.pengukur [aria-current] .namaBab,
-.pengukur:is(:hover, :has(:focus-visible)) .namaBab {
-  opacity: 1;
-}
-.pengukur:hover .namaBab {
-  pointer-events: auto;
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 .pengukur [aria-current] .namaBab {
   font-weight: var(--weight-semibold);
+  transform: scale(1.14);
 }
 .pengukur button:hover .namaBab {
   text-decoration: underline;
@@ -259,7 +256,7 @@
     right: 20px;
     left: auto;
   }
-  .pengukur [aria-current]:not(:focus-visible) .namaBab {
+  .pengukur:not(:has(:focus-visible)) .namaBab {
     opacity: 0;
   }
   .penunjuk {

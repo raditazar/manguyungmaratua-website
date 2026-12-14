@@ -181,7 +181,7 @@ Daftar komponen untuk Fase 4 (Pencil) dan Fase 6 (development). Setiap komponen 
 | **Peta** | Peta ilustrasi atol (bukan skala, diberi label), pin Teluk Harapan dan Payung-Payung berukuran dan bergaya sama; pin yang sedang dipilih berwarna oranye. Ketuk pin membuka kartu info: melayang di desktop, di bawah peta di HP |
 | **Pil status KKN** | Pil kecil di footer setiap halaman: titik hijau + "Persiapan KKN · Penerjunan 18 Juni 2027". Tidak di navbar (navbar minimal) |
 | **Footer** | Latar navy, logo, IG dan TikTok @manguyungmaratua, email, WA (menunggu izin), logo UGM. Di landing footer menyatu dengan Bab 7: latar navy-950 sebagai air gelap di bawah dermaga, berisi logo mitra, status KKN, menu, dan kontak. Nama tim tidak diulang dan status tampil sebagai teks, bukan pil |
-| **Pengukur kedalaman** | Penunjuk bab landing 3D (pen.dev page "Animasi gacor"): garis tipis di tepi kiri, penyu kecil turun mengikuti gulir, nama bab lain muncul saat disorot atau difokus, dan setiap tanda bisa diklik. Tanpa nomor. Di HP hanya garis dan penyu di tepi kanan. Navy di bab terang (1, 5, 6), putih di bab gelap |
+| **Pengukur kedalaman** | Penunjuk bab landing 3D (pen.dev page "Animasi gacor"): garis tipis di tepi kiri, penyu kecil turun mengikuti gulir, semua nama bab selalu tampil dengan bab aktif lebih tebal dan besar, dan setiap nama bisa diklik. Tanpa nomor. Di HP hanya garis dan penyu di tepi kanan. Navy di bab terang (1, 5, 6), putih di bab gelap |
 | **Panel kaca** | Untuk teks di atas foto atau scene |
 | **Tombol lewati cerita** | Pil kecil di landing, mengarah ke Program atau Mitra & Sponsor |
 
