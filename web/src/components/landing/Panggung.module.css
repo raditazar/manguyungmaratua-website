@@ -1,4 +1,6 @@
-/* Kanvas menempel di belakang bagian bab yang sama dengan versi poster. */
+/* Kanvas menempel di belakang bagian bab yang sama dengan versi poster.
+   Tingginya lvh supaya tetap menutup layar saat toolbar browser HP mengecil;
+   panjang gulir di Panggung.tsx memakai satuan yang sama. */
 .panggung {
   position: relative;
   isolation: isolate;
@@ -8,8 +10,8 @@
   position: sticky;
   top: 0;
   z-index: -1;
-  height: 100svh;
-  margin-bottom: -100svh;
+  height: 100lvh;
+  margin-bottom: -100lvh;
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
