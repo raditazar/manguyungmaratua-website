@@ -32937,6 +32937,3442 @@
           ]
         }
       ]
+    },
+    {
+      "type": "page",
+      "id": "PG4JY",
+      "name": "Animasi gacor",
+      "children": [
+        {
+          "type": "frame",
+          "id": "YDij6",
+          "x": 0,
+          "y": 0,
+          "name": "Bab 2 awal",
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "#0F5E7A",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "lNNzG",
+              "x": 0,
+              "y": 0,
+              "name": "Lapisan bab2-02-pulau",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-02-pulau.webp",
+                "mode": "cover"
+              },
+              "width": 1440,
+              "height": 900
+            },
+            {
+              "type": "rectangle",
+              "id": "JMZDi",
+              "x": 893,
+              "y": 491,
+              "name": "Lapisan bab2-06-penyu-atas",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-06-penyu-atas.webp",
+                "mode": "stretch"
+              },
+              "width": 144,
+              "height": 130
+            },
+            {
+              "type": "rectangle",
+              "id": "u5jJB",
+              "x": 0,
+              "y": 45,
+              "name": "Lapisan bab2-05-awan-dekat",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-05-awan-dekat.webp",
+                "mode": "stretch"
+              },
+              "width": 1440,
+              "height": 810
+            },
+            {
+              "type": "rectangle",
+              "id": "jTG7h",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim Navbar",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#0B2A4A80",
+                    "position": 0
+                  },
+                  {
+                    "color": "#0B2A4A00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 1440,
+              "height": 180
+            },
+            {
+              "type": "ellipse",
+              "id": "q9664",
+              "x": 514,
+              "y": 378,
+              "name": "Pin Terpilih Lingkar",
+              "enabled": false,
+              "fill": "#FEB13540",
+              "width": 44,
+              "height": 44,
+              "stroke": "$orange-400",
+              "strokeWidth": 2
+            },
+            {
+              "type": "ellipse",
+              "id": "rBhhZ",
+              "x": 527,
+              "y": 391,
+              "name": "Pin Teluk Harapan",
+              "fill": "$navy-900",
+              "width": 18,
+              "height": 18,
+              "stroke": "#FFFFFF",
+              "strokeWidth": 2
+            },
+            {
+              "type": "frame",
+              "id": "hEqaA",
+              "x": 552,
+              "y": 352,
+              "name": "Pin Teluk Harapan Label",
+              "fill": "$navy-900",
+              "cornerRadius": "$radius-sm",
+              "padding": [
+                6,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JEJha",
+                  "name": "Pin Teluk Harapan Label Text",
+                  "fill": "#FFFFFF",
+                  "content": "Teluk Harapan",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "ellipse",
+              "id": "aXeB0",
+              "x": 669,
+              "y": 633,
+              "name": "Pin Payung-Payung",
+              "fill": "$navy-900",
+              "width": 18,
+              "height": 18,
+              "stroke": "$white",
+              "strokeWidth": 3
+            },
+            {
+              "type": "frame",
+              "id": "y6t2yI",
+              "x": 695,
+              "y": 626,
+              "name": "Pin Payung-Payung Label",
+              "fill": "$navy-900",
+              "cornerRadius": "$radius-sm",
+              "padding": [
+                6,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "IklPa",
+                  "name": "Pin Payung-Payung Label Text",
+                  "fill": "#FFFFFF",
+                  "content": "Payung-Payung",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yLMVa",
+              "x": 1000,
+              "y": 200,
+              "name": "Panel Cerita",
+              "width": 360,
+              "fill": "#FFFFFFF2",
+              "cornerRadius": "$radius-lg",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 28,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "M3xxh",
+                  "name": "Judul Atol",
+                  "fill": "$navy-900",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Atol di ujung timur Kalimantan",
+                  "lineHeight": 1.15,
+                  "fontFamily": "Fraunces",
+                  "fontSize": 32,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "IcxEm",
+                  "name": "Isi Atol",
+                  "fill": "$navy-900",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Maratua ada di Kabupaten Berau, Kalimantan Timur. Lautnya toska, pulaunya melingkari laguna.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Poppins",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "bdH5O",
+                  "name": "Pilihan Kampung",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xDU0U",
+                      "name": "Baris Teluk Harapan",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#14143A26",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "C5xlf2",
+                          "name": "Nama Teluk Harapan",
+                          "fill": "$navy-900",
+                          "content": "Teluk Harapan",
+                          "fontFamily": "Poppins",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "IWs8I",
+                          "name": "Aksi Teluk Harapan",
+                          "fill": "$teal-800",
+                          "content": "Lihat",
+                          "fontFamily": "Poppins",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GhCSQ",
+                      "name": "Baris Payung-Payung",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#14143A26",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RAXEo",
+                          "name": "Nama Payung-Payung",
+                          "fill": "$navy-900",
+                          "content": "Payung-Payung",
+                          "fontFamily": "Poppins",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yNOsJ",
+                          "name": "Aksi Payung-Payung",
+                          "fill": "$teal-800",
+                          "content": "Lihat",
+                          "fontFamily": "Poppins",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "t2nKT",
+                  "name": "Tautan Maratua",
+                  "fill": "$teal-800",
+                  "content": "Kenali Maratua lebih jauh",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "i57Ej3",
+              "x": 40,
+              "y": 270,
+              "name": "Pengukur Kedalaman",
+              "width": 190,
+              "height": 348,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "AZBGA",
+                  "x": 15,
+                  "y": 6,
+                  "name": "Garis",
+                  "fill": "#FFFFFF80",
+                  "width": 2,
+                  "height": 336
+                },
+                {
+                  "type": "rectangle",
+                  "id": "q0rqR",
+                  "x": 10,
+                  "y": 5,
+                  "name": "Tanda Maratua",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "h1Uzt4",
+                  "x": 44,
+                  "y": 52,
+                  "name": "Nama Kenalan",
+                  "fill": "#FFFFFF",
+                  "content": "Kenalan",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "LH8Bv",
+                  "x": 10,
+                  "y": 117,
+                  "name": "Tanda Laut kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "TDLmh",
+                  "x": 10,
+                  "y": 173,
+                  "name": "Tanda Siapa kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rEgRB",
+                  "x": 10,
+                  "y": 229,
+                  "name": "Tanda Program",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "x1gcT",
+                  "x": 10,
+                  "y": 285,
+                  "name": "Tanda Jejak kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "D5uD1z",
+                  "x": 10,
+                  "y": 341,
+                  "name": "Tanda Bersama",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "K8GCVJ",
+                  "x": 0,
+                  "y": 47,
+                  "name": "Penyu",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/landing/bab2-06-penyu-atas.webp",
+                    "mode": "contain"
+                  },
+                  "width": 32,
+                  "height": 29
+                }
+              ]
+            },
+            {
+              "id": "s0LyIU",
+              "type": "ref",
+              "ref": "TBKiG",
+              "name": "Navbar",
+              "x": 0,
+              "y": 0,
+              "descendants": {
+                "UEZ0V": {
+                  "fill": "$white"
+                },
+                "c5UDco": {
+                  "fill": "$white"
+                },
+                "t3JMO": {
+                  "fill": "$white"
+                },
+                "C42Pc": {
+                  "fill": "$white",
+                  "fontWeight": "400"
+                },
+                "gII2D": {
+                  "fill": "$white"
+                },
+                "U0Eapr": {
+                  "fill": "$white"
+                },
+                "gD3t2": {
+                  "fill": "$white"
+                },
+                "nuo8z": {
+                  "fill": "$white"
+                },
+                "ueKKA": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wPFPZ",
+          "x": 1520,
+          "y": 0,
+          "name": "Bab 2 Payung-Payung dipilih",
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "#0F5E7A",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "CZIvz",
+              "x": 0,
+              "y": 0,
+              "name": "Lapisan bab2-02-pulau",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-02-pulau.webp",
+                "mode": "cover"
+              },
+              "width": 1440,
+              "height": 900
+            },
+            {
+              "type": "rectangle",
+              "id": "OXIbY",
+              "x": 893,
+              "y": 491,
+              "name": "Lapisan bab2-06-penyu-atas",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-06-penyu-atas.webp",
+                "mode": "stretch"
+              },
+              "width": 144,
+              "height": 130
+            },
+            {
+              "type": "rectangle",
+              "id": "GWKxj",
+              "x": 0,
+              "y": 45,
+              "name": "Lapisan bab2-05-awan-dekat",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-05-awan-dekat.webp",
+                "mode": "stretch"
+              },
+              "width": 1440,
+              "height": 810
+            },
+            {
+              "type": "rectangle",
+              "id": "AW8qD",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim Navbar",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#0B2A4A80",
+                    "position": 0
+                  },
+                  {
+                    "color": "#0B2A4A00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 1440,
+              "height": 180
+            },
+            {
+              "type": "ellipse",
+              "id": "JHOrv",
+              "x": 656,
+              "y": 620,
+              "name": "Pin Terpilih Lingkar",
+              "fill": "#FEB13540",
+              "width": 44,
+              "height": 44,
+              "stroke": "$orange-400",
+              "strokeWidth": 2
+            },
+            {
+              "type": "ellipse",
+              "id": "Ex0FO",
+              "x": 527,
+              "y": 391,
+              "name": "Pin Teluk Harapan",
+              "fill": "$navy-900",
+              "width": 18,
+              "height": 18,
+              "stroke": "#FFFFFF",
+              "strokeWidth": 2
+            },
+            {
+              "type": "frame",
+              "id": "bJGBf",
+              "x": 552,
+              "y": 352,
+              "name": "Pin Teluk Harapan Label",
+              "fill": "$navy-900",
+              "cornerRadius": "$radius-sm",
+              "padding": [
+                6,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "J1kn4",
+                  "name": "Pin Teluk Harapan Label Text",
+                  "fill": "#FFFFFF",
+                  "content": "Teluk Harapan",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "ellipse",
+              "id": "p58x2d",
+              "x": 669,
+              "y": 633,
+              "name": "Pin Payung-Payung",
+              "fill": "$orange-400",
+              "width": 18,
+              "height": 18,
+              "stroke": "$white",
+              "strokeWidth": 3
+            },
+            {
+              "type": "frame",
+              "id": "bpULe",
+              "x": 695,
+              "y": 626,
+              "name": "Pin Payung-Payung Label",
+              "fill": "#FFFFFF",
+              "cornerRadius": "$radius-sm",
+              "padding": [
+                6,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VFEIr",
+                  "name": "Pin Payung-Payung Label Text",
+                  "fill": "$navy-900",
+                  "content": "Payung-Payung",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "E0vCGm",
+              "x": 1000,
+              "y": 200,
+              "name": "Panel Cerita",
+              "width": 360,
+              "fill": "#FFFFFFF2",
+              "cornerRadius": "$radius-lg",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 28,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "eLU3E",
+                  "name": "Judul Kampung",
+                  "fill": "$navy-900",
+                  "content": "Payung-Payung",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 32,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "KkfcY",
+                  "name": "Isi Kampung",
+                  "fill": "$navy-900",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "[satu kalimat tentang kampung, dari CMS]",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Poppins",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "LiDSC",
+                  "name": "Jumlah Program",
+                  "fill": "$ink-600",
+                  "content": "[jumlah] program di kampung ini",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "UjOuV",
+                  "name": "Pilihan Kampung",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "moWsQ",
+                      "name": "Baris Teluk Harapan",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#14143A26",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c8gcZo",
+                          "name": "Nama Teluk Harapan",
+                          "fill": "$navy-900",
+                          "content": "Teluk Harapan",
+                          "fontFamily": "Poppins",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "b8VK9r",
+                          "name": "Aksi Teluk Harapan",
+                          "fill": "$teal-800",
+                          "content": "Lihat",
+                          "fontFamily": "Poppins",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dTSw8",
+                      "name": "Baris Payung-Payung",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#14143A26",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "n91L4c",
+                          "name": "Nama Payung-Payung",
+                          "fill": "$navy-900",
+                          "content": "Payung-Payung",
+                          "fontFamily": "Poppins",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "cpPWa",
+                          "name": "Aksi Payung-Payung",
+                          "fill": "$navy-900",
+                          "content": "Dipilih",
+                          "fontFamily": "Poppins",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "G6t4Ef",
+                  "name": "Tautan Maratua",
+                  "fill": "$teal-800",
+                  "content": "Kenali Maratua lebih jauh",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "I0AkR",
+              "x": 40,
+              "y": 270,
+              "name": "Pengukur Kedalaman",
+              "width": 190,
+              "height": 348,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "oaiaC",
+                  "x": 15,
+                  "y": 6,
+                  "name": "Garis",
+                  "fill": "#FFFFFF80",
+                  "width": 2,
+                  "height": 336
+                },
+                {
+                  "type": "rectangle",
+                  "id": "MUU3V",
+                  "x": 10,
+                  "y": 5,
+                  "name": "Tanda Maratua",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "j4EbK5",
+                  "x": 44,
+                  "y": -4,
+                  "name": "Nama Maratua",
+                  "fill": "#FFFFFF",
+                  "content": "Maratua",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "C9hHTJ",
+                  "x": 44,
+                  "y": 52,
+                  "name": "Nama Kenalan",
+                  "fill": "#FFFFFF",
+                  "content": "Kenalan",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rBA0X",
+                  "x": 10,
+                  "y": 117,
+                  "name": "Tanda Laut kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "LQzBP",
+                  "x": 44,
+                  "y": 108,
+                  "name": "Nama Laut kami",
+                  "fill": "#FFFFFF",
+                  "content": "Laut kami",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "QcOjR",
+                  "x": 10,
+                  "y": 173,
+                  "name": "Tanda Siapa kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "lP0VB",
+                  "x": 44,
+                  "y": 164,
+                  "name": "Nama Siapa kami",
+                  "fill": "#FFFFFF",
+                  "content": "Siapa kami",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "gEWRb",
+                  "x": 10,
+                  "y": 229,
+                  "name": "Tanda Program",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "qI1la",
+                  "x": 44,
+                  "y": 220,
+                  "name": "Nama Program",
+                  "fill": "#FFFFFF",
+                  "content": "Program",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "l6mgY",
+                  "x": 10,
+                  "y": 285,
+                  "name": "Tanda Jejak kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "Hmi4K",
+                  "x": 44,
+                  "y": 276,
+                  "name": "Nama Jejak kami",
+                  "fill": "#FFFFFF",
+                  "content": "Jejak kami",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "eekzA",
+                  "x": 10,
+                  "y": 341,
+                  "name": "Tanda Bersama",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "pmZuv",
+                  "x": 44,
+                  "y": 332,
+                  "name": "Nama Bersama",
+                  "fill": "#FFFFFF",
+                  "content": "Bersama",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "afq6j",
+                  "x": 0,
+                  "y": 47,
+                  "name": "Penyu",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/landing/bab2-06-penyu-atas.webp",
+                    "mode": "contain"
+                  },
+                  "width": 32,
+                  "height": 29
+                }
+              ]
+            },
+            {
+              "id": "nh6EE",
+              "type": "ref",
+              "ref": "TBKiG",
+              "name": "Navbar",
+              "x": 0,
+              "y": 0,
+              "descendants": {
+                "UEZ0V": {
+                  "fill": "$white"
+                },
+                "c5UDco": {
+                  "fill": "$white"
+                },
+                "t3JMO": {
+                  "fill": "$white"
+                },
+                "C42Pc": {
+                  "fill": "$white",
+                  "fontWeight": "400"
+                },
+                "gII2D": {
+                  "fill": "$white"
+                },
+                "U0Eapr": {
+                  "fill": "$white"
+                },
+                "gD3t2": {
+                  "fill": "$white"
+                },
+                "nuo8z": {
+                  "fill": "$white"
+                },
+                "ueKKA": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "lfhmt",
+          "x": 0,
+          "y": 1000,
+          "name": "Bab 6 jejak di pasir",
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "#F1E3C4",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "Phjgi",
+              "x": 0,
+              "y": 0,
+              "name": "Lapisan bab6-01-langit-pagi",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-01-langit-pagi.webp",
+                "mode": "cover"
+              },
+              "width": 1440,
+              "height": 900
+            },
+            {
+              "type": "rectangle",
+              "id": "ieI5R",
+              "x": 0,
+              "y": 142,
+              "name": "Lapisan bab6-02-laut-tepi",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-02-laut-tepi.webp",
+                "mode": "stretch"
+              },
+              "width": 1440,
+              "height": 475
+            },
+            {
+              "type": "rectangle",
+              "id": "aJE6u",
+              "x": 0,
+              "y": 516,
+              "name": "Lapisan bab6-03-pantai",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-03-pantai.webp",
+                "mode": "stretch"
+              },
+              "width": 1440,
+              "height": 436
+            },
+            {
+              "type": "rectangle",
+              "id": "sVLn5",
+              "x": 500,
+              "y": 560,
+              "name": "Lapisan bab6-05-penyu-pasir",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-05-penyu-pasir.webp",
+                "mode": "stretch"
+              },
+              "width": 216,
+              "height": 121
+            },
+            {
+              "type": "text",
+              "id": "QsBYz",
+              "x": 248,
+              "y": 196,
+              "name": "Journey Title",
+              "fill": "#14143A",
+              "content": "Jejak kami",
+              "fontFamily": "Fraunces",
+              "fontSize": 56,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "s4GaN8",
+              "x": 250,
+              "y": 274,
+              "name": "Catatan Jurnal",
+              "fill": "#14143A",
+              "content": "Jurnal dimulai saat KKN, 18 Juni 2027.",
+              "fontFamily": "Poppins",
+              "fontSize": 16,
+              "fontWeight": "500"
+            },
+            {
+              "type": "ellipse",
+              "id": "UGCZ2",
+              "x": 60,
+              "y": 700,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "c0DQgL",
+              "x": 74,
+              "y": 744,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "gMNrL",
+              "x": 110,
+              "y": 695,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "KuCti",
+              "x": 124,
+              "y": 739,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "c2vN8",
+              "x": 160,
+              "y": 690,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "o3kZA",
+              "x": 174,
+              "y": 734,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "w46BZ",
+              "x": 210,
+              "y": 685,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "dbLs1",
+              "x": 224,
+              "y": 729,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "oPWQB",
+              "x": 260,
+              "y": 680,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "jtm0A",
+              "x": 274,
+              "y": 724,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "CLnco",
+              "x": 310,
+              "y": 675,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "X0rqSP",
+              "x": 324,
+              "y": 719,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "U3xUgu",
+              "x": 360,
+              "y": 670,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "PZ9c0",
+              "x": 374,
+              "y": 714,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "Cb7pq",
+              "x": 410,
+              "y": 665,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "fikG9",
+              "x": 424,
+              "y": 709,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "BHuo4",
+              "x": 460,
+              "y": 660,
+              "name": "Tapak",
+              "rotation": 28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "LLAwr",
+              "x": 474,
+              "y": 704,
+              "name": "Tapak",
+              "rotation": -28,
+              "fill": "#7A552EB0",
+              "width": 26,
+              "height": 11
+            },
+            {
+              "type": "ellipse",
+              "id": "qsA26",
+              "x": 760,
+              "y": 664,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "AwEhs",
+              "x": 772,
+              "y": 704,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "M1zPxd",
+              "x": 808,
+              "y": 670.7119575404588,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "L1fxGm",
+              "x": 820,
+              "y": 710.7119575404588,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "xQAkT",
+              "x": 856,
+              "y": 675.7805937873105,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "e4kwIs",
+              "x": 868,
+              "y": 715.7805937873105,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "V1Ihh",
+              "x": 904,
+              "y": 677.9649298124567,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "BbPx0",
+              "x": 916,
+              "y": 717.9649298124567,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "um0Wy",
+              "x": 952,
+              "y": 676.7301639755595,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "KtaLm",
+              "x": 964,
+              "y": 716.7301639755595,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "naLwb",
+              "x": 1000,
+              "y": 672.3786100174553,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "VLtMH",
+              "x": 1012,
+              "y": 712.3786100174553,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "hmj3v",
+              "x": 1048,
+              "y": 665.9756801128382,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "wiYw4",
+              "x": 1060,
+              "y": 705.9756801128382,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "MEtOA",
+              "x": 1096,
+              "y": 659.0890348123453,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "Sy0O7",
+              "x": 1108,
+              "y": 699.0890348123453,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "WV692",
+              "x": 1144,
+              "y": 653.404765065689,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "HIcKN",
+              "x": 1156,
+              "y": 693.404765065689,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "GXMvE",
+              "x": 1192,
+              "y": 650.3145783526886,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "FSA3h",
+              "x": 1204,
+              "y": 690.3145783526886,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "VFfcQ",
+              "x": 1240,
+              "y": 650.5750601547161,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "r6FeqO",
+              "x": 1252,
+              "y": 690.5750601547161,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "litmf",
+              "x": 1288,
+              "y": 654.1224354420145,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "Yyngx",
+              "x": 1300,
+              "y": 694.1224354420145,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "O2oBQ0",
+              "x": 1336,
+              "y": 660.088183025215,
+              "name": "Goresan Tipis",
+              "rotation": 20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "AMQNZ",
+              "x": 1348,
+              "y": 700.088183025215,
+              "name": "Goresan Tipis",
+              "rotation": -20,
+              "fill": "#7A552E59",
+              "width": 20,
+              "height": 3
+            },
+            {
+              "type": "frame",
+              "id": "ZVGY2",
+              "x": 500,
+              "y": 752,
+              "name": "Tahap Persiapan",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Pvt8a",
+                  "name": "Judul Persiapan",
+                  "fill": "#14143A",
+                  "content": "Persiapan",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 26,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "pHRex",
+                  "name": "Tanggal Persiapan",
+                  "fill": "#14143A",
+                  "content": "Desember 2026 sampai Juni 2027",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "ZEHqu",
+                  "name": "Sekarang di sini",
+                  "fill": "#14143A",
+                  "content": "Sekarang di sini",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bdsA9",
+              "x": 860,
+              "y": 752,
+              "name": "Tahap Penerjunan",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "LPFiS",
+                  "name": "Judul Penerjunan",
+                  "fill": "#14143A",
+                  "content": "Penerjunan",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 26,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "CS4YE",
+                  "name": "Tanggal Penerjunan",
+                  "fill": "#14143A",
+                  "content": "18 Juni 2027",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EG7Tf",
+              "x": 1130,
+              "y": 752,
+              "name": "Tahap Pelaksanaan",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "p1C0o",
+                  "name": "Judul Pelaksanaan",
+                  "fill": "#14143A",
+                  "content": "Pelaksanaan",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 26,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Clawt",
+                  "name": "Tanggal Pelaksanaan",
+                  "fill": "#14143A",
+                  "content": "Mulai 18 Juni 2027",
+                  "fontFamily": "Poppins",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EhEVu",
+              "x": 40,
+              "y": 270,
+              "name": "Pengukur Kedalaman",
+              "width": 190,
+              "height": 348,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "WERZS",
+                  "x": 15,
+                  "y": 6,
+                  "name": "Garis",
+                  "fill": "#14143A80",
+                  "width": 2,
+                  "height": 336
+                },
+                {
+                  "type": "rectangle",
+                  "id": "dGrJH",
+                  "x": 10,
+                  "y": 5,
+                  "name": "Tanda Maratua",
+                  "fill": "#14143A",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Otnb5",
+                  "x": 10,
+                  "y": 61,
+                  "name": "Tanda Kenalan",
+                  "fill": "#14143A",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "mYGnc",
+                  "x": 10,
+                  "y": 117,
+                  "name": "Tanda Laut kami",
+                  "fill": "#14143A",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "kFrAl",
+                  "x": 10,
+                  "y": 173,
+                  "name": "Tanda Siapa kami",
+                  "fill": "#14143A",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "U9PJ8",
+                  "x": 10,
+                  "y": 229,
+                  "name": "Tanda Program",
+                  "fill": "#14143A",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "UIwO6",
+                  "x": 44,
+                  "y": 276,
+                  "name": "Nama Jejak kami",
+                  "fill": "#14143A",
+                  "content": "Jejak kami",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "BJnJF",
+                  "x": 10,
+                  "y": 341,
+                  "name": "Tanda Bersama",
+                  "fill": "#14143A",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "x1gqg",
+                  "x": 0,
+                  "y": 271,
+                  "name": "Penyu",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/landing/bab2-06-penyu-atas.webp",
+                    "mode": "contain"
+                  },
+                  "width": 32,
+                  "height": 29
+                }
+              ]
+            },
+            {
+              "id": "t7ZeF",
+              "type": "ref",
+              "ref": "TBKiG",
+              "name": "Navbar",
+              "x": 0,
+              "y": 0,
+              "descendants": {
+                "C42Pc": {
+                  "fill": "$ink-600",
+                  "fontWeight": "400"
+                },
+                "ueKKA": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Y4uYI",
+          "x": 1520,
+          "y": 1000,
+          "name": "Bab 7 dan footer satu adegan",
+          "clip": true,
+          "width": 1440,
+          "height": 1300,
+          "fill": "#14143A",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "dELaC",
+              "x": 0,
+              "y": 0,
+              "name": "Lapisan bab7-01-langit-senja",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab7-01-langit-senja.webp",
+                "mode": "cover"
+              },
+              "width": 1440,
+              "height": 540
+            },
+            {
+              "type": "rectangle",
+              "id": "oMaBZ",
+              "x": 0,
+              "y": 490,
+              "name": "Lapisan bab7-02-laut-senja",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab7-02-laut-senja.webp",
+                "mode": "stretch"
+              },
+              "width": 1440,
+              "height": 406
+            },
+            {
+              "type": "rectangle",
+              "id": "IZZqd",
+              "x": 0,
+              "y": 479,
+              "name": "Lapisan bab7-03-dermaga",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab7-03-dermaga.webp",
+                "mode": "stretch"
+              },
+              "width": 1211,
+              "height": 392
+            },
+            {
+              "type": "rectangle",
+              "id": "Ootl4",
+              "x": 950,
+              "y": 717,
+              "name": "Lapisan bab7-04-perahu",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab7-04-perahu.webp",
+                "mode": "stretch"
+              },
+              "width": 346,
+              "height": 101
+            },
+            {
+              "type": "rectangle",
+              "id": "wTWiP",
+              "x": 1238,
+              "y": 531,
+              "name": "Lapisan bab7-05-penyu-pulang",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab7-05-penyu-pulang.webp",
+                "mode": "stretch"
+              },
+              "width": 86,
+              "height": 24
+            },
+            {
+              "type": "rectangle",
+              "id": "X1RxW8",
+              "x": 0,
+              "y": 800,
+              "name": "Air Gelap",
+              "fill": "#14143A",
+              "width": 1440,
+              "height": 500
+            },
+            {
+              "type": "rectangle",
+              "id": "WlLWM",
+              "x": 0,
+              "y": 560,
+              "name": "Air Menggelap",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#14143A00",
+                    "position": 0
+                  },
+                  {
+                    "color": "#14143A",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 1440,
+              "height": 241
+            },
+            {
+              "type": "frame",
+              "id": "b4BMSN",
+              "x": 0,
+              "y": 140,
+              "name": "Penutup",
+              "width": 1440,
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "CWLhL",
+                  "name": "Judul Penutup",
+                  "fill": "#FFFFFF",
+                  "content": "Manguyung Maratua",
+                  "lineHeight": 1.05,
+                  "fontFamily": "Fraunces",
+                  "fontSize": 104,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "BVbvs",
+                  "name": "Ajakan",
+                  "fill": "#FFFFFF",
+                  "content": "Ingin ikut menjaga Maratua? Dukung program kami.",
+                  "fontFamily": "Poppins",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "qu4Bz",
+                  "name": "Tombol Jadi Mitra",
+                  "height": 48,
+                  "fill": "$orange-400",
+                  "cornerRadius": "$radius-md",
+                  "padding": [
+                    0,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TIOhC",
+                      "name": "Label Jadi Mitra",
+                      "fill": "#14143A",
+                      "content": "Jadi mitra",
+                      "fontFamily": "Poppins",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hHwFp",
+              "x": 120,
+              "y": 880,
+              "name": "Isi Footer",
+              "width": 1200,
+              "layout": "vertical",
+              "gap": 44,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RXFSx",
+                  "name": "Mitra",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Nj6Yt",
+                      "name": "Label Mitra",
+                      "fill": "#FFFFFF",
+                      "content": "Mitra dan sponsor",
+                      "fontFamily": "Poppins",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zZLsz",
+                      "name": "Baris Logo",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lCxyr",
+                          "name": "Logo 1",
+                          "width": "fill_container",
+                          "height": 72,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$radius-md",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MkymL",
+                              "name": "Contoh Logo 1",
+                              "fill": "$ink-600",
+                              "content": "Logo mitra",
+                              "fontFamily": "Poppins",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "D4eY2",
+                          "name": "Logo 2",
+                          "width": "fill_container",
+                          "height": 72,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$radius-md",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "T6iws",
+                              "name": "Contoh Logo 2",
+                              "fill": "$ink-600",
+                              "content": "Logo mitra",
+                              "fontFamily": "Poppins",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EuTJA",
+                          "name": "Logo 3",
+                          "width": "fill_container",
+                          "height": 72,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$radius-md",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "z0W09R",
+                              "name": "Contoh Logo 3",
+                              "fill": "$ink-600",
+                              "content": "Logo mitra",
+                              "fontFamily": "Poppins",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VzOwo",
+                          "name": "Logo 4",
+                          "width": "fill_container",
+                          "height": 72,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$radius-md",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zWixM",
+                              "name": "Contoh Logo 4",
+                              "fill": "$ink-600",
+                              "content": "Logo mitra",
+                              "fontFamily": "Poppins",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "h9lsL",
+                          "name": "Logo 5",
+                          "width": "fill_container",
+                          "height": 72,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$radius-md",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "RjUeT",
+                              "name": "Contoh Logo 5",
+                              "fill": "$ink-600",
+                              "content": "Logo mitra",
+                              "fontFamily": "Poppins",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ycan6",
+                          "name": "Logo 6",
+                          "width": "fill_container",
+                          "height": 72,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": "$radius-md",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UCuFn",
+                              "name": "Contoh Logo 6",
+                              "fill": "$ink-600",
+                              "content": "Logo mitra",
+                              "fontFamily": "Poppins",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H4ENYM",
+                  "name": "Info",
+                  "width": "fill_container",
+                  "gap": 48,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ysJWl",
+                      "name": "Status KKN",
+                      "width": 440,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iAdFN",
+                          "name": "Status",
+                          "fill": "#FFFFFF",
+                          "content": "Persiapan KKN, penerjunan 18 Juni 2027",
+                          "fontFamily": "Poppins",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jCTmu",
+                          "name": "Tentang",
+                          "fill": "#FFFFFFCC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Tim KKN-PPM UGM 2027 di Teluk Harapan dan Payung-Payung, Pulau Maratua, Kalimantan Timur.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Poppins",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n7lDA1",
+                      "name": "Tautan",
+                      "gap": 56,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "h37t7J",
+                          "name": "Kolom Maratua",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "aevuY",
+                              "name": "Tautan Maratua",
+                              "fill": "#FFFFFF",
+                              "content": "Maratua",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Va5CN",
+                              "name": "Tautan Program",
+                              "fill": "#FFFFFF",
+                              "content": "Program",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rXFSP",
+                              "name": "Tautan Jurnal",
+                              "fill": "#FFFFFF",
+                              "content": "Jurnal",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HEPiX",
+                          "name": "Kolom Galeri",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Y9lAh",
+                              "name": "Tautan Galeri",
+                              "fill": "#FFFFFF",
+                              "content": "Galeri",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "jxXLP",
+                              "name": "Tautan Tim",
+                              "fill": "#FFFFFF",
+                              "content": "Tim",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "deiFN",
+                              "name": "Tautan Mitra & Sponsor",
+                              "fill": "#FFFFFF",
+                              "content": "Mitra & Sponsor",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U5Wfn",
+                          "name": "Kolom Instagram @manguyungmaratua",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LSmFE",
+                              "name": "Tautan Instagram @manguyungmaratua",
+                              "fill": "#FFFFFF",
+                              "content": "Instagram @manguyungmaratua",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rLKnx",
+                              "name": "Tautan TikTok @manguyungmaratua",
+                              "fill": "#FFFFFF",
+                              "content": "TikTok @manguyungmaratua",
+                              "fontFamily": "Poppins",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZDlNQ",
+                  "name": "Baris Bawah",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WkV67",
+                      "name": "Hak Cipta",
+                      "fill": "#FFFFFFCC",
+                      "content": "© 2027 KKN-PPM UGM Manguyung Maratua",
+                      "fontFamily": "Poppins",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BQh6d",
+                      "name": "Universitas",
+                      "fill": "#FFFFFFCC",
+                      "content": "Universitas Gadjah Mada",
+                      "fontFamily": "Poppins",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "z6Sfx",
+              "x": 40,
+              "y": 270,
+              "name": "Pengukur Kedalaman",
+              "width": 190,
+              "height": 348,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "J7Fge",
+                  "x": 15,
+                  "y": 6,
+                  "name": "Garis",
+                  "fill": "#FFFFFF80",
+                  "width": 2,
+                  "height": 336
+                },
+                {
+                  "type": "rectangle",
+                  "id": "FZ6pt",
+                  "x": 10,
+                  "y": 5,
+                  "name": "Tanda Maratua",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "l8Sqff",
+                  "x": 10,
+                  "y": 61,
+                  "name": "Tanda Kenalan",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "kMHCT",
+                  "x": 10,
+                  "y": 117,
+                  "name": "Tanda Laut kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "m66b0P",
+                  "x": 10,
+                  "y": 173,
+                  "name": "Tanda Siapa kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "gHjrA",
+                  "x": 10,
+                  "y": 229,
+                  "name": "Tanda Program",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Cf1kX",
+                  "x": 10,
+                  "y": 285,
+                  "name": "Tanda Jejak kami",
+                  "fill": "#FFFFFF",
+                  "width": 12,
+                  "height": 2
+                },
+                {
+                  "type": "text",
+                  "id": "s6hTFe",
+                  "x": 44,
+                  "y": 332,
+                  "name": "Nama Bersama",
+                  "fill": "#FFFFFF",
+                  "content": "Bersama",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "GYYdK",
+                  "x": 0,
+                  "y": 327,
+                  "name": "Penyu",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/landing/bab2-06-penyu-atas.webp",
+                    "mode": "contain"
+                  },
+                  "width": 32,
+                  "height": 29
+                }
+              ]
+            },
+            {
+              "id": "II2q3",
+              "type": "ref",
+              "ref": "TBKiG",
+              "name": "Navbar",
+              "x": 0,
+              "y": 0,
+              "descendants": {
+                "UEZ0V": {
+                  "fill": "$white"
+                },
+                "c5UDco": {
+                  "fill": "$white"
+                },
+                "t3JMO": {
+                  "fill": "$white"
+                },
+                "C42Pc": {
+                  "fill": "$white",
+                  "fontWeight": "400"
+                },
+                "gII2D": {
+                  "fill": "$white"
+                },
+                "U0Eapr": {
+                  "fill": "$white"
+                },
+                "gD3t2": {
+                  "fill": "$white"
+                },
+                "nuo8z": {
+                  "fill": "$white"
+                },
+                "ueKKA": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XcNIL",
+          "x": 3040,
+          "y": 0,
+          "name": "Bab 2 HP",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#0F5E7A",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "a1eVN0",
+              "x": -587,
+              "y": -260,
+              "name": "Lapisan bab2-02-pulau",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-02-pulau.webp",
+                "mode": "cover"
+              },
+              "width": 1778,
+              "height": 1000
+            },
+            {
+              "type": "rectangle",
+              "id": "EsEQp",
+              "x": 226,
+              "y": 262,
+              "name": "Lapisan bab2-06-penyu-atas",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-06-penyu-atas.webp",
+                "mode": "stretch"
+              },
+              "width": 90,
+              "height": 82
+            },
+            {
+              "type": "rectangle",
+              "id": "vGz0M",
+              "x": -480,
+              "y": 0,
+              "name": "Lapisan bab2-05-awan-dekat",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab2-05-awan-dekat.webp",
+                "mode": "stretch"
+              },
+              "width": 1500,
+              "height": 844
+            },
+            {
+              "type": "rectangle",
+              "id": "nfFf6",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim Navbar",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#0B2A4A80",
+                    "position": 0
+                  },
+                  {
+                    "color": "#0B2A4A00",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 390,
+              "height": 150
+            },
+            {
+              "type": "ellipse",
+              "id": "kYDA5",
+              "x": 76,
+              "y": 162,
+              "name": "Pin Terpilih Lingkar",
+              "enabled": false,
+              "fill": "#FEB13540",
+              "width": 44,
+              "height": 44,
+              "stroke": "$orange-400",
+              "strokeWidth": 2
+            },
+            {
+              "type": "ellipse",
+              "id": "F8V8rC",
+              "x": 89,
+              "y": 175,
+              "name": "Pin Teluk Harapan",
+              "fill": "$navy-900",
+              "width": 18,
+              "height": 18,
+              "stroke": "#FFFFFF",
+              "strokeWidth": 2
+            },
+            {
+              "type": "frame",
+              "id": "JlA1H",
+              "x": 16,
+              "y": 132,
+              "name": "Pin Teluk Harapan Label",
+              "fill": "$white",
+              "cornerRadius": "$radius-sm",
+              "padding": [
+                6,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "uHnRR",
+                  "name": "Pin Teluk Harapan Label Text",
+                  "fill": "$navy-900",
+                  "content": "Teluk Harapan",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "ellipse",
+              "id": "vk6r8",
+              "x": 247,
+              "y": 444,
+              "name": "Pin Payung-Payung",
+              "fill": "$navy-900",
+              "width": 18,
+              "height": 18,
+              "stroke": "$white",
+              "strokeWidth": 3
+            },
+            {
+              "type": "frame",
+              "id": "Dws8J",
+              "x": 150,
+              "y": 401,
+              "name": "Pin Payung-Payung Label",
+              "fill": "$white",
+              "cornerRadius": "$radius-sm",
+              "padding": [
+                6,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "dFx0d",
+                  "name": "Pin Payung-Payung Label Text",
+                  "fill": "$navy-900",
+                  "content": "Payung-Payung",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "id": "K76F1n",
+              "type": "ref",
+              "ref": "b7K8Ty",
+              "name": "Navbar",
+              "x": 0,
+              "y": 0,
+              "descendants": {
+                "Z3BiyQ": {
+                  "fill": "$white"
+                },
+                "LGjmM": {
+                  "fill": "$white"
+                },
+                "w1ngay": {
+                  "fill": "$white"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "AXL8B",
+              "x": 16,
+              "y": 560,
+              "name": "Panel Cerita HP",
+              "width": 358,
+              "fill": "#FFFFFFF2",
+              "cornerRadius": "$radius-lg",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zx2X5",
+                  "name": "Judul Atol HP",
+                  "fill": "$navy-900",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Atol di ujung timur Kalimantan",
+                  "lineHeight": 1.15,
+                  "fontFamily": "Fraunces",
+                  "fontSize": 22,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "XmSC2",
+                  "name": "Isi Atol HP",
+                  "fill": "$navy-900",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Lautnya toska, pulaunya melingkari laguna.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Jnk3X",
+                  "name": "Baris HP Teluk Harapan",
+                  "width": "fill_container",
+                  "height": 44,
+                  "stroke": "#14143A26",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IpuvC",
+                      "name": "Nama HP Teluk Harapan",
+                      "fill": "$navy-900",
+                      "content": "Teluk Harapan",
+                      "fontFamily": "Poppins",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "cVnHr",
+                      "name": "Aksi HP Teluk Harapan",
+                      "fill": "$teal-800",
+                      "content": "Lihat",
+                      "fontFamily": "Poppins",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xSb4U",
+                  "name": "Baris HP Payung-Payung",
+                  "width": "fill_container",
+                  "height": 44,
+                  "stroke": "#14143A26",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Yk6vc",
+                      "name": "Nama HP Payung-Payung",
+                      "fill": "$navy-900",
+                      "content": "Payung-Payung",
+                      "fontFamily": "Poppins",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "r32ZXo",
+                      "name": "Aksi HP Payung-Payung",
+                      "fill": "$teal-800",
+                      "content": "Lihat",
+                      "fontFamily": "Poppins",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MNA6a",
+              "x": 354,
+              "y": 250,
+              "name": "Pengukur Kedalaman HP",
+              "width": 28,
+              "height": 220,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "Nt5M0",
+                  "x": 13,
+                  "y": 4,
+                  "name": "Garis",
+                  "fill": "#FFFFFF80",
+                  "width": 2,
+                  "height": 212
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hR7H5",
+                  "x": 9,
+                  "y": 4,
+                  "name": "Tanda",
+                  "fill": "#FFFFFF",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "SVlSb",
+                  "x": 9,
+                  "y": 74,
+                  "name": "Tanda",
+                  "fill": "#FFFFFF",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "sIeVM",
+                  "x": 9,
+                  "y": 109,
+                  "name": "Tanda",
+                  "fill": "#FFFFFF",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "T8g0QB",
+                  "x": 9,
+                  "y": 144,
+                  "name": "Tanda",
+                  "fill": "#FFFFFF",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "pV1h7",
+                  "x": 9,
+                  "y": 179,
+                  "name": "Tanda",
+                  "fill": "#FFFFFF",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "tMVVz",
+                  "x": 9,
+                  "y": 214,
+                  "name": "Tanda",
+                  "fill": "#FFFFFF",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zZ9Jn",
+                  "x": 2,
+                  "y": 28,
+                  "name": "Penyu",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/landing/bab2-06-penyu-atas.webp",
+                    "mode": "contain"
+                  },
+                  "width": 24,
+                  "height": 22
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Z7rdb",
+          "x": 3040,
+          "y": 1000,
+          "name": "Bab 6 HP",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#F1E3C4",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "iXeTo",
+              "x": 0,
+              "y": 0,
+              "name": "Lapisan bab6-01-langit-pagi",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-01-langit-pagi.webp",
+                "mode": "cover"
+              },
+              "width": 390,
+              "height": 844
+            },
+            {
+              "type": "rectangle",
+              "id": "JONzO",
+              "x": -555,
+              "y": 101,
+              "name": "Lapisan bab6-02-laut-tepi",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-02-laut-tepi.webp",
+                "mode": "stretch"
+              },
+              "width": 1500,
+              "height": 495
+            },
+            {
+              "type": "rectangle",
+              "id": "ctjXv",
+              "x": 0,
+              "y": 330,
+              "name": "Lapisan bab6-03-pantai",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-03-pantai.webp",
+                "mode": "cover"
+              },
+              "width": 390,
+              "height": 514
+            },
+            {
+              "type": "rectangle",
+              "id": "p5kwY5",
+              "x": 24,
+              "y": 420,
+              "name": "Lapisan bab6-05-penyu-pasir",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/landing/bab6-05-penyu-pasir.webp",
+                "mode": "stretch"
+              },
+              "width": 150,
+              "height": 84
+            },
+            {
+              "id": "silxl",
+              "type": "ref",
+              "ref": "b7K8Ty",
+              "name": "Navbar",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "type": "text",
+              "id": "T0S0kG",
+              "x": 20,
+              "y": 150,
+              "name": "Judul HP",
+              "fill": "#14143A",
+              "content": "Jejak kami",
+              "fontFamily": "Fraunces",
+              "fontSize": 40,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "xrIUs",
+              "x": 20,
+              "y": 206,
+              "name": "Jurnal HP",
+              "fill": "#14143A",
+              "content": "Jurnal dimulai saat KKN, 18 Juni 2027.",
+              "fontFamily": "Poppins",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "ellipse",
+              "id": "WVgyV",
+              "x": 70,
+              "y": 540,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "MVsJu",
+              "x": 92,
+              "y": 540,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "n0naW6",
+              "x": 73.83540430883363,
+              "y": 565,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "F2IDz",
+              "x": 95.83540430883363,
+              "y": 565,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "cVuQA",
+              "x": 76.73176787846317,
+              "y": 590,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "ngd9H",
+              "x": 98.73176787846317,
+              "y": 590,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "dqYI1",
+              "x": 77.97995989283244,
+              "y": 615,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "bX8S2",
+              "x": 99.97995989283244,
+              "y": 615,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "FWfL2",
+              "x": 77.27437941460545,
+              "y": 640,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "d7oSUk",
+              "x": 99.27437941460545,
+              "y": 640,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "PfT48",
+              "x": 74.78777715283165,
+              "y": 665,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "Qgrzm",
+              "x": 96.78777715283165,
+              "y": 665,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "y7aIeH",
+              "x": 71.12896006447893,
+              "y": 690,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "s1Jctp",
+              "x": 93.12896006447893,
+              "y": 690,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "Et4b1",
+              "x": 67.19373417848304,
+              "y": 715,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "xguoi",
+              "x": 89.19373417848304,
+              "y": 715,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "TdmiT",
+              "x": 63.94558003753657,
+              "y": 740,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "W7LlvM",
+              "x": 85.94558003753657,
+              "y": 740,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "LKHef",
+              "x": 62.179759058679224,
+              "y": 765,
+              "name": "Goresan",
+              "rotation": 50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "ellipse",
+              "id": "ba4yh",
+              "x": 84.17975905867922,
+              "y": 765,
+              "name": "Goresan",
+              "rotation": -50,
+              "fill": "#7A552E66",
+              "width": 16,
+              "height": 3
+            },
+            {
+              "type": "frame",
+              "id": "rp0dT",
+              "x": 186,
+              "y": 430,
+              "name": "Tahap HP Persiapan",
+              "width": 164,
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "G4JL1r",
+                  "name": "Judul HP Persiapan",
+                  "fill": "#14143A",
+                  "content": "Persiapan",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "qb5Tm",
+                  "name": "Tanggal HP Persiapan",
+                  "fill": "#14143A",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Desember 2026 sampai Juni 2027",
+                  "lineHeight": 1.4,
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "iNZvU",
+                  "name": "Sekarang HP",
+                  "fill": "#14143A",
+                  "content": "Sekarang di sini",
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "LMR4g",
+              "x": 186,
+              "y": 580,
+              "name": "Tahap HP Penerjunan",
+              "width": 164,
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "jKWZT",
+                  "name": "Judul HP Penerjunan",
+                  "fill": "#14143A",
+                  "content": "Penerjunan",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "ULqJU",
+                  "name": "Tanggal HP Penerjunan",
+                  "fill": "#14143A",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "18 Juni 2027",
+                  "lineHeight": 1.4,
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hXgIa",
+              "x": 186,
+              "y": 690,
+              "name": "Tahap HP Pelaksanaan",
+              "width": 164,
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sFuLq",
+                  "name": "Judul HP Pelaksanaan",
+                  "fill": "#14143A",
+                  "content": "Pelaksanaan",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "VsGFP",
+                  "name": "Tanggal HP Pelaksanaan",
+                  "fill": "#14143A",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Mulai 18 Juni 2027",
+                  "lineHeight": 1.4,
+                  "fontFamily": "Poppins",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "df6pG",
+              "x": 354,
+              "y": 250,
+              "name": "Pengukur Kedalaman HP",
+              "width": 28,
+              "height": 220,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "t03cN",
+                  "x": 13,
+                  "y": 4,
+                  "name": "Garis",
+                  "fill": "#14143A80",
+                  "width": 2,
+                  "height": 212
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ZQyRS",
+                  "x": 9,
+                  "y": 4,
+                  "name": "Tanda",
+                  "fill": "#14143A",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Re5Rf",
+                  "x": 9,
+                  "y": 39,
+                  "name": "Tanda",
+                  "fill": "#14143A",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "kFdi7",
+                  "x": 9,
+                  "y": 74,
+                  "name": "Tanda",
+                  "fill": "#14143A",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "p1fIK",
+                  "x": 9,
+                  "y": 109,
+                  "name": "Tanda",
+                  "fill": "#14143A",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "qUMOH",
+                  "x": 9,
+                  "y": 144,
+                  "name": "Tanda",
+                  "fill": "#14143A",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "yicCk",
+                  "x": 9,
+                  "y": 214,
+                  "name": "Tanda",
+                  "fill": "#14143A",
+                  "width": 10,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "vhNDH",
+                  "x": 2,
+                  "y": 168,
+                  "name": "Penyu",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/landing/bab2-06-penyu-atas.webp",
+                    "mode": "contain"
+                  },
+                  "width": 24,
+                  "height": 22
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "variables": {

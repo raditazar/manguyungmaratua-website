@@ -166,7 +166,7 @@ Daftar komponen untuk Fase 4 (Pencil) dan Fase 6 (development). Setiap komponen 
 
 | Komponen | Isi dan aturan |
 |---|---|
-| **Navbar** | Minimal dan transparan di semua halaman: logo + wordmark kiri, menu teks tengah (aktif = teal-800 tebal), tautan "Unduh proposal" kanan. Tanpa latar, tanpa garis bawah. Di landing di atas scene; saat scroll berubah jadi panel kaca tipis. Di HP: hamburger membuka menu layar penuh |
+| **Navbar** | Minimal dan transparan di semua halaman: logo + wordmark kiri, menu teks tengah (aktif = teal-800 tebal), tautan "Unduh proposal" kanan. Tanpa latar, tanpa garis bawah. Di landing 3D tetap transparan di atas scene: teks navy di bab terang (1, 5, 6), putih dengan gradasi navy tipis di bab gelap (2, 3, 4, 7), dan panel kaca navy saat footer masuk. Di halaman lain dan versi poster, saat scroll berubah jadi panel kaca tipis. Di HP: hamburger membuka menu layar penuh |
 | **Tombol** | Utama: oranye, teks navy, pil. Sekunder: teal-800, teks putih. Teks/ghost: link teal-800 bergaris bawah. Tinggi minimal 44px (target sentuh) |
 | **Tag klaster** | Pil kecil, latar klaster-50, teks klaster-900. Tanpa titik/denyut |
 | **Badge status** | Rencana (abu sand), Persiapan (oranye muda), Berjalan (teal), Selesai (hijau). Selalu ada teks, bukan warna saja |
@@ -180,7 +180,8 @@ Daftar komponen untuk Fase 4 (Pencil) dan Fase 6 (development). Setiap komponen 
 | **Strip mitra** | Logo abu-abu, berwarna saat hover. Dikelompokkan per jenis |
 | **Peta** | Peta ilustrasi atol (bukan skala, diberi label), pin Teluk Harapan dan Payung-Payung berukuran dan bergaya sama; pin yang sedang dipilih berwarna oranye. Ketuk pin membuka kartu info: melayang di desktop, di bawah peta di HP |
 | **Pil status KKN** | Pil kecil di footer setiap halaman: titik hijau + "Persiapan KKN · Penerjunan 18 Juni 2027". Tidak di navbar (navbar minimal) |
-| **Footer** | Latar navy, logo, IG dan TikTok @manguyungmaratua, email, WA (menunggu izin), logo UGM |
+| **Footer** | Latar navy, logo, IG dan TikTok @manguyungmaratua, email, WA (menunggu izin), logo UGM. Di landing footer menyatu dengan Bab 7: latar navy-950 sebagai air gelap di bawah dermaga, berisi logo mitra, status KKN, menu, dan kontak. Nama tim tidak diulang dan status tampil sebagai teks, bukan pil |
+| **Pengukur kedalaman** | Penunjuk bab landing 3D (pen.dev page "Animasi gacor"): garis tipis di tepi kiri, penyu kecil turun mengikuti gulir, nama bab lain muncul saat disorot atau difokus, dan setiap tanda bisa diklik. Tanpa nomor. Di HP hanya garis dan penyu di tepi kanan. Navy di bab terang (1, 5, 6), putih di bab gelap |
 | **Panel kaca** | Untuk teks di atas foto atau scene |
 | **Tombol lewati cerita** | Pil kecil di landing, mengarah ke Program atau Mitra & Sponsor |
 
@@ -220,8 +221,8 @@ Kesimpulan teknis: dunia Lettra sebagian besar adalah **bidang bergambar lukisan
 | 3. Tantangan dan potensi | Menembus permukaan, bawah laut: terumbu, ikan, sampah kecil yang melayang | Menyelam, melewati tiap objek | Turun ke bawah air | Satu kata per objek, menempel di air (beriak) | Biru dalam |
 | 4. Siapa kami | Terumbu dengan empat cahaya warna klaster | Berenang di antara cahaya | Bergerak horizontal | "[jumlah anggota] mahasiswa UGM, satu tim" (angka diisi setelah data tim pasti) | Biru + warna klaster |
 | 5. Yang kami kerjakan | Dasar laut berpasir naik ke perairan dangkal | Berenang ke arah pantai | Naik perlahan | Kartu program (HTML, bisa dibuka sebagai panel samping) | Toska terang |
-| 6. Perjalanan | Pantai: jejak penyu di pasir menjadi garis waktu | Merayap di pasir | Bergeser menyusuri pantai | Persiapan → 18 Juni → Agustus, penanda "sekarang di sini" | Pasir |
-| 7. Bersama kami (footer) | Dermaga kayu saat senja | Kembali ke laut | Diam, cahaya hangat | Wordmark "Manguyung Maratua" besar, logo mitra, unduh proposal, sosmed | Jingga senja |
+| 6. Perjalanan | Pantai: jejak penyu di pasir menjadi garis waktu | Merayap di pasir | Bergeser menyusuri pantai | Persiapan → 18 Juni → Agustus, tertulis di pasir. Jejak sirip berhenti di "Sekarang di sini", tahap berikutnya hanya goresan tipis | Pasir |
+| 7. Bersama kami (footer) | Dermaga kayu saat senja | Kembali ke laut | Diam, cahaya hangat | Wordmark "Manguyung Maratua" besar dan satu tombol ajakan. Lampu dermaga menyala dari dekat ke jauh; air gelap menyambung ke footer yang memuat logo mitra dan sosmed | Jingga senja |
 
 Pola UI dari Lettra yang dipakai: indikator bab vertikal di tepi kiri, satu tombol CTA tetap di bawah, panel samping untuk detail tanpa meninggalkan dunia.
 
@@ -232,7 +233,7 @@ Storyboard final (Hari 3, page "08 Landing Storyboard" di `design/manguyung.pen`
 - Bab 3 memakai lima objek yang terhubung ke program nyata (Airlindung, Pilah Bahari, Jaga Pesisir, Cekatan, Ragam Rasa Bahari).
 - Teks bab di `design/copy/landing.md`; daftar lapisan dan resep gaya di `design/art/STYLE-PROMPT.md`.
 - Interaksi di dalam scene (revisi 10 Des 2026):
-  - Bab 2: pin kampung membuka Kartu Kampung. Format kedua kampung sama.
+  - Bab 2: satu panel di kanan (bawah di HP). Awalnya cerita atol, lalu isinya berganti saat pin atau nama kampung dipilih. Format kedua kampung sama dan tidak ada yang terbuka lebih dulu.
   - Bab 3: objek atau kata membuka Kartu Masalah.
   - Bab 4: cahaya klaster membuka profil klaster dengan tautan ke Tim.
   - Kartu berwarna putih 95% dan muncul di dekat objek di desktop, atau sebagai lembar bawah di HP.
