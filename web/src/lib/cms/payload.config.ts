@@ -24,6 +24,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: { beforeDashboard: ['/components/admin/KesiapanRilis#KesiapanRilis'] },
     importMap: {
       baseDir: path.resolve(dirname, '../..'),
       importMapFile: path.resolve(dirname, '../../app/(payload)/admin/importMap.js'),

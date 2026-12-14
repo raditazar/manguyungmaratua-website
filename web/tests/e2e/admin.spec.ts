@@ -13,10 +13,12 @@ async function masuk(page: Page, peran: 'admin' | 'kontributor') {
 
 test('admin masuk ke dasbor', async ({ page }) => {
   await masuk(page, 'admin')
+  await expect(page.getByRole('heading', { name: 'Kesiapan rilis', exact: true })).toBeVisible()
 })
 
 test('kontributor saintek hanya dapat menyimpan draf', async ({ page }) => {
   await masuk(page, 'kontributor')
+  await expect(page.getByRole('heading', { name: 'Kesiapan rilis', exact: true })).toHaveCount(0)
   const respons = await page.request.get('/api/programs', {
     params: { 'where[klaster][equals]': 'saintek', limit: 1, depth: 0 },
   })
