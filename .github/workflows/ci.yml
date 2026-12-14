@@ -15,6 +15,10 @@ jobs:
     defaults:
       run:
         working-directory: web
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL_CI }}
+      DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_CI }}
+      PAYLOAD_SECRET: rahasia-uji-ci
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -30,10 +34,19 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
-        env:
-          DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_CI }}
-          PAYLOAD_SECRET: rahasia-uji-ci
+      # Data contoh diisi sebelum build karena halaman publik dirender statis.
+      - run: pnpm seed:contoh
       - run: pnpm build
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL_CI }}
-          PAYLOAD_SECRET: rahasia-uji-ci
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - run: pnpm dlx @lhci/cli@0.17.0 autorun
+      - if: always()
+        run: pnpm seed:contoh --hapus
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laporan-e2e-lighthouse
+          path: |
+            web/playwright-report/
+            web/.lighthouseci/
+          retention-days: 7
