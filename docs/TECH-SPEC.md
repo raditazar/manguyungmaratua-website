@@ -158,7 +158,7 @@ Teks semua bab (PRD B2): judul dan isi per bab, kartu kampung Bab 2 (dua kampung
 |---|---|---|
 | admin | Tim IT website | Semua, termasuk akun dan pengaturan |
 | editor | Humas dan Publikasi, Media Kreatif | Menulis, mereview, publish, menjadwalkan semua konten |
-| kontributor | 1–2 orang per klaster | Menulis draft jurnal, catatan progress, dan album; mengubah status program klasternya. **Tidak bisa publish atau menjadwalkan** |
+| kontributor | 1–2 orang per klaster | Menulis draft jurnal, catatan progress, dan album; mengubah dan menerbitkan status program klasternya. **Tidak bisa publish atau menjadwalkan konten lain** |
 
 Satu akun per orang. Akun dibuat admin (tidak ada pendaftaran terbuka). Mencabut akses: admin menghapus akun atau mengganti perannya; sesi lama habis sendiri (umur token 2 jam).
 
@@ -177,7 +177,7 @@ Penegakan di server, bukan hanya di tampilan:
 - Field `catatanRevisi` dikunci untuk kontributor.
 - Koleksi job (`payload-jobs`) tidak bisa dibuat kontributor, jadi kontributor tidak bisa menjadwalkan.
 
-Di tampilan, tombol Publish dan Jadwalkan disembunyikan untuk kontributor lewat komponen admin pengganti (lihat 14, temuan uji).
+Program adalah pengecualian: kontributor hanya bisa mengubah field `status` program klasternya (akses tingkat field) dan boleh menerbitkannya, jadi hook ini tidak dipasang di Program. Hook dan tombol Publish yang disembunyikan untuk kontributor (komponen admin pengganti, lihat 14, temuan uji) dipasang bersama koleksi Jurnal di V2.
 
 ### 5.3 Jadwal terbit
 
@@ -266,8 +266,8 @@ Vercel Web Analytics (`@vercel/analytics`) di layout situs, tanpa cookie, jadi t
 
 - TypeScript `strict`, ESLint (config Next.js) dan Prettier, dijalankan di CI.
 - Uji unit akses peran (`web/tests/access/`), mengulang skenario uji kelayakan di bagian 14.
-- Playwright (`web/tests/e2e/`): Beranda versi poster dan 3D, daftar dan detail Program, tautan internal tanpa yang rusak dan tanpa overflow horizontal, login admin, dan tombol Publish yang tersembunyi untuk kontributor, di viewport 375 dan 1440. Uji 3D bertanda `@3d` hanya dijalankan di lokal dengan `--headed`, karena WebGL perangkat lunak di headless dan CI terlalu lambat. Detail Jurnal menyusul di V2.
-- Lighthouse CI (`web/lighthouserc.json`) untuk Beranda versi poster (`/?mode=poster`), `/program`, dan satu detail program, mobile, 3 run. Accessibility, SEO, dan best practices minimal 0,9 wajib lulus. Performa minimal 0,9 baru peringatan sampai 6.6b (DEV-PLAN bagian 6.6). Audit `is-crawlable` dilewati karena robots non-produksi sengaja memblokir.
+- Playwright (`web/tests/e2e/`): Beranda versi poster dan 3D, daftar dan detail Program, tautan internal tanpa yang rusak dan tanpa overflow horizontal, login admin, dan form program untuk kontributor (hanya Status yang bisa diubah, tombol Publish ada), di viewport 375 dan 1440. Uji 3D bertanda `@3d` hanya dijalankan di lokal dengan `--headed`, karena WebGL perangkat lunak di headless dan CI terlalu lambat. Detail Jurnal menyusul di V2.
+- Lighthouse CI (`web/lighthouserc.json`) untuk Beranda versi poster (`/?mode=poster`), `/program`, dan satu detail program, mobile, 3 run. Accessibility, SEO, dan best practices minimal 0,9 wajib lulus. Performa minimal 0,9 baru peringatan sampai 6.6c, rilis (DEV-PLAN bagian 6.6). Audit `is-crawlable` dilewati karena robots non-produksi sengaja memblokir.
 - GitHub Actions: lint, format, typecheck, uji, seed contoh, build, Playwright, Lighthouse, lalu seed contoh dihapus. PR tidak bisa di-merge bila gagal.
 
 ## 13. Backup, ekspor, serah terima
@@ -319,7 +319,7 @@ Diuji 11 Desember 2026 dengan Payload 3.95 dan Next.js 16.5 secara lokal (databa
 | Admin di viewport 375 px | Daftar dan form bisa dipakai; tabel perlu geser ke samping |
 
 Temuan yang dibawa ke development:
-1. Tombol "Publish changes" masih **terlihat** untuk kontributor walau server menolaknya. Perlu komponen admin pengganti yang menyembunyikan tombol Publish dan Jadwalkan untuk kontributor.
+1. Tombol "Publish changes" masih **terlihat** untuk kontributor walau server menolaknya. Perlu komponen admin pengganti yang menyembunyikan tombol Publish dan Jadwalkan untuk kontributor. Dipasang bersama Jurnal di V2; di Program kontributor memang boleh menerbitkan status (keputusan 6.2).
 2. Bahasa admin bawaan Inggris. Pasang terjemahan Indonesia (`@payloadcms/translations`, bahasa `id`) dan beri label field dalam bahasa Indonesia.
 3. Daftar konten di HP terlalu lebar. Atur `defaultColumns` menjadi 2–3 kolom (judul, tahap review, status).
 

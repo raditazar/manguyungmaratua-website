@@ -28,9 +28,6 @@ export const Program: CollectionConfig = {
   admin: {
     useAsTitle: 'nama',
     defaultColumns: ['nama', 'klaster', 'status'],
-    components: {
-      edit: { PublishButton: '/components/admin/TombolPublish#TombolPublish' },
-    },
   },
   access: {
     read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),

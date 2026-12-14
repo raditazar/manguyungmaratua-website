@@ -180,3 +180,19 @@ export interface TeksLanding {
   bab6: { judul: string; persiapan: string }
   bab7: { kalimat: string }
 }
+
+export type TingkatButir = 'wajib' | 'saran'
+
+export interface ButirKesiapan {
+  kunci: string
+  label: string
+  tingkat: TingkatButir
+  siap: boolean
+  catatan: string | null
+  tautan: string
+}
+
+export interface KesiapanRilis {
+  siap: boolean
+  butir: ButirKesiapan[]
+}
