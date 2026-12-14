@@ -1,5 +1,6 @@
-import { ALUR } from '@/scenes/config'
+import { ALUR, TUJUAN_BAB } from '@/scenes/config'
 import { langkah } from '@/scenes/camera/path'
+import { geserPasir } from '@/scenes/effects/jejak'
 
 /** Tautan poster tetap dapat dipakai tanpa JS. Dalam 3D targetnya terbuka di atas adegan. */
 export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) {
@@ -9,7 +10,6 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
   const indeks = Array.from(panggung.querySelectorAll<HTMLElement>('[data-indeks]'))
   const rak = panggung.querySelector<HTMLElement>('[data-rak]')
   const aksi = panggung.querySelector<HTMLElement>('[data-aksi]')!
-  const mitra = panggung.querySelectorAll<HTMLElement>('[data-mitra]')
   const geserSendiri = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: .95)')
   const batas = [
     (ALUR.terbang + ALUR.atol) / 2,
@@ -22,20 +22,18 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
   const redup2 = panggung.querySelector<HTMLElement>('[data-redup="2"]')!
   const redup3 = panggung.querySelector<HTMLElement>('[data-redup="3"]')!
   const gaya = jangkar.map((el) => el.style.cssText)
-  const kampung = jangkar
-    .filter((el) => el.hasAttribute('data-pin'))
-    .map((pin) => ({
-      pin,
-      kartu: panggung.querySelector<HTMLElement>(pin.hash)!,
-    }))
-  function pilihKampung(asal: HTMLAnchorElement) {
-    for (const { pin, kartu } of kampung) {
-      const aktif = pin === asal
-      pin.setAttribute('aria-expanded', String(aktif))
-      kartu.toggleAttribute('data-buka', aktif)
-      if (aktif) kartu.scrollTop = 0
-    }
-    gambarUlang()
+  const panel = panggung.querySelector<HTMLElement>('[data-panel]')!
+  const isiPanel = Array.from(panel.querySelectorAll<HTMLElement>('[data-isi]'))
+  const pilihan = Array.from(panel.querySelectorAll<HTMLElement>('[data-pilih]'))
+  let kampung: string | undefined
+  /** Tanpa kampung, panel kembali ke cerita atol. Tidak ada kampung yang terbuka lebih dulu. */
+  function pilihKampung(kunci?: string) {
+    kampung = kunci
+    for (const el of isiPanel) el.hidden = el.dataset.isi !== (kunci ?? 'atol')
+    for (const el of pilihan) el.setAttribute('aria-pressed', String(el.dataset.pilih === kunci))
+    for (const el of jangkar)
+      if (el.dataset.pin) el.setAttribute('aria-expanded', String(el.dataset.pin === kunci))
+    panel.scrollTop = 0
   }
   function sorot(e: PointerEvent | FocusEvent) {
     if (e instanceof PointerEvent && e.pointerType !== 'mouse') return
@@ -84,6 +82,8 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
         pratinjau.close()
       return
     }
+    const kunci = e.target.closest<HTMLElement>('[data-pilih]')?.dataset.pilih
+    if (kunci) return pilihKampung(kunci === kampung ? undefined : kunci)
     const link = e.target.closest<HTMLAnchorElement>('[data-program] a')
     if (link) {
       const slug = link.closest<HTMLElement>('[data-program]')?.dataset.program
@@ -106,8 +106,8 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
     // Lenis juga mencegat tautan # di window. Jangan gulir ke posisi kartu yang baru dibuka.
     e.stopPropagation()
     if (asal.hasAttribute('data-pin')) {
-      if (asal.getAttribute('aria-expanded') !== 'true') pilihKampung(asal)
-      return
+      const pin = asal.dataset.pin
+      return pilihKampung(pin === kampung ? undefined : pin)
     }
     const sama = asal === terbuka?.asal
     tutup(sama)
@@ -121,13 +121,14 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
     isi.querySelector('button')?.focus({ preventScroll: true })
   }
   function tombol(e: KeyboardEvent) {
-    if (e.key === 'Escape' && terbuka) {
+    if (e.key !== 'Escape') return
+    if (terbuka) {
       e.preventDefault()
       tutup(true)
-    }
+    } else if (kampung && !pratinjau) pilihKampung()
   }
   for (const el of jangkar) {
-    el.setAttribute('aria-controls', el.hash.slice(1))
+    el.setAttribute('aria-controls', el.dataset.pin ? panel.id : el.hash.slice(1))
     el.setAttribute('aria-expanded', 'false')
     if (!el.hasAttribute('data-pin')) {
       el.addEventListener('pointerenter', sorot)
@@ -136,7 +137,7 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
       el.addEventListener('blur', sorot)
     }
   }
-  pilihKampung(kampung.find(({ pin }) => pin.dataset.pin === 'telukHarapan')!.pin)
+  pilihKampung()
   panggung.addEventListener('click', klik)
   document.addEventListener('keydown', tombol)
   let terakhir = -1
@@ -184,27 +185,25 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
       redup2.style.opacity = String(pulau)
       redup3.style.opacity = String(laut)
       const ajakan = langkah(s, ALUR.dermaga, ALUR.dermaga + 0.29)
-      const logo = langkah(s, ALUR.dermaga + 0.2, ALUR.akhir - 0.06)
       bab[6].style.setProperty('--aksi', String(ajakan))
-      bab[6].style.setProperty('--mitra', String(logo))
       aksi.inert = ajakan < 0.5
-      mitra.forEach((el) => {
-        el.inert = logo < 0.5
-      })
-      panggung.style.setProperty('--kemajuan', String(s / ALUR.akhir))
+      if (pantai > 0)
+        bab[5].style.setProperty('--geser', geserPasir(s, innerWidth / innerHeight) * 100 + 'vw')
+      const n = Math.max(0, TUJUAN_BAB.filter((t) => s >= t).length - 1)
+      const ke = TUJUAN_BAB[n + 1]
+      const sela = ke === undefined ? 0 : (s - TUJUAN_BAB[n]) / (ke - TUJUAN_BAB[n])
+      panggung.style.setProperty('--kedalaman', String((n + sela) / (TUJUAN_BAB.length - 1)))
     },
     buang() {
       tutup(false)
+      pilihKampung()
       pratinjau?.close()
       window.removeEventListener('resize', ukurUlang)
       program?.forEach((el) => el.removeAttribute('aria-haspopup'))
       delete panggung.dataset.bab
       aksi.inert = false
-      mitra.forEach((el) => {
-        el.inert = false
-      })
       bab[6].style.removeProperty('--aksi')
-      bab[6].style.removeProperty('--mitra')
+      bab[5].style.removeProperty('--geser')
       if (rak) rak.scrollLeft = 0
       panggung.removeEventListener('click', klik)
       document.removeEventListener('keydown', tombol)
@@ -223,8 +222,7 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
         el.removeAttribute('aria-expanded')
         el.removeAttribute('aria-controls')
       })
-      for (const { kartu } of kampung) delete kartu.dataset.buka
-      for (const nama of ['--kemajuan', '--pin-x', '--pin-y']) panggung.style.removeProperty(nama)
+      panggung.style.removeProperty('--kedalaman')
     },
   }
 }

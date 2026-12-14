@@ -294,6 +294,16 @@ export const ALUR = {
   dermaga: 13.15,
   akhir: 13.65,
 }
+/** Posisi gulir saat isi tiap bab sudah tampil utuh; dipakai pengukur kedalaman dan tautan uji. */
+export const TUJUAN_BAB = [
+  0,
+  ALUR.atol,
+  ALUR.laut + 0.6,
+  ALUR.terumbu,
+  ALUR.program,
+  ALUR.pulang,
+  ALUR.akhir,
+]
 export const JUDUL_BAB = [
   'Maratua',
   'Kenalan',

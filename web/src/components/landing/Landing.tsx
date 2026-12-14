@@ -17,7 +17,6 @@ import {
   URUTAN_KLASTER,
   URUTAN_MASALAH,
   type HalamanMaratua,
-  type HalamanMitra,
   type HalamanTim,
   type KunciKampung,
   type Pengaturan,
@@ -33,7 +32,6 @@ export interface DataLanding {
   kampung: HalamanMaratua['kampung']
   program: ProgramRingkas[]
   tim: HalamanTim
-  mitra: HalamanMitra
   pengaturan: Pengaturan
 }
 
@@ -74,7 +72,7 @@ async function AlasanProgram({ slug }: { slug: string }) {
   return <p>{alasan}</p>
 }
 
-export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: DataLanding) {
+export function Landing({ teks, kampung, program, tim, pengaturan }: DataLanding) {
   const { tanggalPenerjunan, tanggalPenarikan, proposalUrl } = pengaturan
   const tanggalTerjun = formatTanggal(tanggalPenerjunan)
   const tanggalTarik = formatTanggal(tanggalPenarikan)
@@ -84,7 +82,6 @@ export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: Data
     .filter((p) => p !== undefined)
   const kartuProgram = (unggulan.length > 0 ? unggulan : program).slice(0, 5)
   const tahap = tahapSekarang(tanggalPenerjunan, tanggalPenarikan)
-  const logoMitra = mitra.tingkat.flatMap((t) => t.mitra).slice(0, 6)
 
   const jejak: { kunci: Tahap; judul: string; waktu: string | null }[] = [
     { kunci: 'persiapan', judul: 'Persiapan', waktu: teks.bab6.persiapan },
@@ -98,6 +95,35 @@ export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: Data
           : tanggalTerjun && `Mulai ${tanggalTerjun}`,
     },
   ]
+
+  // Dipakai dua kali: kartu poster dan panel 3D. Formatnya sama untuk kedua kampung.
+  function isiKampung(k: KunciKampung) {
+    const blok = kampung[k]
+    const ringkasan = blok.ringkasan?.trim()
+    const slug = KAMPUNG_DARI_KUNCI[k]
+    const jumlah = program.filter((p) => p.kampung.includes(slug)).length
+    return (
+      <>
+        {blok.foto ? (
+          <FotoGambar
+            gambar={blok.foto}
+            className={styles.fotoKartu}
+            sizes="(min-width: 48rem) 560px, 100vw"
+          />
+        ) : null}
+        <h3 className={styles.judulKartu}>{LABEL_KAMPUNG[slug]}</h3>
+        <p>
+          {ringkasan && !ringkasan.startsWith('[Deskripsi 2 kalimat:')
+            ? ringkasan
+            : 'Kampung pesisir di sisi laguna.'}
+        </p>
+        {blok.kalimatWarga ? (
+          <blockquote className={styles.kutipan}>{blok.kalimatWarga}</blockquote>
+        ) : null}
+        {jumlah > 0 ? <p className={styles.keterangan}>{jumlah} program di kampung ini</p> : null}
+      </>
+    )
+  }
 
   return (
     <>
@@ -137,11 +163,31 @@ export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: Data
                 ))}
               />
               <div className={`wadah ${styles.rakPanel}`}>
-                <div className={styles.panel}>
-                  <h2 id="bab-2" className={styles.judulPanel}>
-                    {teks.bab2.judul}
-                  </h2>
-                  <p>{teks.bab2.isi}</p>
+                <div className={styles.panel} id="panel-maratua" data-panel data-lenis-prevent>
+                  <div aria-live="polite">
+                    <div className={styles.isiPanel} data-isi="atol">
+                      <h2 id="bab-2" className={styles.judulPanel}>
+                        {teks.bab2.judul}
+                      </h2>
+                      <p>{teks.bab2.isi}</p>
+                    </div>
+                    {KUNCI_KAMPUNG.map((k) => (
+                      <div key={k} className={styles.isiPanel} data-isi={k} hidden>
+                        {isiKampung(k)}
+                      </div>
+                    ))}
+                  </div>
+                  {/* Hanya tampil di mode 3D; di poster kedua kampung sudah terurai di bawah peta. */}
+                  <ul className={styles.pilihan} aria-label="Pilih kampung">
+                    {KUNCI_KAMPUNG.map((k) => (
+                      <li key={k}>
+                        <button type="button" data-pilih={k} aria-pressed="false">
+                          {LABEL_KAMPUNG[KAMPUNG_DARI_KUNCI[k]]}
+                          <span className={styles.aksiPilih} aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                   <Link href="/maratua" className={styles.tautanPanel}>
                     Kenali Maratua lebih jauh
                   </Link>
@@ -149,46 +195,20 @@ export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: Data
               </div>
             </div>
             <div className={styles.pita}>
-              <ul className={`wadah ${styles.daftarKartu}`} aria-live="polite">
-                {KUNCI_KAMPUNG.map((k) => {
-                  const blok = kampung[k]
-                  const ringkasan = blok.ringkasan?.trim()
-                  const slug = KAMPUNG_DARI_KUNCI[k]
-                  const jumlah = program.filter((p) => p.kampung.includes(slug)).length
-                  return (
-                    <li
-                      key={k}
-                      id={`kampung-${slug}`}
-                      className={styles.kartu}
-                      data-kampung={k}
-                      data-detail
-                      data-lenis-prevent
-                    >
-                      {blok.foto ? (
-                        <FotoGambar
-                          gambar={blok.foto}
-                          className={styles.fotoKartu}
-                          sizes="(min-width: 48rem) 560px, 100vw"
-                        />
-                      ) : null}
-                      <h3 className={styles.judulKartu}>{LABEL_KAMPUNG[slug]}</h3>
-                      <p>
-                        {ringkasan && !ringkasan.startsWith('[Deskripsi 2 kalimat:')
-                          ? ringkasan
-                          : 'Kampung pesisir di sisi laguna.'}
-                      </p>
-                      {blok.kalimatWarga ? (
-                        <blockquote className={styles.kutipan}>{blok.kalimatWarga}</blockquote>
-                      ) : null}
-                      {jumlah > 0 ? (
-                        <p className={styles.keterangan}>{jumlah} program di kampung ini</p>
-                      ) : null}
-                      <Link href="/maratua" className={styles.tautanKartu}>
-                        Lihat di halaman Maratua
-                      </Link>
-                    </li>
-                  )
-                })}
+              <ul className={`wadah ${styles.daftarKartu}`}>
+                {KUNCI_KAMPUNG.map((k) => (
+                  <li
+                    key={k}
+                    id={`kampung-${KAMPUNG_DARI_KUNCI[k]}`}
+                    className={styles.kartu}
+                    data-detail
+                  >
+                    {isiKampung(k)}
+                    <Link href="/maratua" className={styles.tautanKartu}>
+                      Lihat di halaman Maratua
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </section>
@@ -427,42 +447,18 @@ export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: Data
               <p className={styles.kalimatPenutup}>{teks.bab7.kalimat}</p>
               <div className={styles.aksi} data-aksi>
                 {proposalUrl ? (
-                  <Tombol href={proposalUrl} download>
-                    Unduh proposal
-                  </Tombol>
-                ) : null}
-                <Link href="/mitra" className={styles.tautanTerangPutih}>
-                  Jadi mitra
-                </Link>
+                  <>
+                    <Tombol href={proposalUrl} download>
+                      Unduh proposal
+                    </Tombol>
+                    <Link href="/mitra" className={styles.tautanTerangPutih}>
+                      Jadi mitra
+                    </Link>
+                  </>
+                ) : (
+                  <Tombol href="/mitra">Jadi mitra</Tombol>
+                )}
               </div>
-              <p className={styles.labelMitra}>Mitra dan sponsor</p>
-              {logoMitra.length > 0 ? (
-                <ul className={styles.logo} data-mitra>
-                  {logoMitra.map((m) => (
-                    <li key={m.nama} className={styles.slot}>
-                      {m.tautan ? (
-                        <a href={m.tautan} rel="noopener">
-                          <FotoGambar gambar={m.logo} className={styles.gambarLogo} sizes="200px" />
-                        </a>
-                      ) : (
-                        <FotoGambar gambar={m.logo} className={styles.gambarLogo} sizes="200px" />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <Link href="/mitra" className={styles.slotKosong} data-mitra>
-                  Jadilah mitra pertama kami
-                </Link>
-              )}
-              <p className={styles.sosial} data-mitra>
-                <a href={pengaturan.instagram.href} rel="noopener">
-                  {pengaturan.instagram.label}
-                </a>
-                <a href={pengaturan.tiktok.href} rel="noopener">
-                  {pengaturan.tiktok.label}
-                </a>
-              </p>
             </div>
           </section>
         </Panggung>
