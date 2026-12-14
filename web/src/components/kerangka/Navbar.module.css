@@ -44,6 +44,70 @@
   background: color-mix(in srgb, var(--brand-navy-950) 55%, transparent);
 }
 
+/* Landing 3D: menyatu dengan adegan. Teks navy di bab terang, putih di bab gelap (DESIGN.md 7.2).
+   Versi poster tidak punya data-bab, jadi tetap memakai panel kaca. */
+:global(body):has([data-bab]) .navbar {
+  border-bottom-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+:global(body):has([data-bab]) .navbar > .dalam .tautan {
+  color: var(--brand-navy-900);
+  font-weight: var(--weight-medium);
+}
+
+.navbar > .dalam :is(.tautan, .tombolMenu, a) {
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+/* Lapisan gelap tipis supaya teks putih terbaca di atas awan dan langit. Hanya opasitasnya yang bergerak. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -60%;
+  z-index: -1;
+  background: linear-gradient(
+    color-mix(in srgb, var(--brand-navy-950) 62%, transparent),
+    color-mix(in srgb, var(--brand-navy-950) 38%, transparent) 45%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+:global(body):has(:is([data-bab='2'], [data-bab='3'], [data-bab='4'], [data-bab='7']))
+  .navbar::before {
+  opacity: 1;
+}
+
+:global(body):has(:is([data-bab='2'], [data-bab='3'], [data-bab='4'], [data-bab='7']))
+  .navbar
+  > .dalam {
+  --warna-merek: var(--white);
+}
+
+:global(body):has(:is([data-bab='2'], [data-bab='3'], [data-bab='4'], [data-bab='7']))
+  .navbar
+  > .dalam
+  :is(.tautan, .tombolMenu) {
+  color: var(--white);
+}
+
+:global(body):has(:is([data-bab='2'], [data-bab='3'], [data-bab='4'], [data-bab='7']))
+  .navbar
+  > .dalam
+  :focus-visible {
+  outline-color: var(--white);
+}
+
+/* Footer masuk: judul Bab 7 lewat di belakang navbar, jadi panelnya kembali. */
+:global(body):has([data-bab]) .navbar[data-lepas] {
+  background: color-mix(in srgb, var(--brand-navy-950) 72%, transparent);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
 .dalam {
   display: flex;
   align-items: center;

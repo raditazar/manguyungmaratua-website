@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useModeLanding } from '@/hooks/useModeLanding'
-import { ALUR, BATAS_PEMUAT_MS, JUDUL_BAB } from '@/scenes/config'
+import { ALUR, BATAS_PEMUAT_MS, JUDUL_BAB, TUJUAN_BAB } from '@/scenes/config'
 import styles from './Panggung.module.css'
 
 type Tahap = 'menunggu' | '3d' | 'poster'
@@ -104,15 +104,7 @@ export function Panggung({
       // Tautan uji mulai sedikit sebelum transisi yang ingin ditinjau.
       const opsi = new URLSearchParams(location.search)
       const bab = Number(opsi.get('bab'))
-      const tujuan = [
-        0,
-        ALUR.atol,
-        ALUR.laut + 0.6,
-        ALUR.terumbu,
-        ALUR.program,
-        ALUR.pantai,
-        ALUR.akhir,
-      ][bab - 1]
+      const tujuan = TUJUAN_BAB[bab - 1]
       if (opsi.get('mode') === '3d' && tujuan !== undefined) {
         scrollTo({ top: tujuan * wadah.current.clientHeight, behavior: 'instant' })
       }
@@ -158,17 +150,37 @@ export function Panggung({
       {coba3d ? (
         // Gerak idle berjalan terus, jadi pembaca perlu cara menghentikannya (WCAG 2.2.2).
         <div className={styles.kendali}>
-          <ol aria-label="Posisi cerita" className={styles.indeks}>
-            {JUDUL_BAB.map((judul, i) => (
-              <li key={judul} data-indeks>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                <span>{judul}</span>
-              </li>
-            ))}
-          </ol>
-          <span className={styles.jalur} aria-hidden="true">
-            <span />
-          </span>
+          <div className={styles.pengukur}>
+            <ol aria-label="Posisi cerita">
+              {JUDUL_BAB.map((judul, i) => (
+                <li key={judul}>
+                  <button
+                    type="button"
+                    data-indeks
+                    onClick={() => {
+                      const el = panggung.current
+                      if (!el || !wadah.current) return
+                      const awal = el.getBoundingClientRect().top + scrollY
+                      scrollTo({
+                        top: awal + TUJUAN_BAB[i] * wadah.current.clientHeight,
+                        behavior: 'instant',
+                      })
+                    }}
+                  >
+                    <span className={styles.namaBab}>{judul}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <Image
+              className={styles.penunjuk}
+              src="/landing/bab2/960/bab2-06-penyu-atas.webp"
+              width={32}
+              height={29}
+              unoptimized
+              alt=""
+            />
+          </div>
           <button
             type="button"
             className={styles.tombolJeda}

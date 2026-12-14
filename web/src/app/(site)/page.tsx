@@ -77,11 +77,15 @@ export default async function Beranda() {
           kampung={kampung}
           program={program}
           tim={tim}
-          mitra={mitra}
           pengaturan={pengaturan}
         />
       </main>
-      <Footer labelStatus={pengaturan.labelStatus} sosial={sosial} />
+      <Footer
+        menyatu
+        mitra={mitra.tingkat.flatMap((t) => t.mitra).slice(0, 6)}
+        labelStatus={pengaturan.labelStatus}
+        sosial={sosial}
+      />
     </>
   )
 }

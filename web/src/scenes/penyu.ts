@@ -10,7 +10,7 @@ import {
   type Scene,
 } from 'three'
 import { langkah, langkahPantai } from './camera/path'
-import { lintasanPasir, SIRIP } from './effects/jejak'
+import { lintasanPasir, SIRIP, TURUN_PASIR } from './effects/jejak'
 import { jalurPulang, KETUKAN_BELOK } from './effects/pulang'
 import { TR } from './config'
 import { tinggiPandang } from './tata'
@@ -69,7 +69,9 @@ function corak(t: Tekstur, bagian: 'sisik' | 'tempurung' | 'perut' | 'tepi') {
       void main(){
         vec3 c;
         #ifdef TEMPURUNG
-          vec2 uv=vec2(255.,236.)+lokal.x*vec2(-143.,-83.)+lokal.z*vec2(-59.,107.);
+          // Batalkan pelebaran kubah dan sisakan tepi, supaya leher dan sirip di lukisan tidak ikut terbaca.
+          vec2 p=.9*vec2(lokal.x,lokal.z/(1.+.14*lokal.x));
+          vec2 uv=vec2(255.,236.)+p.x*vec2(-143.,-83.)+p.y*vec2(-59.,107.);
           c=texture2D(lukisan,vec2(uv.x/489.,1.-uv.y/443.)).rgb;
           c=mix(vec3(.22,.078,.023),c,smoothstep(-.12,.10,lokal.y));
         #elif defined(SISIK)
@@ -260,7 +262,7 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
       const yAir = MathUtils.lerp(potret ? 0.46 : 0.44, potret ? 0.405 : 0.294, dangkal)
       const pantaiX = MathUtils.lerp(lintasanDarat.mulai, lintasanDarat.akhir, majuPasir)
       const px = MathUtils.lerp(xAir, pantaiX, kePasir)
-      const py = MathUtils.lerp(yAir, 0.755, langkah(muncul, 0.12, 0.91))
+      const py = MathUtils.lerp(yAir, 0.5 + TURUN_PASIR, langkah(muncul, 0.12, 0.91))
       const jarakPandang = 12 - 6.85 * langkah(muncul, 0.38, 0.99)
       const vh = tinggiPandang(jarakPandang)
       tujuan

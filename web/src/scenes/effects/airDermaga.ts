@@ -1,4 +1,12 @@
-import { Matrix4, Mesh, PlaneGeometry, ShaderMaterial, UniformsLib, UniformsUtils } from 'three'
+import {
+  MathUtils,
+  Matrix4,
+  Mesh,
+  PlaneGeometry,
+  ShaderMaterial,
+  UniformsLib,
+  UniformsUtils,
+} from 'three'
 
 // Tinggi (meter), frekuensi ruang X/Z dan kecepatan fase. Lambung dan kisi laut
 // mengambil sampel gelombang yang sama, termasuk saat gerak dijeda.
@@ -12,6 +20,11 @@ export function tinggiAir(x: number, z: number, waktu: number) {
   for (const [a, kx, kz, f] of ombak) y += a * Math.sin(kx * x + kz * z + f * waktu)
   return y
 }
+/** Lampu ke-i dari pangkal dermaga, `urutan` 0 sampai 1. Rumus yang sama dipakai pantulan di air. */
+const JEDA_LAMPU = 0.17
+const LAMA_LAMPU = 0.32
+export const nyalaLampu = (urutan: number, i: number) =>
+  MathUtils.smoothstep(urutan, i * JEDA_LAMPU, i * JEDA_LAMPU + LAMA_LAMPU)
 const gelombang = ombak
   .map(([a, kx, kz, f]) => `${a}*sin(dot(p,vec2(${kx},${kz})) + ${f}*waktu)`)
   .join('+')
@@ -72,7 +85,8 @@ export function buatAirDermaga() {
         float kontak=.39*(1.-smoothstep(.9,2.25,abs(lokal.x)))*tepi;
         kontak+=.47*(1.-smoothstep(.08,.41,kaki));
         float busa=.42*(1.-smoothstep(.01,.077,abs(kaki-.14+.022*acak)));
-        float lampu=nyala*(1.-mod(abs(tiang),2.))*(1.-smoothstep(.12,.94,
+        float mulai=max(tiang,0.)*${JEDA_LAMPU / 2};
+        float lampu=smoothstep(mulai,mulai+${LAMA_LAMPU},nyala)*(1.-mod(abs(tiang),2.))*(1.-smoothstep(.12,.94,
                        length(relatif*vec2(1.8,.79)+vec2(dunia.y,.04*acak))))*kilau*kilau;
         if(adaPerahu && abs(perahu.x)<3.4){
           // Irisan lambung di ketinggian ombak ini, dalam koordinat lokal perahu.
