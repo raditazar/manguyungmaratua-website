@@ -145,12 +145,6 @@ export function buatLaut(
     u.gelombang.value = TR.gelombang
     u.bias.value = TR.bias
     if (terbang > 0.7 && selam < 0.4)
-      for (const { el, titik } of pin) {
-        proyeksi(el, v.copy(titik), cam)
-        if (el.getAttribute('aria-expanded') === 'true') {
-          panggung.style.setProperty('--pin-x', el.style.left)
-          panggung.style.setProperty('--pin-y', el.style.top)
-        }
-      }
+      for (const { el, titik } of pin) proyeksi(el, v.copy(titik), cam)
   }
 }

@@ -92,57 +92,101 @@
   justify-content: space-between;
   padding: 0 var(--gutter) 1.5rem;
 }
-.indeks {
+/* Pengukur kedalaman: penyu turun sepanjang garis dari permukaan sampai dermaga. */
+.pengukur {
+  --jarak-bab: 44px;
   position: absolute;
   top: 50%;
-  left: clamp(1.25rem, 3vw, 4.5rem);
+  left: clamp(0.75rem, 2.4vw, 3.5rem);
   translate: 0 -50%;
-  display: grid;
-  gap: clamp(0.4rem, 1.5svh, 1.25rem);
-  padding: 1.1rem;
-  list-style: none;
+  color: var(--white);
+  text-shadow:
+    0 0 3px var(--brand-navy-950),
+    0 1px 8px var(--brand-navy-950);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.panggung:is([data-bab='1'], [data-bab='5'], [data-bab='6']) .pengukur {
+  color: var(--brand-navy-950);
+  text-shadow:
+    0 0 4px var(--white),
+    0 0 10px var(--white);
+}
+.pengukur ol {
   margin: 0;
-  border: 1px solid #ffffff35;
-  border-radius: 1.4rem;
-  color: white;
-  background: #092e468a;
-  backdrop-filter: blur(12px);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
+  padding: 0;
+  list-style: none;
 }
-.indeks li {
-  display: flex;
-  gap: 0.8rem;
-  opacity: 0.78;
-  transition: opacity 0.3s;
-}
-.indeks [aria-current] {
-  opacity: 1;
-  font-weight: 700;
-}
-.indeks [aria-current] span:first-child {
-  color: #ffdc99;
-}
-.panggung:is([data-bab='2'], [data-bab='3']) .indeks {
-  left: 0.65rem;
-  padding-inline: 0.55rem;
-}
-.panggung:is([data-bab='2'], [data-bab='3']) .indeks span + span {
-  display: none;
-}
-.jalur {
+.pengukur::before {
+  content: '';
   position: absolute;
-  top: 81px;
-  inset-inline: 0;
-  height: 2px;
-  background: #fff2;
+  inset: calc(var(--jarak-bab) / 2) auto calc(var(--jarak-bab) / 2) 21px;
+  width: 2px;
+  background: currentColor;
+  opacity: 0.55;
 }
-.jalur > span {
+.pengukur button {
+  position: relative;
   display: block;
+  width: 44px;
+  height: var(--jarak-bab);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-shadow: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.pengukur button::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 16px;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.pengukur button:hover::before {
+  transform: scaleX(2);
+}
+.pengukur button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+.namaBab {
+  position: absolute;
+  top: 0;
+  left: 44px;
+  display: flex;
+  align-items: center;
   height: 100%;
-  background: white;
+  padding-right: var(--space-3);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
   transform-origin: left;
-  transform: scaleX(var(--kemajuan, 0));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.pengukur [aria-current] .namaBab {
+  font-weight: var(--weight-semibold);
+  transform: scale(1.14);
+}
+.pengukur button:hover .namaBab {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.penunjuk {
+  position: absolute;
+  top: calc(var(--jarak-bab) / 2 - 15px);
+  left: 6px;
+  width: 32px;
+  height: 29px;
+  object-fit: contain;
+  pointer-events: none;
+  /* Lukisannya menghadap kiri atas; diputar supaya kepala penyu menghadap arah turun. */
+  transform: translateY(calc(var(--kedalaman, 0) * 6 * var(--jarak-bab))) rotate(-118deg);
 }
 .tombolJeda,
 .lewati {
@@ -174,9 +218,6 @@
   background: #072f49;
 }
 @media (max-width: 63.99rem) {
-  .jalur {
-    top: 65px;
-  }
   .tombolJeda {
     position: absolute;
     top: 78px;
@@ -190,31 +231,47 @@
     padding: 0 0.8rem;
   }
 }
+/* Layar kecil: garis pendek di tepi kanan sebagai penunjuk posisi, tetap bisa dicapai keyboard. */
 @media (max-width: 63.99rem), (max-height: 560px), (max-aspect-ratio: 0.95) {
-  .panggung .indeks,
-  .panggung[data-bab] .indeks {
-    top: 74px;
+  .pengukur {
+    --jarak-bab: 28px;
+    top: 136px;
+    right: 4px;
+    left: auto;
     translate: none;
-    left: var(--gutter);
-    padding: 0.4rem 0.75rem;
-    line-height: 1.35;
-    font-size: 0.75rem;
   }
-  .indeks li:not([aria-current]),
-  .panggung[data-detail] .indeks {
+  .pengukur::before {
+    left: auto;
+    right: 9px;
+  }
+  .pengukur button {
+    width: 20px;
+    pointer-events: none;
+  }
+  .pengukur button::before {
+    left: 7px;
+    width: 8px;
+  }
+  .namaBab {
+    right: 20px;
+    left: auto;
+  }
+  .pengukur:not(:has(:focus-visible)) .namaBab {
+    opacity: 0;
+  }
+  .penunjuk {
+    top: calc(var(--jarak-bab) / 2 - 10px);
+    left: -1px;
+    width: 22px;
+    height: 20px;
+  }
+  .panggung[data-detail] .pengukur {
     display: none;
   }
-  .panggung[data-bab='2'] .indeks li span + span {
-    display: inline;
-  }
 }
-@media (min-width: 64rem) and (max-width: 76rem) {
-  .indeks {
-    left: 1rem;
-    padding: 0.8rem;
-  }
-  .panggung[data-bab='2'] .indeks {
-    padding-inline: 0.42rem;
-    left: 0.35rem;
+/* HP mendatar: kanan bawah dipakai keterangan Bab 6 dan panel Bab 2. */
+@media (min-aspect-ratio: 0.95) and (max-height: 560px) {
+  .lewati {
+    margin-left: 0;
   }
 }

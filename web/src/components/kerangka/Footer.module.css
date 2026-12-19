@@ -69,11 +69,74 @@
   font-size: var(--text-xs);
 }
 
+/* Landing: lanjutan air di bawah dermaga Bab 7. */
+.footer[data-menyatu] {
+  background: var(--brand-navy-950);
+}
+
+.footer[data-menyatu] .judulKolom {
+  color: var(--white);
+}
+
+.status {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.mitra {
+  margin-bottom: var(--space-12);
+}
+
+.judulMitra {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.logo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo li,
+.logo a {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  border-radius: var(--radius-md);
+}
+
+.logo li {
+  background: var(--white);
+}
+
+.logo a {
+  width: 100%;
+}
+
+.gambarLogo {
+  width: auto;
+  max-width: calc(100% - var(--space-4));
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+}
+
 .footer :focus-visible {
   outline-color: var(--brand-orange-400);
 }
 
 @media (min-width: 64rem) {
+  .logo {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+  }
+
   .footer {
     padding-block: var(--space-16) var(--space-10);
   }
