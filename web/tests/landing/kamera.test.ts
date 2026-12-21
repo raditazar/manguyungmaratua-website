@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { PerspectiveCamera, Vector3 } from 'three'
+import { PerspectiveCamera, Scene, Texture, Vector3 } from 'three'
 import { posisiObjek } from '@/scenes/bab3'
 import { buatJalur } from '@/scenes/camera/path'
 import { ADEGAN, ALUR, FOV, IDLE, OBJEK_MASALAH, PETA, PIN_KAMPUNG } from '@/scenes/config'
 import { buatRiak } from '@/scenes/effects/riak'
+import { buatPenyu } from '@/scenes/penyu'
+import { bersihkan } from '@/scenes/lapisan'
 import { tinggiPandang } from '@/scenes/tata'
 import { URUTAN_MASALAH } from '@/types/contract'
 
@@ -16,9 +18,55 @@ function kamera(aspek: number, s: number) {
   return cam
 }
 
-describe.each([1440 / 900, 390 / 844, 375 / 812, 1024 / 768])(
+it('mempertahankan durasi terbang dan mendekati laguna selama jeda', () => {
+  expect(ALUR.atol - ALUR.terbang).toBeCloseTo(1.8)
+  expect(ALUR.selam - ALUR.atol).toBeCloseTo(0.55)
+  expect(ALUR.akhir - ALUR.selam).toBeCloseTo(10.5)
+  const jalur = buatJalur(1366 / 768)
+  const awal = jalur.baca(ALUR.atol).p.length()
+  expect(jalur.baca(ALUR.selam).p.length() / awal).toBeCloseTo(0.95)
+})
+describe.each([1849 / 957, 1366 / 768, 375 / 667, 1440 / 900, 390 / 844, 375 / 812, 1024 / 768])(
   'Kamera landing, aspek %s',
   (aspek) => {
+    it('menempatkan matahari di kiri atas dan mengikuti penyu hingga laguna terlihat', () => {
+      const jalur = buatJalur(aspek)
+      const cam = kamera(aspek, 0)
+      const surya = jalur.baca(0).matahari.clone().add(cam.position).project(cam)
+      expect(surya.x).toBeGreaterThan(-0.9)
+      expect(surya.x).toBeLessThan(-0.52)
+      expect(surya.y).toBeGreaterThan(0.5)
+      expect(surya.y).toBeLessThan(0.73)
+      const scene = new Scene(),
+        t = new Texture()
+      const berenang = buatPenyu(scene, () => t, 0)
+      const tinggi = aspek < 0.95 ? 812 : 900
+      let y = 0
+      let ukuran = Infinity
+      const titik = new Vector3()
+      for (let i = 0; i <= 120; i++) {
+        const s = ALUR.terbang + ((ALUR.atol - ALUR.terbang) * i) / 120
+        const pose = jalur.baca(s)
+        cam.position.copy(pose.p)
+        cam.quaternion.copy(pose.r)
+        cam.updateMatrixWorld()
+        const penyu = berenang({ ...pose, cam, aspek, s, waktu: 0 }, undefined, tinggi)
+        expect(cam.position.y).toBeGreaterThanOrEqual(y)
+        expect(cam.rotation.z).toBeCloseTo(0)
+        y = cam.position.y
+        titik.copy(penyu.posisi).project(cam)
+        expect(Math.abs(titik.x)).toBeLessThan(0.4)
+        expect(Math.abs(titik.y)).toBeLessThan(0.5)
+        const jarak = -titik.copy(penyu.posisi).applyMatrix4(cam.matrixWorldInverse).z
+        const panjang = (2.7 * penyu.r * tinggi) / tinggiPandang(jarak)
+        expect(panjang).toBeLessThanOrEqual(ukuran + 0.01)
+        ukuran = panjang
+      }
+      expect(ukuran).toBeGreaterThanOrEqual(12)
+      expect(ukuran).toBeLessThan(22)
+      bersihkan(scene)
+      t.dispose()
+    })
     it('menyambung posisi dan orientasi pada setiap batas, maju dan mundur', () => {
       const jalur = buatJalur(aspek)
       for (const batas of Object.values(ALUR)) {

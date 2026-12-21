@@ -31,10 +31,10 @@ const permukaan = [
   'bab1-03-pulau-jauh',
   'bab1-04-laut',
   'bab2-02-pulau',
+  'bab2-relief',
   'bab2-05-awan-dekat',
   'bab2-06-penyu-atas',
   'transisi-laut-atas',
-  'transisi-awan-tembus',
   'bab3-01-air-dalam',
 ]
 const terumbu = ['bab3-02-terumbu-jauh', 'transisi-karang-dekat', ...Object.values(OBJEK_MASALAH)]
@@ -75,6 +75,7 @@ export function mulai(o: OpsiMesin): () => void {
   let lepasStudio: (() => void) | undefined
   const opsi = new URLSearchParams(location.search)
   const paksa = opsi.get('mode') === '3d'
+  let skalaRender = 1
   function ukur() {
     sLalu = -1
     tinggi = o.wadah.clientHeight || innerHeight
@@ -83,7 +84,14 @@ export function mulai(o: OpsiMesin): () => void {
     cam.aspect = lebar / tinggi
     cam.updateProjectionMatrix()
     jalur = buatJalur(cam.aspect)
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75, Math.sqrt(2450000 / (lebar * tinggi))))
+    renderer.setPixelRatio(
+      skalaRender *
+        Math.min(
+          devicePixelRatio,
+          cam.aspect < 0.95 ? 1.35 : 1.75,
+          Math.sqrt(2450000 / (lebar * tinggi)),
+        ),
+    )
     renderer.setSize(lebar, tinggi, false)
   }
   const pengamat = new ResizeObserver(ukur)
@@ -130,10 +138,9 @@ export function mulai(o: OpsiMesin): () => void {
     await muat(permukaan)
     if (selesai) return
     const langit = buatLangit(scene, t)
-    cam.add(langit.sela, langit.dekat)
-    const laut = buatLaut(scene, t, o.panggung, riak)
+    const laut = buatLaut(scene, t, o.panggung, riak, langit.surya)
     const tahap = Number(o.panggung.querySelector<HTMLElement>('[data-tahap]')?.dataset.tahap ?? 0)
-    const penyu = buatPenyu(scene, t, tahap)
+    const penyu = buatPenyu(scene, t, tahap, riak.gelombang)
     let bawah: ReturnType<typeof buatTerumbu> | undefined
     let klaster: ReturnType<typeof buatKlaster> | undefined
     let dangkal: ReturnType<typeof buatDangkal> | undefined
@@ -245,11 +252,11 @@ export function mulai(o: OpsiMesin): () => void {
       cam.updateMatrixWorld()
       const b = { ...pose, s, cam, waktu: waktu.value, aspek: cam.aspect }
       kontrol.perbarui(s)
-      const h = langit.gerak(b)
+      langit.gerak(b)
       const refleksi = klaster?.(b, diam ? 0 : detik)
-      const aktor = penyu(b, refleksi)
       if (!diam) riak.jalan(detik)
-      laut(b, h, aktor)
+      const aktor = penyu(b, refleksi, tinggi)
+      laut(b, aktor)
       bawah?.(b, diam ? 0 : detik)
       dangkal?.(b)
       pantai?.(b, aktor)
@@ -263,10 +270,17 @@ export function mulai(o: OpsiMesin): () => void {
       if (!siap) {
         siap = true
         o.siap()
-      } else if (!diam && !paksa && durasi * 1000 < UJI_FPS.lamaMs && dt < 0.25) {
+      } else if (!diam && durasi * 1000 < UJI_FPS.lamaMs && dt < 0.25) {
         bingkai++
         durasi += dt
-        if (durasi * 1000 >= UJI_FPS.lamaMs && bingkai / durasi < UJI_FPS.ambang) o.gagal('fps')
+        if (durasi * 1000 >= UJI_FPS.lamaMs) {
+          const fps = bingkai / durasi
+          if (skalaRender === 1 && fps < (cam.aspect < 0.95 ? 30 : 52)) {
+            skalaRender = fps < 25 ? 0.65 : 0.82
+            ukur()
+            durasi = bingkai = 0
+          } else if (!paksa && fps < UJI_FPS.ambang) o.gagal('fps')
+        }
       }
     })
     if (process.env.NODE_ENV === 'development' && opsi.has('studio')) {

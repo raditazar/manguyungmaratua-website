@@ -280,7 +280,7 @@ export const PETA = { lebar: 64, tinggi: 36 }
 // Batas segmen dalam tinggi layar, di luar satu layar yang menempel.
 export const ALUR = {
   terbang: 0.8,
-  atol: 2.25,
+  atol: 2.6,
   selam: 3.15,
   laut: 4.55,
   naik: 5.7,
@@ -313,7 +313,19 @@ export const JUDUL_BAB = [
   'Jejak kami',
   'Bersama',
 ]
-export const TR = { bank: 6, awan: 0.84, gelombang: 1, bias: 1, kayuh: 1 }
+export const TR = {
+  bank: 6,
+  awan: 0.48,
+  angin: 1,
+  cahaya: 1,
+  amplitudo: 1,
+  gelombang: 1,
+  bias: 1,
+  kayuh: 1,
+  bayang: 0.47,
+  angkat: 0.46,
+  tunduk: 0,
+}
 
 export const IDLE = {
   napas: { geser: 0.003, putar: 0.22, siklus: [9, 11, 10] as [number, number, number] },
