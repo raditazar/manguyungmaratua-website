@@ -9,6 +9,7 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
   const jangkar = Array.from(panggung.querySelectorAll<HTMLAnchorElement>(pemicu))
   const indeks = Array.from(panggung.querySelectorAll<HTMLElement>('[data-indeks]'))
   const rak = panggung.querySelector<HTMLElement>('[data-rak]')
+  const mitra = panggung.querySelector<HTMLElement>('[data-mitra]')
   const aksi = panggung.querySelector<HTMLElement>('[data-aksi]')!
   const geserSendiri = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: .95)')
   const batas = [
@@ -25,11 +26,8 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
   const panel = panggung.querySelector<HTMLElement>('[data-panel]')!
   const isiPanel = Array.from(panel.querySelectorAll<HTMLElement>('[data-isi]'))
   const pilihan = Array.from(panel.querySelectorAll<HTMLElement>('[data-pilih]'))
-  let kampung: string | undefined
-  /** Tanpa kampung, panel kembali ke cerita atol. Tidak ada kampung yang terbuka lebih dulu. */
-  function pilihKampung(kunci?: string) {
-    kampung = kunci
-    for (const el of isiPanel) el.hidden = el.dataset.isi !== (kunci ?? 'atol')
+  function pilihKampung(kunci = 'telukHarapan') {
+    for (const el of isiPanel) el.hidden = el.dataset.isi !== kunci
     for (const el of pilihan) el.setAttribute('aria-pressed', String(el.dataset.pilih === kunci))
     for (const el of jangkar)
       if (el.dataset.pin) el.setAttribute('aria-expanded', String(el.dataset.pin === kunci))
@@ -83,7 +81,7 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
       return
     }
     const kunci = e.target.closest<HTMLElement>('[data-pilih]')?.dataset.pilih
-    if (kunci) return pilihKampung(kunci === kampung ? undefined : kunci)
+    if (kunci) return pilihKampung(kunci)
     const link = e.target.closest<HTMLAnchorElement>('[data-program] a')
     if (link) {
       const slug = link.closest<HTMLElement>('[data-program]')?.dataset.program
@@ -107,7 +105,7 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
     e.stopPropagation()
     if (asal.hasAttribute('data-pin')) {
       const pin = asal.dataset.pin
-      return pilihKampung(pin === kampung ? undefined : pin)
+      return pilihKampung(pin)
     }
     const sama = asal === terbuka?.asal
     tutup(sama)
@@ -125,7 +123,7 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
     if (terbuka) {
       e.preventDefault()
       tutup(true)
-    } else if (kampung && !pratinjau) pilihKampung()
+    } else if (!pratinjau) pilihKampung()
   }
   for (const el of jangkar) {
     el.setAttribute('aria-controls', el.dataset.pin ? panel.id : el.hash.slice(1))
@@ -186,6 +184,11 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
       redup3.style.opacity = String(laut)
       const ajakan = langkah(s, ALUR.dermaga, ALUR.dermaga + 0.29)
       bab[6].style.setProperty('--aksi', String(ajakan))
+      if (mitra) {
+        const tampilLogo = langkah(s, ALUR.dermaga + 0.22, ALUR.akhir)
+        mitra.style.opacity = String(tampilLogo)
+        mitra.inert = tampilLogo < 0.5
+      }
       aksi.inert = ajakan < 0.5
       if (pantai > 0)
         bab[5].style.setProperty('--geser', geserPasir(s, innerWidth / innerHeight) * 100 + 'vw')
@@ -201,6 +204,10 @@ export function pasangInteraksi(panggung: HTMLElement, gambarUlang: () => void) 
       window.removeEventListener('resize', ukurUlang)
       program?.forEach((el) => el.removeAttribute('aria-haspopup'))
       delete panggung.dataset.bab
+      if (mitra) {
+        mitra.inert = false
+        mitra.style.removeProperty('opacity')
+      }
       aksi.inert = false
       bab[6].style.removeProperty('--aksi')
       bab[5].style.removeProperty('--geser')
