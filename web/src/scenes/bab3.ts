@@ -7,12 +7,12 @@ import {
   type Scene,
 } from 'three'
 import { URUTAN_MASALAH, type KunciMasalah } from '@/types/contract'
-import { ADEGAN, OBJEK_MASALAH } from './config'
+import { ADEGAN, OBJEK_MASALAH, TR } from './config'
 import { langkah } from './camera/path'
 import { kawanan } from './effects/ikan'
 import { awanPartikel, acakTetap, type Seragam } from './effects/partikel'
 import { objekLaut } from './effects/objek'
-import { panorama, proyeksi, type Bingkai, type Tekstur } from './lapisan'
+import { biasTerumbu, panorama, proyeksi, type Bingkai, type Tekstur } from './lapisan'
 import { tinggiPandang } from './tata'
 
 // Titik tengah dan tinggi maksimum dalam pecahan layar. Ada ruang di atas untuk kata.
@@ -25,17 +25,17 @@ const lebar: Susunan = {
   usaha: [0.873, 0.38, 0.19],
 }
 const tegak: Susunan = {
-  air: [0.25, 0.396, 0.163],
-  sampah: [0.742, 0.363, 0.115],
-  pesisir: [0.747, 0.559, 0.135],
-  sehat: [0.262, 0.61, 0.114],
-  usaha: [0.72, 0.764, 0.115],
+  air: [0.18, 0.38, 0.125],
+  sampah: [0.52, 0.38, 0.098],
+  pesisir: [0.835, 0.38, 0.12],
+  sehat: [0.27, 0.56, 0.101],
+  usaha: [0.724, 0.56, 0.11],
 }
 
 export function posisiObjek(id: KunciMasalah, aspek: number, rasio: number) {
   const potret = aspek < 0.95
   const [x, y, h] = (potret ? tegak : lebar)[id]
-  return { x, y, tinggi: Math.min(h, (aspek * (potret ? 0.345 : 0.148)) / rasio) }
+  return { x, y, tinggi: Math.min(h, (aspek * (potret ? 0.254 : 0.148)) / rasio) }
 }
 
 export function buatTerumbu(
@@ -59,6 +59,7 @@ export function buatTerumbu(
   grup.add(jauh)
   const karangDekat = panorama(t('transisi-karang-dekat'), 14, 0.09, 0.16)
   grup.add(karangDekat)
+  const bias = biasTerumbu(karangDekat)
   const benda = URUTAN_MASALAH.map((id, i) => {
     const nama = OBJEK_MASALAH[id]
     const [w, h] = ADEGAN[3].lapisan.find((l) => l.nama === nama)!.ukuran
@@ -119,27 +120,33 @@ export function buatTerumbu(
       cam.position.y - w * 0.175 + 14 * miring - karang * 7,
       -15,
     )
+    bias(t, TR.cahaya)
     karangDekat.scale.set(w, w * 0.5625, 1)
     karangDekat.material.opacity = 0.86 * langkah(selam, 0.76, 1) * (1 - karang)
+    const dipilih = panggung.dataset.detail
     const jarakMasuk = 12 * (1 - langkah(selam, 0.68, 1))
     benda.forEach(({ id, el, obj, z, rasio, fase }) => {
       const { x, y, tinggi } = posisiObjek(id, aspek, rasio)
       const u = obj.material.uniforms
       obj.visible = karang < 0.58
       if (!obj.visible) return
-      const aktif = el.hasAttribute('data-sorot') || el.getAttribute('aria-expanded') === 'true'
+      const aktif = dipilih ? dipilih === id : el.hasAttribute('data-sorot')
       const target = aktif ? 1 : 0
       u.sorot.value = dt ? MathUtils.damp(u.sorot.value, target, 10, dt) : target
+      u.jarak.value = (z - 17) / 4
+      u.cahaya.value = TR.cahaya
       u.waktu.value = t + fase
       u.muncul.value =
-        langkah(selam, 0.74, 1) * (0.73 + 0.27 * u.sorot.value) * (1 - langkah(karang, 0.06, 0.58))
-      const besar = tinggiPandang(z) * tinggi * (1 + 0.085 * u.sorot.value)
+        langkah(selam, 0.74, 1) *
+        (dipilih ? 0.8 + 0.2 * u.sorot.value : 1) *
+        (1 - langkah(karang, 0.06, 0.58))
+      const besar = tinggiPandang(z) * tinggi * (1 + 0.1 * u.sorot.value)
       obj.position.set(
         (x - 0.5) * aspek * tinggiPandang(z) + Math.sin(t * 0.66 + fase) * 0.068,
         -15 -
           karang * 8 +
           (0.5 - y) * tinggiPandang(z) +
-          0.098 * Math.sin(t * 0.91 + fase) +
+          0.098 * Math.sin(t * (0.72 + fase * 0.05) + fase) +
           (cam.position.z + 6 + z + jarakMasuk) * Math.min(0, miring),
         -6 - z - jarakMasuk - karang * 13,
       )

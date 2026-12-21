@@ -1,5 +1,9 @@
 import {
   Color,
+  BufferGeometry,
+  Float32BufferAttribute,
+  Points,
+  PointsMaterial,
   Group,
   MathUtils,
   Mesh,
@@ -7,12 +11,15 @@ import {
   ShaderMaterial,
   SphereGeometry,
   Vector3,
+  type Vector4,
   type Scene,
 } from 'three'
 import { langkah, langkahPantai } from './camera/path'
 import { lintasanPasir, SIRIP, TURUN_PASIR } from './effects/jejak'
 import { jalurPulang, KETUKAN_BELOK } from './effects/pulang'
-import { TR } from './config'
+import { ALUR, IDLE, TR } from './config'
+import { buatRiak, gelombangGLSL } from './effects/riak'
+import { tinggiAir } from './effects/airDermaga'
 import { tinggiPandang } from './tata'
 import type { Bingkai, Tekstur } from './lapisan'
 
@@ -24,13 +31,20 @@ export interface JejakPenyu {
 }
 
 /** Tempurung memakai bidang warna dari ilustrasi asli. Sisik mengikuti permukaan sendi. */
-function corak(t: Tekstur, bagian: 'sisik' | 'tempurung' | 'perut' | 'tepi') {
+function corak(t: Tekstur, bagian: 'sisik' | 'tempurung' | 'perut' | 'tepi', riak: Vector4[]) {
   return new ShaderMaterial({
     transparent: true,
     defines: { [bagian.toUpperCase()]: 1 },
     uniforms: {
       lukisan: { value: t('bab2-06-penyu-atas') },
       waktu: { value: 0 },
+      jamLaut: { value: 0 },
+      pagi: { value: 1 },
+      matahari: { value: new Vector3() },
+      udara: { value: 0 },
+      riak: { value: riak },
+      gelombang: { value: 1 },
+      kuatRiak: { value: IDLE.riak.kuat },
       air: { value: 0 },
       pantulan: { value: new Color(0) },
       pasir: { value: 0 },
@@ -49,7 +63,9 @@ function corak(t: Tekstur, bagian: 'sisik' | 'tempurung' | 'perut' | 'tepi') {
     fragmentShader: /* glsl */ `
       uniform sampler2D lukisan;
       uniform float waktu,air,pasir,senja,masuk;
-      uniform vec3 pantulan;
+      uniform vec3 pantulan,matahari;
+      uniform float pagi,jamLaut,udara,gelombang;
+      ${gelombangGLSL}
       varying vec3 sisi, lokal, dunia;
       vec2 acak(vec2 p){
         return fract(sin(vec2(dot(p,vec2(31.3,7.9)),dot(p,vec2(11.7,61.4))))*4375.3);
@@ -73,7 +89,7 @@ function corak(t: Tekstur, bagian: 'sisik' | 'tempurung' | 'perut' | 'tepi') {
           vec2 p=.9*vec2(lokal.x,lokal.z/(1.+.14*lokal.x));
           vec2 uv=vec2(255.,236.)+p.x*vec2(-143.,-83.)+p.y*vec2(-59.,107.);
           c=texture2D(lukisan,vec2(uv.x/489.,1.-uv.y/443.)).rgb;
-          c=mix(vec3(.22,.078,.023),c,smoothstep(-.12,.10,lokal.y));
+          c=mix(vec3(.22,.078,.023),c,smoothstep(-.12+.13*pagi,.10+.16*pagi,lokal.y));
         #elif defined(SISIK)
           float petak=sisik(vec2(lokal.x*4.5,lokal.z*5.7+lokal.y*2.9));
           c=mix(vec3(.8,.69,.39),vec3(.055,.34,.36),petak*smoothstep(-.6,.15,lokal.y));
@@ -84,36 +100,51 @@ function corak(t: Tekstur, bagian: 'sisik' | 'tempurung' | 'perut' | 'tepi') {
         #endif
         vec3 n=normalize(sisi);
         vec3 datang=mix(vec3(-.5,.72,.62),vec3(-.72,.78,-.16),pasir);
+        vec3 cahaya=(viewMatrix*vec4(matahari,0.)).xyz;
+        datang=mix(datang,cahaya,pagi);
+        #ifdef TEMPURUNG
+          float tinggi=dot(c,vec3(.3,.6,.1));
+          vec2 lereng=vec2(dFdx(tinggi),dFdy(tinggi));
+          n=normalize(n-vec3(lereng,0.)*pagi*(1.-udara)*1.3);
+        #endif
         float k=dot(n,normalize(datang));
-        c*=.6+.52*max(0.,k);
-        c+=.11*pow(max(dot(n,normalize(vec3(-.28,.55,.92))),.0),14.);
+        c*=.6+.52*max(0.,k)+pagi*(.075+.32*max(0.,k));
+        vec3 pantul=mix(normalize(vec3(-.28,.55,.92)),normalize(cahaya+vec3(0.,0.,1.)),pagi);
+        c+=mix(vec3(.11),vec3(.52,.39,.19),pagi)*pow(max(dot(n,pantul),.0),14.+20.*pagi);
+        c+=pagi*vec3(.005,.09,.092)*max(0.,-n.y);
         c*=1.-.24*pasir*(1.-smoothstep(-.4,.14,n.y));
         c*=mix(.39,1.,smoothstep(.02,.32,n.z));
         float a=sin(dunia.x*9.+waktu)+sin(dunia.z*11.+dunia.y*8.-waktu);
-        c=mix(c,c*vec3(.64,.94,1.)+vec3(.01,.045,.056)+.058*pow(max(a*.5,0.),5.),air);
+        c=mix(c,c*vec3(.64,.94,1.)+vec3(.01,.045,.056)+.115*pow(max(a*.5,0.),5.),air);
         // Sirip yang mengayuh di bawah air tetap terbaca di sela ombak.
         c+=pantulan*(.2+.8*max(n.y,0.));
         c*=mix(vec3(1.),vec3(1.1,.64,.54),senja);
-        float basah=(1.-pasir)*(1.-air)*(1.-smoothstep(-.39,.04,dunia.y+.032*a));
+        float batas=dunia.y+.032*a;
+        if(pagi>0.){
+          float jarak=dunia.y-permukaanPagi(dunia.xz,jamLaut,gelombang,udara,usap(dunia.xz));
+          batas=mix(batas,jarak,pagi);
+          c+=vec3(.45,.65,.58)*(1.-smoothstep(.004,.026,abs(jarak)))*pagi*(1.-udara);
+        }
+        float basah=(1.-pasir)*(1.-air)*(1.-smoothstep(mix(-.39,-.15,pagi),.04,batas));
         c=mix(c,vec3(.045,.47,.52),basah*.55);
         // Buih menyentuh sirip lebih dulu, lalu naik di sisi tempurung.
         float garis=dunia.y-.056+.013*a;
         float terendam=masuk*(1.-smoothstep(-.115,.02,garis));
         c=mix(c,vec3(.045,.34,.38),terendam*.81);
         c+=vec3(.36,.49,.42)*masuk*(1.-smoothstep(0.,.021,abs(garis)));
-        gl_FragColor=vec4(c,(1.-basah*.4)*(1.-terendam*.89));
+        gl_FragColor=vec4(c,(1.-basah*(.4+.28*pagi))*(1.-terendam*.89));
         #include <colorspace_fragment>
       }
     `,
   })
 }
-export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
+export function buatPenyu(scene: Scene, t: Tekstur, tahap: number, riak = buatRiak().gelombang) {
   const badan = new Group()
   scene.add(badan)
-  const kulit = corak(t, 'sisik'),
-    atas = corak(t, 'tempurung'),
-    perut = corak(t, 'perut'),
-    tepi = corak(t, 'tepi')
+  const kulit = corak(t, 'sisik', riak),
+    atas = corak(t, 'tempurung', riak),
+    perut = corak(t, 'perut', riak),
+    tepi = corak(t, 'tepi', riak)
   const bulat = new SphereGeometry(1, 36, 22)
   const hitam = new MeshBasicMaterial({ color: new Color('#142127'), transparent: true })
   const putih = new MeshBasicMaterial({ color: 0xffffff, transparent: true })
@@ -186,9 +217,17 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
     kaki.rotation.y = arah * 0.63
     return { arah, sendi, kaki, mata }
   })
+  const jejak = new Points(
+    new BufferGeometry(),
+    new PointsMaterial({ color: 0xbafaff, size: 0.036, transparent: true, depthWrite: false }),
+  )
+  const butir = new Float32BufferAttribute(new Float32Array(24 * 3), 3)
+  jejak.geometry.setAttribute('position', butir)
+  jejak.frustumCulled = false
+  badan.add(jejak)
+  const ujung = new Vector3()
   const diPasir = new Vector3()
-  const sinar = new Vector3(),
-    tujuan = new Vector3()
+  const tujuan = new Vector3()
   const ukuran: JejakPenyu = { posisi: badan.position, r: 1, arah: 0, basah: 0 }
   const gelap = new Color(0)
   return (
@@ -198,6 +237,8 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
       waktu: saat,
       s,
       terbang,
+      udara,
+      matahari,
       selam,
       renang: lintasan,
       karang,
@@ -210,36 +251,34 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
       senja,
     }: Bingkai,
     pantulan = gelap,
+    tinggiLayar = 900,
   ) => {
     const t = saat * TR.kayuh
     const lintasanDarat = lintasanPasir(aspek, tahap)
     const pulang = jalurPulang(lintasanDarat, aspek, menujuAir, senja, t)
     ukuran.basah = pulang.basah
     const darat = langkah(muncul, 0.63, 0.98) * (1 - pulang.basah)
-    const fase = t * 2.18 + s * 3.8 + senja * 11
+    const air = langkah(selam, 0.65, 1) * (1 - dangkal)
+    const fase = t * 2.18 + (s * 3.8 + senja * 11) * (1 - air) + air * 0.52 * Math.sin(t * 2.18)
+    const amplitudo = MathUtils.lerp(1, TR.amplitudo, air)
     const majuPasir = langkahPantai(jalan)
     const merayap = (majuPasir * lintasanDarat.ketukan + menujuAir * KETUKAN_BELOK) * Math.PI
     const keAir = langkah(selam, 0.26, 0.68)
     const renang = langkah(selam, 0.56, 1)
-    const diAtol = langkah(terbang, 0.16, 0.87)
-    const gerak = langkah(s, 0, 1.8)
-    const x = MathUtils.lerp(aspek < 0.9 ? 0.55 : 0.637, 0.48, gerak)
-    const y = 0.7 - 0.145 * gerak
-    sinar
-      .set((x - 0.5) * aspek * tinggiPandang(1), (0.5 - y) * tinggiPandang(1), -1)
-      .applyQuaternion(cam.quaternion)
-    // Saat kamera naik, titik pandang bergerak dari penyu ke tengah laguna.
-    const jarak = cam.position.y / Math.max(0.18, -sinar.y)
-    badan.position.copy(cam.position).addScaledVector(sinar, jarak)
-    tujuan.set(0.32 + Math.sin(s * 2.1) * 0.48, 0, 0.91 + 0.5 * Math.sin(s * 1.4))
-    badan.position.lerp(tujuan, diAtol)
+    const awal = langkah(s, 0, ALUR.terbang)
+    const gerak = langkah(s, 0, ALUR.atol)
+    const xAwal = Math.min(2.8, aspek * (aspek < 0.95 ? 0.55 : 1.34))
+    const x = MathUtils.lerp(xAwal, xAwal * 0.36, awal) * (1 - terbang)
+    const z = 2.75 - 1.25 * awal - terbang - 0.38 * selam
+    const apung = 0.56 * TR.gelombang * tinggiAir(x, z, saat) * (1 - udara)
+    badan.position.set(x + 0.055 * Math.cos(t * 0.82), 0.016 + apung, z)
     const maju = 9 + renang * 3
     const lebar = tinggiPandang(maju) * aspek
     const lintas = aspek < 0.95 ? 0.1 : Math.min(0.12, aspek * 0.055)
     tujuan
       .set(
-        (-0.005 - renang * (aspek < 0.95 ? 0.28 : 0.25) + lintas * lintasan) * lebar,
-        (-0.02 - renang * (aspek < 0.95 ? 0.255 : 0.22) + 0.018 * Math.sin(lintasan * 5)) *
+        (-0.005 - renang * (aspek < 0.95 ? 0.28 : 0.085) + lintas * lintasan) * lebar,
+        (-0.02 - renang * (aspek < 0.95 ? 0.205 : 0.135) + 0.018 * Math.sin(lintasan * 5)) *
           tinggiPandang(maju),
         -maju,
       )
@@ -247,11 +286,13 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
       .add(cam.position)
     tujuan.y = Math.min(-0.12, tujuan.y)
     badan.position.lerp(tujuan, keAir)
-    badan.position.y += (1 - keAir) * 0.06 + 0.055 * Math.sin(t * 1.6 + s * 4)
-    badan.position.x += 0.088 * Math.cos(t * 0.82)
-    const r = MathUtils.lerp(0.92, 1.58, diAtol)
+    badan.position.y += keAir * 0.055 * Math.sin(t * 1.6 + s * 4)
+    badan.position.x += keAir * 0.088 * Math.cos(t * 0.82)
+    // Pertahankan siluet minimal 12 piksel pada titik tertinggi.
+    const kecil = Math.max(0.32, (12 * tinggiPandang(cam.position.y)) / (2.7 * tinggiLayar))
+    const r = MathUtils.lerp(Math.min(0.92, aspek * 1.25), kecil, langkah(terbang, 0.08, 1))
     const dekati = Math.min(0.93, lebar * 0.098)
-    ukuran.r = MathUtils.lerp(Math.min(r, Math.max(0.42, jarak * aspek * 0.123)), dekati, keAir)
+    ukuran.r = MathUtils.lerp(r, dekati, keAir)
     const potret = aspek < 0.95
     if (karang > 0) {
       // Ketinggian dalam bingkai menyambung ke bidang pasir dan kemudian permukaan laut.
@@ -287,8 +328,12 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
         0.004 * Math.sin(merayap * 2) * darat
       badan.position.lerp(tujuan, karang)
     }
+    badan.position.x += air * 0.115 * Math.sin(fase - 0.65) * amplitudo
+    badan.position.y += air * 0.06 * Math.sin(fase - 0.4) * amplitudo
+    jejak.visible = air > 0
+    jejak.material.opacity = 0.68 * air * Math.max(0, Math.sin(fase - 0.2)) * amplitudo
     badan.scale.setScalar(ukuran.r)
-    const arah = MathUtils.lerp(3.42, 2, gerak) - 1.87 * langkah(s, 2.2, 4.45)
+    const arah = MathUtils.lerp(3.13, 2, gerak) - 1.87 * langkah(s, ALUR.atol, ALUR.laut - 0.1)
     badan.rotation.set(
       (0.08 * Math.sin(fase * 0.5) + renang * 0.22) * (1 - darat) +
         0.035 * Math.sin(merayap) * darat,
@@ -316,16 +361,50 @@ export function buatPenyu(scene: Scene, t: Tekstur, tahap: number) {
       sendi.position.y = -0.07 - 0.055 * darat
       sendi.rotation.x =
         arah *
-        MathUtils.lerp(0.58 * Math.sin(fase + arah * 0.13) + 0.04, 0.05 - 0.115 * angkat, darat)
+        MathUtils.lerp(
+          (0.58 + 0.08 * air) * amplitudo * Math.sin(fase + arah * 0.13) + 0.04,
+          0.05 - 0.115 * angkat,
+          darat,
+        )
       sendi.rotation.y =
         arah *
-        MathUtils.lerp(0.36 * Math.cos(fase) - 0.11, -0.27 + 0.45 * arah * Math.cos(merayap), darat)
+        MathUtils.lerp(
+          0.36 * amplitudo * Math.cos(fase) - 0.11,
+          -0.27 + 0.45 * arah * Math.cos(merayap),
+          darat,
+        )
+      if (jejak.visible) {
+        ujung
+          .set(
+            SIRIP.offset - SIRIP.lebar * (SIRIP.tekuk + SIRIP.miring),
+            -0.13,
+            arah * (SIRIP.pusat + SIRIP.panjang),
+          )
+          .applyQuaternion(sendi.quaternion)
+          .add(sendi.position)
+        for (let i = 0; i < 12; i++) {
+          const umur = (i / 12 + t * 0.88) % 1
+          butir.setXYZ(
+            i + (arah === 1 ? 12 : 0),
+            ujung.x - umur * 0.82,
+            ujung.y + umur * (0.18 + 0.23 * Math.sin(i * 3)),
+            ujung.z + arah * umur * 0.35 * Math.cos(i * 7),
+          )
+        }
+        butir.needsUpdate = true
+      }
       kaki.position.y = -0.08 - (0.13 - 0.045 * angkat) * darat
       kaki.rotation.y = arah * (0.63 + 0.24 * tekanan * darat)
       kaki.rotation.x = arah * (0.14 + 0.16 * Math.sin(fase - 0.7) * (1 - darat))
       mata.scale.y = 1 - 0.92 * Math.pow(Math.max(0, Math.cos(t * 1.13)), 170)
     }
     for (const m of [kulit, atas, tepi, perut]) {
+      m.uniforms.jamLaut.value = saat
+      m.uniforms.pagi.value = 1 - keAir
+      m.uniforms.matahari.value.copy(matahari)
+      m.uniforms.udara.value = udara
+      m.uniforms.gelombang.value = TR.gelombang
+      m.uniforms.kuatRiak.value = IDLE.riak.kuat
       m.uniforms.waktu.value = t
       m.uniforms.air.value = keAir * (1 - langkah(muncul, 0.47, 0.75))
       m.uniforms.pasir.value = darat

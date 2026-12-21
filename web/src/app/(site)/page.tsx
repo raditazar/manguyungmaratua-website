@@ -73,6 +73,7 @@ export default async function Beranda() {
       <Navbar proposalUrl={null} />
       <main id="isi">
         <Landing
+          mitra={mitra.tingkat.flatMap((t) => t.mitra)}
           teks={teks}
           kampung={kampung}
           program={program}
@@ -80,12 +81,7 @@ export default async function Beranda() {
           pengaturan={pengaturan}
         />
       </main>
-      <Footer
-        menyatu
-        mitra={mitra.tingkat.flatMap((t) => t.mitra).slice(0, 6)}
-        labelStatus={pengaturan.labelStatus}
-        sosial={sosial}
-      />
+      <Footer menyatu labelStatus={pengaturan.labelStatus} sosial={sosial} />
     </>
   )
 }

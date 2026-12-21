@@ -25,7 +25,7 @@ const JEDA_LAMPU = 0.17
 const LAMA_LAMPU = 0.32
 export const nyalaLampu = (urutan: number, i: number) =>
   MathUtils.smoothstep(urutan, i * JEDA_LAMPU, i * JEDA_LAMPU + LAMA_LAMPU)
-const gelombang = ombak
+export const gelombang = ombak
   .map(([a, kx, kz, f]) => `${a}*sin(dot(p,vec2(${kx},${kz})) + ${f}*waktu)`)
   .join('+')
 

@@ -275,3 +275,21 @@
     margin-left: 0;
   }
 }
+
+@media (min-width: 64rem) and (min-height: 561px) {
+  .panggung:is([data-bab='2'], [data-bab='3'], [data-bab='4']) .namaBab {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    background: var(--brand-navy-950);
+    padding-inline: 0.65rem;
+    border-radius: 0.4rem;
+    height: 2rem;
+    top: 6px;
+  }
+  .panggung:is([data-bab='2'], [data-bab='3'], [data-bab='4'])
+    button:is(:hover, :focus-visible)
+    .namaBab {
+    opacity: 1;
+  }
+}

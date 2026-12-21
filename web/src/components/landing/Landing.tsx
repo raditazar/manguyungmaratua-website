@@ -18,6 +18,7 @@ import {
   URUTAN_MASALAH,
   type HalamanMaratua,
   type HalamanTim,
+  type Mitra,
   type KunciKampung,
   type Pengaturan,
   type ProgramRingkas,
@@ -31,6 +32,7 @@ export interface DataLanding {
   teks: TeksLanding
   kampung: HalamanMaratua['kampung']
   program: ProgramRingkas[]
+  mitra: Mitra[]
   tim: HalamanTim
   pengaturan: Pengaturan
 }
@@ -72,7 +74,7 @@ async function AlasanProgram({ slug }: { slug: string }) {
   return <p>{alasan}</p>
 }
 
-export function Landing({ teks, kampung, program, tim, pengaturan }: DataLanding) {
+export function Landing({ teks, kampung, program, tim, mitra, pengaturan }: DataLanding) {
   const { tanggalPenerjunan, tanggalPenarikan, proposalUrl } = pengaturan
   const tanggalTerjun = formatTanggal(tanggalPenerjunan)
   const tanggalTarik = formatTanggal(tanggalPenarikan)
@@ -163,14 +165,17 @@ export function Landing({ teks, kampung, program, tim, pengaturan }: DataLanding
                 ))}
               />
               <div className={`wadah ${styles.rakPanel}`}>
+                <div className={styles.pengantarAtol}>
+                  <h2 id="bab-2" className={styles.judulPanel}>
+                    {teks.bab2.judul}
+                  </h2>
+                  <p>{teks.bab2.isi}</p>
+                  <Link href="/maratua" className={styles.tautanPanel}>
+                    Kenali Maratua lebih jauh
+                  </Link>
+                </div>
                 <div className={styles.panel} id="panel-maratua" data-panel data-lenis-prevent>
                   <div aria-live="polite">
-                    <div className={styles.isiPanel} data-isi="atol">
-                      <h2 id="bab-2" className={styles.judulPanel}>
-                        {teks.bab2.judul}
-                      </h2>
-                      <p>{teks.bab2.isi}</p>
-                    </div>
                     {KUNCI_KAMPUNG.map((k) => (
                       <div key={k} className={styles.isiPanel} data-isi={k} hidden>
                         {isiKampung(k)}
@@ -188,9 +193,6 @@ export function Landing({ teks, kampung, program, tim, pengaturan }: DataLanding
                       </li>
                     ))}
                   </ul>
-                  <Link href="/maratua" className={styles.tautanPanel}>
-                    Kenali Maratua lebih jauh
-                  </Link>
                 </div>
               </div>
             </div>
@@ -459,10 +461,28 @@ export function Landing({ teks, kampung, program, tim, pengaturan }: DataLanding
                   <Tombol href="/mitra">Jadi mitra</Tombol>
                 )}
               </div>
+              <LogoMitra mitra={mitra} />
             </div>
           </section>
         </Panggung>
       </div>
     </>
+  )
+}
+
+export function LogoMitra({ mitra }: { mitra: Mitra[] }) {
+  return (
+    mitra.length > 0 && (
+      <div className={styles.mitra} data-mitra>
+        <div className={styles.logoMitra}>
+          {mitra.slice(0, 6).map((m) => (
+            <a key={m.nama} href={m.tautan || '/mitra'} aria-label={m.nama}>
+              <FotoGambar gambar={m.logo} sizes="110px" />
+            </a>
+          ))}
+        </div>
+        <Link href="/mitra">Semua mitra dan sponsor</Link>
+      </div>
+    )
   )
 }

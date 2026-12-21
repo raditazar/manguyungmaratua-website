@@ -1,5 +1,6 @@
 import { Plane, Raycaster, Vector2, Vector3, Vector4, type PerspectiveCamera } from 'three'
 import { IDLE } from '../config'
+import { gelombang } from './airDermaga'
 
 /** Proyeksikan kursor ke laut. Setiap gelombang menetap di XZ saat kamera bergerak. */
 export function buatRiak() {
@@ -50,5 +51,8 @@ export const gelombangGLSL = /* glsl */ `
       hasil+=amplitudo*vec3(d/max(s,.001)*cos(fase),sin(fase));
     }
     return hasil;
+  }
+  float permukaanPagi(vec2 p,float waktu,float gelombang,float udara,vec3 gerak){
+    return (1.-udara)*(.56*gelombang*(${gelombang})+2.*gerak.z);
   }
 `

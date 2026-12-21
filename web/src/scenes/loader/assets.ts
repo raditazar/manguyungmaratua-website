@@ -14,7 +14,7 @@ export function buatPemuat(lebar: 960 | 1920, anisotropi: number) {
     if (!janji) {
       const folder = nama.split('-')[0]
       janji = pemuat.loadAsync(`/landing/${folder}/${lebar}/${nama}.webp`).then((t) => {
-        t.colorSpace = SRGBColorSpace
+        if (nama !== 'bab2-relief') t.colorSpace = SRGBColorSpace
         t.anisotropy = anisotropi
         return t
       })

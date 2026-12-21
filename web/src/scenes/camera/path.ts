@@ -17,19 +17,20 @@ export function susurPantai(aspek: number, senja: number) {
 /** Sumbu Y = ketinggian dari permukaan laut. Titik (0,0,0) berada di air laguna. */
 export function buatJalur(aspek: number) {
   const tegak = aspek < 0.95
-  const tinggi = tegak ? Math.max(54, 23 / aspek) : 42
+  // Satu arah dunia untuk cakram matahari, pantulan air, dan cahaya pada tempurung.
+  const matahari = new Vector3(
+    (tegak ? -0.38 : -0.33) * aspek * tinggiPandang(1),
+    0.232,
+    -1,
+  ).normalize()
+  const tinggi = tegak ? Math.max(74, 25.5 / aspek) : 42
   // Sisakan tempat untuk kartu kampung di kiri pin dan panel atol di kanan.
   const teluk = (PIN_KAMPUNG.telukHarapan[0] / 100 - 0.5) * PETA.lebar
   const sisi = teluk + tinggiPandang(tinggi) * aspek * (tegak ? 0.21 : 0.18)
-  const depan = tegak ? 9 : 0.5
-  const naik = new CatmullRomCurve3([
-    titik(0, 3, 11),
-    titik(-0.35, 5.5, 12),
-    titik(-0.6, 12, 15),
-    titik(sisi * 0.24, 23, 14),
-    titik(sisi * 0.72, tinggi * 0.87, 7 + depan * 0.6),
-    titik(sisi, tinggi, depan),
-  ])
+  const depan = tegak ? tinggiPandang(tinggi) * 0.14 : 0.5
+  // Busur dimulai tepat di atas lintasan renang dan berakhir tegak lurus di atas atol.
+  const jarakAwal = Math.hypot(3, 11 - 1.5)
+  const sudutAwal = MathUtils.radToDeg(Math.atan2(3, 11 - 1.5))
   const turun = new CatmullRomCurve3([
     titik(sisi, tinggi, depan),
     titik(sisi * 0.48, tinggi * 0.72, depan * 0.55),
@@ -63,11 +64,21 @@ export function buatJalur(aspek: number) {
         p.set(0, 2.5 + 0.5 * u, 13 - 2 * u)
         pitch = -3.1 - 3.9 * u
       } else if (s < ALUR.atol) {
-        naik.getPoint(terbang, p)
-        pitch = -7 - 83 * terbang
-        bank = TR.bank * Math.sin(terbang * Math.PI * 1.5) * Math.sin(terbang * Math.PI)
+        const u = terbang
+        const jarak = MathUtils.lerp(jarakAwal, tinggi, u * MathUtils.lerp(TR.angkat, 1, u))
+        const miring = 7 + 83 * u + TR.tunduk * Math.sin(Math.PI * u)
+        const sudut = rad(miring + (sudutAwal - 7) * (1 - u) ** 2)
+        const geser = langkah(u, 0.3, 1)
+        p.set(
+          sisi * geser,
+          jarak * Math.sin(sudut),
+          MathUtils.lerp(1.5, depan, geser) + jarak * Math.cos(sudut),
+        )
+        pitch = -miring
       } else if (s < ALUR.laut) {
-        turun.getPoint(selam, p)
+        turun
+          .getPoint(selam, p)
+          .multiplyScalar(1 - 0.05 * langkah(s, ALUR.atol, ALUR.selam) * (1 - selam))
         pitch = -90 + 90 * langkah(selam, 0.54, 1)
         bank = -TR.bank * 0.65 * Math.sin(selam * Math.PI) ** 2
       } else if (s < ALUR.naik) {
@@ -95,7 +106,9 @@ export function buatJalur(aspek: number) {
       return {
         p,
         r,
+        matahari,
         terbang,
+        udara: langkah(terbang, 0, 0.74),
         selam,
         renang,
         pitch,
