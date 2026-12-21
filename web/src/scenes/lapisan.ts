@@ -30,6 +30,30 @@ export function lukisan(t: Texture, urutan: number) {
   return obj
 }
 
+export function biasTerumbu(obj: ReturnType<typeof panorama>) {
+  const waktu = { value: 0 },
+    cahaya = { value: 1 }
+  obj.material.onBeforeCompile = (shader) => {
+    shader.uniforms.jamAir = waktu
+    shader.uniforms.sinarAir = cahaya
+    shader.fragmentShader =
+      'uniform float jamAir,sinarAir;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+#include <map_fragment>
+vec2 p=vMapUv*vec2(74.,28.);
+float caustic=sin(p.x+sin(p.y+jamAir)+jamAir*.73)+sin(p.y*1.6+sin(p.x-jamAir*.6));
+diffuseColor.rgb*=.95+.34*sinarAir*pow(max(0.,caustic*.5),4.);
+`,
+      )
+  }
+  return (t: number, daya: number) => {
+    waktu.value = t
+    cahaya.value = daya
+  }
+}
+
 /** Tepi transparan mengikuti UV, termasuk ketika bidang sedang miring atau melintasi lensa. */
 export function panorama(t: Texture, urutan: number, tepi: number, dasar = tepi) {
   const bentuk = new PlaneGeometry(1, 1, 30, 22)
