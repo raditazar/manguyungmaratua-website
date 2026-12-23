@@ -98,6 +98,20 @@ test('data lengkap memenuhi semua butir sesuai urutan dasbor', async () => {
   ])
 })
 
+test('anggota wajib di empat klaster selain multidisipliner', async () => {
+  const klaster = { ...tim.klaster, multidisipliner: [] }
+  getTim.mockResolvedValue({ ...tim, klaster })
+  const lengkap = await getKesiapanRilis(kini)
+  expect(lengkap.butir[4]).toMatchObject({ kunci: 'anggotaKlaster', siap: true, catatan: null })
+
+  getTim.mockResolvedValue({ ...tim, klaster: { ...klaster, soshum: [] } })
+  const kurang = await getKesiapanRilis(kini)
+  expect(kurang.butir[4]).toMatchObject({
+    siap: false,
+    catatan: 'Belum ada anggota di klaster soshum.',
+  })
+})
+
 test('data contoh dan prodi sementara menghambat rilis', async () => {
   getTim.mockResolvedValue({
     ...tim,
