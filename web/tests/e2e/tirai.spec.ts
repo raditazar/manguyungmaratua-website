@@ -26,6 +26,8 @@ test('Escape langsung membuka tirai', async ({ page }) => {
   await page.goto('/?mode=3d', { waitUntil: 'domcontentloaded' })
   const tirai = page.locator('[data-tirai]')
   await expect(tirai).toBeVisible()
+  // Escape baru ditangani setelah hidrasi.
+  await expect(page.getByRole('button', { name: 'Jeda gerak' })).toBeAttached()
   await expect(tirai).not.toHaveAttribute('data-buka')
   await page.keyboard.press('Escape')
   await expect(tirai).toHaveAttribute('data-buka', { timeout: 500 })
