@@ -1,6 +1,46 @@
+/* Pembuka: judul dan tombol di kiri, teks pengantar di kanan. HP: bertumpuk, tombol terakhir. */
+.pembuka {
+  display: grid;
+  grid-template-areas:
+    'judul'
+    'isi'
+    'tombol';
+  gap: var(--space-5);
+  margin-bottom: var(--space-12);
+}
+
+.pembuka > :first-child {
+  grid-area: judul;
+}
+
+.isi {
+  grid-area: isi;
+  max-width: 26rem;
+  color: var(--text-muted);
+}
+
+.tombol {
+  grid-area: tombol;
+  justify-self: start;
+}
+
+@media (min-width: 64rem) {
+  .pembuka {
+    grid-template-areas:
+      'judul isi'
+      'tombol isi';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: var(--space-6) var(--space-16);
+  }
+
+  .isi {
+    align-self: end;
+  }
+}
+
 /*
  * Pola tujuh foto dari pen.dev (Bento Gallery). HP: 2 kolom, foto pertama selebar layar.
- * Desktop: 4 kolom, baris 220px; urutan 2x2, 1x1, 1x2, 1x1, lalu 1x1, 2x1, 1x1.
+ * Desktop: 4 kolom, baris 160 sampai 260px mengikuti lebar layar; urutan 2x2, 1x1, 1x2, 1x1, lalu 1x1, 2x1, 1x1.
  */
 .bento {
   display: grid;
@@ -41,44 +81,102 @@
   border: 0;
   border-radius: 20px;
   background: var(--sand-100);
+  container-type: inline-size;
 }
 
 .foto {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.keterangan {
+/*
+ * Keterangan muncul saat hover atau fokus di atas redup rata (bukan gradasi). 48% cukup untuk
+ * judul besar (3:1) di atas foto putih; teks kecil kedua butuh 60% supaya lolos 4,5:1.
+ * --geser (jarak teks naik saat muncul) dibatasi padding bawah dikurangi 0,3rem untuk kaki huruf
+ * judul (0,1em, maks 4,2px), jadi saat diam teks tidak menembus bawah tile.
+ */
+.teks {
+  --tepi: clamp(0.875rem, 6cqi, 1.75rem);
+  --geser: min(var(--space-3), var(--tepi) - 0.3rem);
   position: absolute;
-  inset: auto 0 0;
-  padding: var(--space-10) var(--space-4) var(--space-4);
-  /* Gradasi sudah 85% di baris teks, supaya keterangan putih tetap AA di atas foto yang terang. */
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--brand-navy-950) 85%, transparent) var(--space-10)
-  );
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--tepi);
+  background: color-mix(in srgb, var(--brand-navy-950) 48%, transparent);
   color: var(--white);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
   text-align: left;
   opacity: 0;
-  translate: 0 var(--space-2);
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    translate var(--dur-base) var(--ease-out);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.tile[data-rinci] .teks {
+  background: color-mix(in srgb, var(--brand-navy-950) 60%, transparent);
+}
+
+/* Judul didahulukan: tidak ikut menyusut, paling banyak 3 baris, kata panjang dipatah. Teks utuh ada di penampil. */
+.keterangan {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  /* overflow memotong di tepi padding; 0,1em menjaga kaki huruf (g, y) pada line-height 1,05. */
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  font-family: var(--font-judul-face), var(--font-body);
+  font-size: clamp(1.5rem, 9cqi, 2.625rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  translate: 0 var(--geser);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+/* Teks kedua mengalah: maksimal 2 baris, dan menyusut lebih dulu bila tile pendek (overflow membuat min-height-nya 0). */
+.rinci {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 32ch;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  translate: 0 var(--geser);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+/* Tile sempit (HP 2 kolom, tablet 4 kolom): judul 16–20px dan padding 10px supaya kata seperti "Menyeberang" muat. */
+@container (width < 230px) {
+  .teks {
+    --tepi: 0.625rem;
+  }
+
+  .keterangan {
+    font-size: clamp(1rem, 11.5cqi, 1.25rem);
+  }
 }
 
 .tile:hover .foto,
 .tile:focus-visible .foto {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
-.tile:hover .keterangan,
-.tile:focus-visible .keterangan {
+.tile:hover .teks,
+.tile:focus-visible .teks {
   opacity: 1;
+}
+
+.tile:hover :is(.keterangan, .rinci),
+.tile:focus-visible :is(.keterangan, .rinci) {
   translate: 0 0;
 }
 
@@ -86,19 +184,16 @@
   transform: translateY(1px);
 }
 
-/* Layar sentuh tanpa hover: keterangan selalu terlihat. */
-@media (hover: none) {
-  .keterangan {
-    opacity: 1;
-    translate: 0 0;
-  }
+/* Foto yang sedang terbuka "pindah" ke tengah layar, jadi tempat asalnya kosong. */
+.tile[data-terbuka] :is(.foto, .teks) {
+  visibility: hidden;
 }
 
 @media (min-width: 48rem) {
   .bento {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: none;
-    grid-auto-rows: clamp(160px, 18vw, 220px);
+    grid-auto-rows: clamp(160px, 15.5vw, 260px);
     gap: 12px;
   }
 

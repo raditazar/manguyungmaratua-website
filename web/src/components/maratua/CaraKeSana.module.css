@@ -1,69 +1,232 @@
-.pilihan {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-self: flex-start;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: var(--radius-md);
+/* Satu panel pasir: tab rute di tengah atas, peta di kiri, langkah di kanan. HP: bertumpuk. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+  padding: clamp(1.25rem, 0.2rem + 3.6vw, 3.5rem);
+  border-radius: 32px;
   background: var(--sand-100);
+}
+
+.pilihan {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .tab {
   min-height: 44px;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--brand-navy-900);
   font-family: var(--font-body);
   font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .tab:hover {
-  background: rgb(255 255 255 / 0.55);
+  background: var(--sand-100);
 }
 
 .tab[aria-selected='true'] {
-  background: var(--white);
+  background: var(--brand-navy-900);
+  color: var(--white);
   font-weight: var(--weight-semibold);
-  box-shadow: var(--shadow-sm);
 }
 
-.panel:focus-visible {
+.isiPanel {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.kolomPeta {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.kolomLangkah:focus-visible {
   outline-offset: var(--space-2);
+  border-radius: var(--radius-lg);
 }
 
 .langkah {
+  display: grid;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.langkah li {
-  display: flex;
-  gap: var(--space-5);
-  padding-block: 1.125rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+/* Langkah statis: foto, judul dan penjelasan, nomor. Langkah pertama ditonjolkan sebagai titik mulai. */
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 144px;
+  padding: var(--space-2) var(--space-6) var(--space-2) var(--space-2);
+  border-radius: 72px;
+  background: rgb(255 255 255 / 0.6);
 }
 
-.nomor {
-  flex: none;
-  min-width: 1.75rem;
-  color: var(--brand-teal-800);
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.2;
+.item:first-child {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Foto setinggi kartu, jadi jarak atas dan bawahnya selalu sama. */
+.thumb {
+  position: relative;
+  align-self: stretch;
+  width: 128px;
+  overflow: hidden;
+  border-radius: 64px;
+  background: var(--sand-300);
+}
+
+.item:first-child .thumb {
+  width: clamp(11rem, 13vw, 15rem);
+}
+
+.gambar {
+  object-fit: cover;
+}
+
+.tengah {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
 .judul {
-  margin-bottom: var(--space-1);
   color: var(--brand-navy-900);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  line-height: 1.4;
+  font-size: clamp(1.125rem, 0.75rem + 0.5vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.isi {
+  color: var(--text-muted);
+  font-size: clamp(0.9375rem, 0.7rem + 0.3vw, 1.0625rem);
+  line-height: var(--leading-normal);
+}
+
+/* Nomor besar tapi tipis, seperti penanda langkah. */
+.nomor {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--brand-navy-900);
+  font-family: var(--font-judul-face), var(--font-body);
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.item:first-child .nomor {
+  width: 88px;
+  height: 88px;
+  /* Titik tengahnya segaris dengan nomor lain walau lingkarannya lebih besar. */
+  margin-right: -12px;
+  font-size: 2.5rem;
+  border-color: var(--brand-navy-900);
+  background: var(--brand-navy-900);
+  color: var(--white);
+}
+
+/*
+ * HP: foto, judul, dan nomor sebaris; penjelasan turun ke baris sendiri selebar kartu.
+ * .tengah dilebur (display: contents) supaya judul dan penjelasan menjadi sel grid langsung.
+ */
+@media (max-width: 37.49rem) {
+  .tab {
+    padding: 0 var(--space-3);
+    font-size: 0.8125rem;
+  }
+
+  .item {
+    grid-template-areas:
+      'thumb judul nomor'
+      'isi isi isi';
+    gap: var(--space-2) var(--space-3);
+    min-height: 0;
+    padding: var(--space-2);
+    border-radius: 36px;
+  }
+
+  .tengah {
+    display: contents;
+  }
+
+  .thumb {
+    grid-area: thumb;
+    width: 56px;
+    height: 56px;
+  }
+
+  .item:first-child .thumb {
+    width: 88px;
+  }
+
+  .judul {
+    grid-area: judul;
+    font-size: var(--text-base);
+  }
+
+  .nomor {
+    grid-area: nomor;
+    width: 44px;
+    height: 44px;
+    font-size: 1.125rem;
+  }
+
+  .item:first-child .nomor {
+    width: 56px;
+    height: 56px;
+    margin-right: 0;
+    font-size: 1.5rem;
+  }
+
+  .isi {
+    grid-area: isi;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+}
+
+@media (min-width: 64rem) {
+  .isiPanel {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-10);
+    align-items: stretch;
+  }
+
+  /* Semua langkah sama tinggi dan peta mengikuti tinggi daftar. */
+  .langkah {
+    grid-auto-rows: 1fr;
+    height: 100%;
+  }
+}
+
+@media (min-width: 80rem) {
+  .isiPanel {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
 }

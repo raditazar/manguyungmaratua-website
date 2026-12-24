@@ -18,7 +18,7 @@ export function sedangAktif(pathname: string, href: string) {
 }
 
 // Halaman berhero foto penuh: navbar berteks putih di atas foto sampai hero lewat.
-const POLA_HERO = [/^\/program\/[^/]+$/]
+const POLA_HERO = [/^\/program\/[^/]+$/, /^\/maratua$/]
 
 export function punyaHero(pathname: string) {
   return POLA_HERO.some((p) => p.test(pathname))

@@ -42,6 +42,9 @@ const foto = [
   'penyu',
   'pesisir-pulau',
   'senja-laut',
+  'gua-kayak-tegak',
+  'pantai-teduh',
+  'kampung-panggung',
 ]
 const galeri = [
   ['dermaga-kampung', 'Dermaga kampung'],
@@ -52,13 +55,20 @@ const galeri = [
   ['laut-speedboat', 'Menyeberang dengan speedboat'],
   ['senja-laut', 'Senja di laut'],
 ]
+// Satu kartu berfoto dan lima kotak. Foto harus gelap di kiri bawah karena teksnya putih.
 const jaga = [
+  {
+    tab: 'masyarakat',
+    judul: 'Pemandu lokal',
+    isi: 'Anak muda kampung dilatih menjadi pemandu wisata Maratua.',
+    slug: 'maratua-guide-battle',
+    foto: 'gua-kayak-tegak',
+  },
   {
     tab: 'alam',
     judul: 'Penyu dan sarangnya',
     isi: 'Program Sahabat Laut Maratua mengajak warga dan anak-anak menjaga telur penyu.',
     slug: 'sahabat-laut-maratua',
-    foto: 'penyu',
   },
   {
     tab: 'alam',
@@ -67,48 +77,22 @@ const jaga = [
     slug: 'bioreeftek',
   },
   {
-    tab: 'alam',
-    judul: 'Garis pantai',
-    isi: 'Peta drone untuk melihat zona abrasi dan vegetasi pantai.',
-    slug: 'jaga-pesisir',
-  },
-  {
     tab: 'masyarakat',
     judul: 'Kesehatan warga',
     isi: 'Pemeriksaan dan edukasi kesehatan bersama kader kampung.',
     slug: 'cekatan',
-    foto: 'dermaga-pantai',
-  },
-  {
-    tab: 'masyarakat',
-    judul: 'Gizi keluarga',
-    isi: 'Edukasi gizi dari bahan pangan laut di sekitar kampung.',
-    slug: 'gizi-bahari',
-  },
-  {
-    tab: 'masyarakat',
-    judul: 'Pemandu lokal',
-    isi: 'Anak muda kampung dilatih menjadi pemandu wisata Maratua.',
-    slug: 'maratua-guide-battle',
-  },
-  {
-    tab: 'ekonomi',
-    judul: 'Olahan hasil laut',
-    isi: 'Mengolah hasil laut warga menjadi produk yang tahan lama dan siap jual.',
-    slug: 'surya-bahari-maratua',
-    foto: 'kano-laguna',
-  },
-  {
-    tab: 'ekonomi',
-    judul: 'Produk lokal',
-    isi: 'Produk baru dari bahan kampung dan uji pasar bersama UMKM pesisir.',
-    slug: 'ragam-rasa-bahari',
   },
   {
     tab: 'ekonomi',
     judul: 'Kebun kelapa',
     isi: 'Sabut kelapa diolah menjadi media tanam untuk kebun warga.',
     slug: 'cocogrow-maratua',
+  },
+  {
+    tab: 'ekonomi',
+    judul: 'Olahan hasil laut',
+    isi: 'Mengolah hasil laut warga menjadi produk yang tahan lama dan siap jual.',
+    slug: 'surya-bahari-maratua',
   },
 ] as const
 const kosong = {
@@ -273,9 +257,9 @@ async function seed(hapus: boolean) {
       data: {
         ...kosong,
         contoh: true,
-        fotoHero: mediaId['pesisir-pulau'],
+        fotoHero: mediaId['pantai-teduh'],
         kartuHero: { ...bawaanMaratua.kartuHero, foto: mediaId['dermaga-kampung'] },
-        fotoProfil: mediaId.penyu,
+        fotoProfil: mediaId['kampung-panggung'],
         galeri: galeri.map(([nama, keterangan]) => ({ foto: mediaId[nama], keterangan })),
         jaga: jaga.map((k) => ({
           tab: k.tab,

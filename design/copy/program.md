@@ -13,7 +13,7 @@ Dua puluh lebih program, dirancang bersama warga Teluk Harapan dan Payung-Payung
 **Filter lokasi:** Semua kampung · Teluk Harapan · Payung-Payung
 **Filter status:** Semua · Rencana · Persiapan · Berjalan · Selesai
 
-**Ringkasan di atas daftar:** 24 program · 5 klaster · 2 kampung
+**Ringkasan di atas daftar:** 24 program · 4 klaster · 2 kampung
 
 **Kosong (hasil filter tidak ada):** Belum ada program untuk pilihan ini. Coba klaster atau kampung lain.
 

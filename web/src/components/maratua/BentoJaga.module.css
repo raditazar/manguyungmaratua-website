@@ -1,0 +1,153 @@
+.grid,
+.kotak {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid {
+  margin-top: var(--space-8);
+}
+
+.grid article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  font-size: 0.9375rem;
+}
+
+.grid h3 {
+  color: var(--brand-navy-900);
+  font-family: var(--font-judul-face), var(--font-body);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+}
+
+/* Teks langsung di atas foto, tanpa gradasi dan tanpa redup: fotonya harus gelap di kiri bawah. */
+.utama {
+  position: relative;
+  isolation: isolate;
+  justify-content: flex-end;
+  min-height: 30rem;
+  padding: var(--space-6);
+  background: var(--brand-navy-950); /* teks tetap terbaca selama foto dimuat */
+  color: var(--white);
+  text-shadow:
+    0 1px 3px color-mix(in srgb, var(--brand-navy-950) 80%, transparent),
+    0 0 20px color-mix(in srgb, var(--brand-navy-950) 80%, transparent);
+}
+
+.grid .utama {
+  gap: var(--space-2);
+}
+
+.utama > div {
+  max-width: 20rem;
+}
+
+.grid .utama h3 {
+  color: var(--white);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 85%;
+}
+
+/* Judul di atas dan penjelasan di bawah, jadi kotak tinggi tidak menyisakan ruang kosong di satu sisi. */
+.kotak article {
+  justify-content: space-between;
+  padding: var(--space-6);
+  background: var(--white);
+  color: var(--text-muted);
+}
+
+.kotak article:nth-child(4n + 2),
+.kotak article:nth-child(4n + 3) {
+  background: var(--sand-100);
+}
+
+.program {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: calc(-1 * var(--space-3));
+  color: var(--brand-teal-800);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.utama .program {
+  color: inherit;
+}
+
+.program:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .kotak {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kotak article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid,
+  .kotak {
+    gap: var(--space-6);
+  }
+
+  .grid:has(.utama):has(.kotak) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .utama {
+    padding: var(--space-8);
+  }
+}
+
+/* Tepat lima kotak: susunan kincir. Lebar di atas dan bawah, tinggi di kiri dan kanan, satu kecil di tengah. */
+@media (min-width: 80rem) {
+  .kotak:has(> :nth-child(5):last-child) {
+    grid-template-areas:
+      'atas atas kanan'
+      'kiri tengah kanan'
+      'kiri bawah bawah';
+    grid-template-rows: repeat(3, minmax(200px, auto));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kotak:has(> :nth-child(5):last-child) > :nth-child(1) {
+    grid-area: atas;
+  }
+
+  .kotak:has(> :nth-child(5):last-child) > :nth-child(2) {
+    grid-area: kanan;
+  }
+
+  .kotak:has(> :nth-child(5):last-child) > :nth-child(3) {
+    grid-area: kiri;
+  }
+
+  .kotak:has(> :nth-child(5):last-child) > :nth-child(4) {
+    grid-area: tengah;
+  }
+
+  .kotak:has(> :nth-child(5):last-child) > :nth-child(5) {
+    grid-area: bawah;
+  }
+}

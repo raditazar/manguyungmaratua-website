@@ -13,3 +13,11 @@ export const fontBody = Poppins({
   variable: '--font-body-face',
   display: 'swap',
 })
+
+// Judul /maratua: Poppins tipis dan tebal. Hanya dipasang di halaman itu, jadi berkasnya tidak dimuat halaman lain.
+export const fontJudul = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '800'],
+  variable: '--font-judul-face',
+  display: 'swap',
+})

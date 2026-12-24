@@ -16,6 +16,15 @@ Ilustrasi `bab2-02-pulau` digambar mengikuti sketsa OSM di atas, jadi atribusi O
 |---|---|---|---|
 | `bab*-*.png` (lapisan landing) | `[nama alat, diisi Media Kreatif]` | `[paket]` | `[ringkasan syarat publikasi dari alat tersebut]` |
 
+## Foto langkah "Cara ke Maratua"
+
+| Aset | Sumber | Lisensi | Kewajiban |
+|---|---|---|---|
+| `web/src/components/maratua/foto/bandara.jpg` | [Kalimarau Airport Apron View](https://commons.wikimedia.org/wiki/File:Kalimarau_Airport_Apron_View.webp), Direktorat Jenderal Perhubungan Udara, dipotong | Domain publik (karya Pemerintah Indonesia, menurut Wikimedia Commons) | Tidak ada |
+| `web/src/components/maratua/foto/dermaga.jpg` | [Dermaga Tanjung Redeb](https://commons.wikimedia.org/wiki/File:Dermaga_Tanjung_Redeb.jpg), Kenhad75 | CC0 | Tidak ada |
+
+Halaman tidak menampilkan kredit foto. Foto pengganti harus domain publik, CC0, atau milik tim; foto CC BY wajib menampilkan kredit.
+
 ## Font
 
 | Font | Sumber | Lisensi |

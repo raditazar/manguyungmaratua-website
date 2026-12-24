@@ -9,6 +9,7 @@ import { ProgramDenganFilter } from '@/components/program/ProgramDenganFilter'
 import { TampilanProgram } from '@/components/program/TampilanProgram'
 import { getPengaturan } from '@/server/pengaturan'
 import { getProgramList } from '@/server/program'
+import { KLASTER_INTI } from '@/types/contract'
 import styles from './program.module.css'
 
 export const metadata: Metadata = {
@@ -20,7 +21,6 @@ export const metadata: Metadata = {
 
 export default async function ProgramPage() {
   const [program, { proposalUrl }] = await Promise.all([getProgramList(), getPengaturan()])
-  const jumlahKlaster = new Set(program.map((p) => p.klaster)).size
   const jumlahKampung = new Set(program.flatMap((p) => p.kampung)).size
   const adaContoh = program.some((p) => p.contoh)
 
@@ -44,7 +44,7 @@ export default async function ProgramPage() {
             </div>
             <div>
               <dt>klaster</dt>
-              <dd>{jumlahKlaster}</dd>
+              <dd>{KLASTER_INTI.length}</dd>
             </div>
             <div>
               <dt>kampung</dt>

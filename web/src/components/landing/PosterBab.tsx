@@ -35,48 +35,53 @@ export function PosterBab({
   bab,
   prioritas = false,
   peta,
+  tanpa = [],
 }: {
   bab: keyof typeof ADEGAN
   prioritas?: boolean
   /** Isi yang menempel pada gambar peta (pin kampung Bab 2). */
   peta?: ReactNode
+  /** Nama lapisan yang tidak ditampilkan, misalnya penyu di latar hero /maratua. */
+  tanpa?: readonly string[]
 }) {
   const { warna, lapisan } = ADEGAN[bab]
 
   return (
     <div className={styles.adegan} style={{ '--warna': warna } as CSSProperties} data-poster>
-      {lapisan.map((l) => {
-        const folder = l.nama.slice(0, 4)
-        const gambar = (
-          // Lapisan statis dari public/ dengan srcset buatan sendiri, jadi next/image tidak diperlukan.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={l.nama}
-            className={l.peta ? styles.gambarPeta : styles.lapisan}
-            style={l.peta ? undefined : gaya(l)}
-            data-tutup={l.tutup || undefined}
-            data-tanpa-hp={l.m === null || undefined}
-            src={src(folder, 960, l.nama)}
-            srcSet={`${src(folder, 960, l.nama)} ${l.ukuran[0]}w, ${src(folder, 1920, l.nama)} ${l.ukuran[2]}w`}
-            sizes={`${l.m ? `${HP} ${lebarTampil(l.m, l)}, ` : ''}${lebarTampil(l.d, l)}`}
-            width={l.ukuran[0]}
-            height={l.ukuran[1]}
-            alt=""
-            decoding="async"
-            loading={prioritas ? 'eager' : 'lazy'}
-            fetchPriority={prioritas && l.tutup ? 'high' : undefined}
-          />
-        )
-        if (!l.peta) return gambar
-        return (
-          <div key={l.nama} className={styles.peta} style={gaya(l)}>
-            <div className={styles.bingkaiPeta}>
-              {gambar}
-              {peta}
+      {lapisan
+        .filter((l) => !tanpa.includes(l.nama))
+        .map((l) => {
+          const folder = l.nama.slice(0, 4)
+          const gambar = (
+            // Lapisan statis dari public/ dengan srcset buatan sendiri, jadi next/image tidak diperlukan.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={l.nama}
+              className={l.peta ? styles.gambarPeta : styles.lapisan}
+              style={l.peta ? undefined : gaya(l)}
+              data-tutup={l.tutup || undefined}
+              data-tanpa-hp={l.m === null || undefined}
+              src={src(folder, 960, l.nama)}
+              srcSet={`${src(folder, 960, l.nama)} ${l.ukuran[0]}w, ${src(folder, 1920, l.nama)} ${l.ukuran[2]}w`}
+              sizes={`${l.m ? `${HP} ${lebarTampil(l.m, l)}, ` : ''}${lebarTampil(l.d, l)}`}
+              width={l.ukuran[0]}
+              height={l.ukuran[1]}
+              alt=""
+              decoding="async"
+              loading={prioritas ? 'eager' : 'lazy'}
+              fetchPriority={prioritas && l.tutup ? 'high' : undefined}
+            />
+          )
+          if (!l.peta) return gambar
+          return (
+            <div key={l.nama} className={styles.peta} style={gaya(l)}>
+              <div className={styles.bingkaiPeta}>
+                {gambar}
+                {peta}
+              </div>
             </div>
-          </div>
-        )
-      })}
+          )
+        })}
     </div>
   )
 }
