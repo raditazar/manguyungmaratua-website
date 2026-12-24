@@ -32,28 +32,11 @@
   display: flex;
 }
 
-.logo {
-  display: grid;
-  width: clamp(10rem, 44vmin, 15rem);
-}
-
-/* Garis dan logo berwarna bertumpuk. Pergantiannya hanya memakai opacity, jadi tetap berjalan walau
-   thread utama sibuk menyiapkan adegan 3D. */
-.logo > * {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: auto;
-  will-change: opacity;
-}
-
-.logo > img {
-  opacity: 0;
-}
-
 /* Bagian awal berjalan sendiri sejak HTML tampil: 30% pertama cepat, lalu merayap supaya garis tidak terlihat
    macet di koneksi lambat. Sisanya mengikuti tekstur yang sudah terunduh. */
-.logo > svg {
+.logo {
   --maju: calc(var(--awal) + (1 - var(--awal)) * var(--asli));
+  width: clamp(10rem, 44vmin, 15rem);
   fill: none;
   stroke-width: 10;
   stroke-dasharray: 1 2;
@@ -79,21 +62,13 @@
   stroke-dashoffset: calc((1 - clamp(0, (var(--maju) - var(--mulai)) / 0.4, 1)) * 1px);
 }
 
-.tirai[data-buka] .logo > * {
-  opacity: 0;
-  transition: opacity 400ms var(--ease-out);
-}
-
-.tirai[data-buka] .logo > img {
-  opacity: 1;
-}
-
-/* Terbuka lewat batas waktu: tuntaskan garis yang belum selesai. Nilainya disetel inline di Tirai.tsx. */
-.tirai[data-buka] .logo > svg {
+/* Terbuka lewat batas waktu: tuntaskan garis sebelum layar memudar. Nilainya disetel inline di Tirai.tsx. */
+.tirai[data-buka] .logo {
   --asli: 1 !important;
+  transition-duration: 250ms;
 }
 
 .tirai[data-buka] {
   opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-in-out) 550ms;
+  transition: opacity var(--dur-slow) var(--ease-in-out) 250ms;
 }

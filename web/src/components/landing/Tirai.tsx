@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { layak3d } from '@/hooks/useModeLanding'
@@ -35,7 +34,7 @@ export function SkripTirai() {
 }
 
 /**
- * Layar pemuat landing 3D: garis logo tergambar mengikuti kemajuan muat, warnanya terisi, lalu layar memudar.
+ * Layar pemuat landing 3D: garis logo tergambar mengikuti kemajuan muat sampai utuh, lalu layar memudar.
  * Tampil sekali per sesi tab. Selama `data-tampil` terpasang di SkripTirai, scroll terkunci (globals.css).
  */
 export function Tirai({
@@ -96,38 +95,31 @@ export function Tirai({
           document.querySelector('[data-tampil]')?.removeAttribute('data-tampil')
       }}
     >
-      <div className={styles.logo}>
-        <svg
-          ref={logo}
-          viewBox="0 0 1401 1400"
-          style={{ '--asli': habis ? 1 : kemajuan } as CSSProperties}
-        >
-          <defs>
-            {GRADIEN.map(({ id, garis: [x1, y1, x2, y2], henti }) => (
-              <linearGradient
-                key={id}
-                id={id}
-                gradientUnits="userSpaceOnUse"
-                {...{ x1, y1, x2, y2 }}
-              >
-                {henti.map(([letak, warna]) => (
-                  <stop key={letak} offset={letak} stopColor={warna} />
-                ))}
-              </linearGradient>
-            ))}
-          </defs>
-          {GARIS.map(({ d, warna, mulai }) => (
-            <path
-              key={d}
-              d={d}
-              stroke={warna}
-              pathLength={1}
-              style={{ '--mulai': mulai } as CSSProperties}
-            />
+      <svg
+        ref={logo}
+        className={styles.logo}
+        viewBox="0 0 1401 1400"
+        style={{ '--asli': habis ? 1 : kemajuan } as CSSProperties}
+      >
+        <defs>
+          {GRADIEN.map(({ id, garis: [x1, y1, x2, y2], henti }) => (
+            <linearGradient key={id} id={id} gradientUnits="userSpaceOnUse" {...{ x1, y1, x2, y2 }}>
+              {henti.map(([letak, warna]) => (
+                <stop key={letak} offset={letak} stopColor={warna} />
+              ))}
+            </linearGradient>
           ))}
-        </svg>
-        <Image src="/logo.svg" width={240} height={240} alt="" unoptimized loading="eager" />
-      </div>
+        </defs>
+        {GARIS.map(({ d, warna, mulai }) => (
+          <path
+            key={d}
+            d={d}
+            stroke={warna}
+            pathLength={1}
+            style={{ '--mulai': mulai } as CSSProperties}
+          />
+        ))}
+      </svg>
       <p>{teks}</p>
     </div>
   )
