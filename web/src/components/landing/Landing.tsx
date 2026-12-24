@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 import type { CSSProperties } from 'react'
 
 import { formatTanggal } from '@/app/(site)/(halaman)/tanggal'
@@ -476,9 +476,9 @@ export function LogoMitra({ mitra }: { mitra: Mitra[] }) {
       <div className={styles.mitra} data-mitra>
         <div className={styles.logoMitra}>
           {mitra.slice(0, 6).map((m) => (
-            <a key={m.nama} href={m.tautan || '/mitra'} aria-label={m.nama}>
+            <Link key={m.nama} href={m.tautan || '/mitra'} aria-label={m.nama}>
               <FotoGambar gambar={m.logo} sizes="110px" />
-            </a>
+            </Link>
           ))}
         </div>
         <Link href="/mitra">Semua mitra dan sponsor</Link>

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 import type { ReactNode } from 'react'
 
 import chip from '@/components/dasar/ChipFilter.module.css'

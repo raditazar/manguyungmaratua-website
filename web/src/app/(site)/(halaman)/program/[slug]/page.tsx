@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 import { notFound } from 'next/navigation'
 
 import { ogCadangan } from '@/app/(site)/ogCadangan'

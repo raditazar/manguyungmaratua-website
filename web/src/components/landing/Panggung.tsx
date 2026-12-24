@@ -1,9 +1,9 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
+import { Link, MenujuBeranda } from '@/components/kerangka/TransisiHalaman'
 import { useModeLanding } from '@/hooks/useModeLanding'
 import { ALUR, BATAS_PEMUAT_MS, JUDUL_BAB, TUJUAN_BAB } from '@/scenes/config'
 import styles from './Panggung.module.css'
@@ -25,6 +25,7 @@ export function Panggung({
   teksPemuat: string
 }) {
   const mode = useModeLanding()
+  const menujuBeranda = useContext(MenujuBeranda)
   const [tahap, setTahap] = useState<Tahap>('menunggu')
   const [kemajuan, setKemajuan] = useState(0)
   const panggung = useRef<HTMLDivElement>(null)
@@ -34,7 +35,8 @@ export function Panggung({
   const [jeda, setJeda] = useState(false)
 
   useEffect(() => {
-    if (mode !== '3d') return
+    // Poster sudah siap. Render WebGL pertama bisa menahan animasi penutup MinMar.
+    if (mode !== '3d' || menujuBeranda) return
     let status: 'memuat' | 'aktif' | 'mati' = 'memuat'
     let henti: (() => void) | null = null
     const opsi = new URLSearchParams(location.search)
@@ -98,7 +100,7 @@ export function Panggung({
       status = 'mati'
       henti?.()
     }
-  }, [mode])
+  }, [mode, menujuBeranda])
 
   useLayoutEffect(() => {
     if (tahap === '3d' && wadah.current) {

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 
 import { Merek } from './Merek'
 import { NAVIGASI_FOOTER } from './navigasi'
