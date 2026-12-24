@@ -12,14 +12,19 @@ const MINIMAL_MS = 1200
 const BATAS_MS = 4000
 
 // Dijalankan saat HTML diurai, sebelum poster sempat tergambar. Batas waktu ada di sini, bukan di efek React,
-// supaya layar tetap terbuka bila bundel lambat atau gagal dimuat.
+// supaya layar tetap terbuka bila bundel lambat atau gagal dimuat. Pudarnya menunggu garis tuntas, karena pudar tetap
+// berjalan saat thread utama macet, sedangkan garis tidak.
 const SKRIP = `try{if((${layak3d})()&&!location.hash&&!sessionStorage.getItem('tirai')){
 sessionStorage.setItem('tirai','1');
 const t=document.currentScript;
 t.dataset.tampil='';
 setTimeout(()=>{
-document.querySelector('[data-tirai]')?.setAttribute('data-buka','');
-setTimeout(()=>delete t.dataset.tampil,1500)},${BATAS_MS})}}catch{}`
+setTimeout(()=>delete t.dataset.tampil,2000);
+const l=document.querySelector('[data-tirai]');
+if(!l)return;
+l.dataset.tuntas='';
+Promise.allSettled(l.querySelector('svg').getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished))
+.then(()=>{l.dataset.buka=''})},${BATAS_MS})}}catch{}`
 
 /** Dipasang di awal halaman, sebelum navbar, supaya navbar tidak sempat tergambar lebih dulu. */
 export function SkripTirai() {
@@ -85,7 +90,7 @@ export function Tirai({
       className={styles.tirai}
       data-tirai
       data-buka={buka || undefined}
-      // SkripTirai bisa memasang data-buka sebelum hidrasi.
+      // SkripTirai bisa memasang data-tuntas dan data-buka sebelum hidrasi.
       suppressHydrationWarning
       data-lenis-prevent
       aria-hidden="true"

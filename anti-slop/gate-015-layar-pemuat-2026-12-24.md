@@ -55,6 +55,7 @@ Lingkup:
 ## Revisi: garis saja (24 Desember 2026)
 
 - Atas permintaan pemilik proyek, logo tidak lagi diisi warna. Setelah garis utuh, layar menahan 0,25 detik lalu memudar 0,6 detik.
-- Bila batas 4 detik tercapai lebih dulu, sisa garis dituntaskan dalam 0,25 detik sebelum layar memudar.
+- Bila batas 4 detik tercapai lebih dulu, sisa garis dituntaskan dalam 0,25 detik, dan layar baru memudar setelah garis utuh tergambar. Layar hilang paling lambat 6 detik setelah tampil.
+- Temuan di pratinjau, sudah diperbaiki: tanpa pengisian warna, layar sempat memudar sebelum garis utuh saat thread utama macet sekitar 1 detik.
 - **R-02 PASS:** 0 em dash di baris tambahan. **R-19 PASS:** animasi lebih pendek dan tetap tanpa putaran.
-- Kunci scroll, batas waktu, kriteria tampil, dan uji e2e tidak berubah.
+- Kunci scroll, kriteria tampil, dan uji e2e yang ada tidak berubah. Satu uji ditambah: garis harus utuh saat layar mulai memudar.
