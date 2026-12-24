@@ -1,0 +1,99 @@
+/* Terdaftar sebagai angka supaya bisa dianimasikan; semua garis logo dihitung dari keduanya. */
+@property --awal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --asli {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Tersembunyi sampai SkripTirai memasang data-tampil. */
+.tirai {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--gutter);
+  background: var(--sand-50);
+  color: var(--brand-navy-900);
+  font-size: var(--text-sm);
+  text-align: center;
+  touch-action: none;
+}
+
+:global(html:has([data-tampil])) .tirai {
+  display: flex;
+}
+
+.logo {
+  display: grid;
+  width: clamp(10rem, 44vmin, 15rem);
+}
+
+/* Garis dan logo berwarna bertumpuk. Pergantiannya hanya memakai opacity, jadi tetap berjalan walau
+   thread utama sibuk menyiapkan adegan 3D. */
+.logo > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  will-change: opacity;
+}
+
+.logo > img {
+  opacity: 0;
+}
+
+/* Bagian awal berjalan sendiri sejak HTML tampil: 30% pertama cepat, lalu merayap supaya garis tidak terlihat
+   macet di koneksi lambat. Sisanya mengikuti tekstur yang sudah terunduh. */
+.logo > svg {
+  --maju: calc(var(--awal) + (1 - var(--awal)) * var(--asli));
+  fill: none;
+  stroke-width: 10;
+  stroke-dasharray: 1 2;
+  animation: mulai-garis 4s forwards;
+  transition: --asli var(--dur-slow) var(--ease-out);
+}
+
+@keyframes mulai-garis {
+  0% {
+    animation-timing-function: var(--ease-out);
+  }
+  40% {
+    --awal: 0.3;
+    animation-timing-function: linear;
+  }
+  100% {
+    --awal: 0.6;
+  }
+}
+
+/* Satuan px: Safari menolak calc() tanpa satuan di properti ini. */
+.logo path {
+  stroke-dashoffset: calc((1 - clamp(0, (var(--maju) - var(--mulai)) / 0.4, 1)) * 1px);
+}
+
+.tirai[data-buka] .logo > * {
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+
+.tirai[data-buka] .logo > img {
+  opacity: 1;
+}
+
+/* Terbuka lewat batas waktu: tuntaskan garis yang belum selesai. Nilainya disetel inline di Tirai.tsx. */
+.tirai[data-buka] .logo > svg {
+  --asli: 1 !important;
+}
+
+.tirai[data-buka] {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-in-out) 550ms;
+}

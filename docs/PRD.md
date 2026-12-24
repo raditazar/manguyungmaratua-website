@@ -86,7 +86,7 @@ Beranda adalah **cerita**, bukan susunan blok informasi. Konsepnya mengikuti ref
 |---|---|---|---|
 | B1 | Tujuh bab di atas berganti mengikuti scroll | M | V1 |
 | B2 | Teks setiap bab bisa diedit dari admin; urutan dan scene bab tetap di kode | M | V1 |
-| B3 | Scene 3D dimuat **setelah** teks dan gambar poster tampil (konten terbaca walau 3D belum selesai dimuat) | M | V1 |
+| B3 | Scene 3D dimuat **setelah** teks dan gambar poster tampil (konten terbaca walau 3D belum selesai dimuat). Pada muat pertama versi 3D, layar pemuat boleh menutupnya paling lama sekitar 6 detik | M | V1 |
 | B4 | Versi tanpa 3D (gambar statis + animasi ringan) otomatis untuk HP lemah, koneksi lambat, atau pengaturan "kurangi gerakan" | M | V1 |
 | B5 | Semua teks bab tetap ada di HTML (bisa dibaca mesin pencari dan pembaca layar) | M | V1 |
 | B6 | Bab 6 menampilkan 3 jurnal terbaru | M | V2 |

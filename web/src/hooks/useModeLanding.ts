@@ -19,15 +19,23 @@ function adaWebgl() {
   return webgl
 }
 
-/** Kriteria versi tanpa 3D (TECH-SPEC 9, PRD B4). `?mode=poster|3d` memaksa salah satunya untuk uji. */
-function modeSekarang(): ModeLanding {
+/**
+ * Kriteria versi tanpa 3D (TECH-SPEC 9, PRD B4), selain uji WebGL. `?mode=poster|3d` memaksa salah satunya untuk uji.
+ * Isinya juga disisipkan sebagai skrip inline (Tirai.tsx), jadi tidak boleh memakai apa pun dari luar fungsi ini.
+ */
+export function layak3d(): boolean {
   const paksa = new URLSearchParams(location.search).get('mode')
-  if (paksa === 'poster' || paksa === '3d') return paksa
-  if (matchMedia(KURANGI_GERAK).matches) return 'poster'
+  if (paksa === 'poster' || paksa === '3d') return paksa === '3d'
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   const nav = navigator as NavigatorLengkap
-  if (nav.connection?.saveData || /2g|3g/.test(nav.connection?.effectiveType ?? '')) return 'poster'
-  if ((nav.deviceMemory ?? 8) < 4 || (nav.hardwareConcurrency || 8) < 4) return 'poster'
-  return adaWebgl() ? '3d' : 'poster'
+  if (nav.connection?.saveData || /2g|3g/.test(nav.connection?.effectiveType ?? '')) return false
+  return (nav.deviceMemory ?? 8) >= 4 && (nav.hardwareConcurrency || 8) >= 4
+}
+
+function modeSekarang(): ModeLanding {
+  if (!layak3d()) return 'poster'
+  const paksa = new URLSearchParams(location.search).get('mode') === '3d'
+  return paksa || adaWebgl() ? '3d' : 'poster'
 }
 
 function langganan(ubah: () => void) {
