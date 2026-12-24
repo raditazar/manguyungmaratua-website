@@ -7,20 +7,20 @@ import { layak3d } from '@/hooks/useModeLanding'
 import { GARIS, GRADIEN } from './logoGaris'
 import styles from './Tirai.module.css'
 
-/**
- * Waktu sejak navigasi. Garis dituntaskan paling cepat di MINIMAL_MS supaya animasinya sempat terlihat, dan paling
- * lambat di BATAS_MS: poster dibuka, 3D menyusul di belakangnya.
- */
+/** Waktu sejak navigasi. Garis dituntaskan paling cepat di sini supaya animasinya sempat terlihat. */
 const MINIMAL_MS = 1200
+/** Waktu sejak layar tampil. Setelah ini poster dibuka, 3D menyusul di belakangnya. */
 const BATAS_MS = 4000
 
-// Dijalankan saat HTML diurai, sebelum poster sempat tergambar. Pengaman 8 detik ada di sini, bukan di efek React,
-// supaya halaman tidak terkunci bila bundel gagal dimuat.
+// Dijalankan saat HTML diurai, sebelum poster sempat tergambar. Batas waktu ada di sini, bukan di efek React,
+// supaya layar tetap terbuka bila bundel lambat atau gagal dimuat.
 const SKRIP = `try{if((${layak3d})()&&!location.hash&&!sessionStorage.getItem('tirai')){
 sessionStorage.setItem('tirai','1');
 const t=document.currentScript;
 t.dataset.tampil='';
-setTimeout(()=>delete t.dataset.tampil,8000)}}catch{}`
+setTimeout(()=>{
+document.querySelector('[data-tirai]')?.setAttribute('data-buka','');
+setTimeout(()=>delete t.dataset.tampil,1500)},${BATAS_MS})}}catch{}`
 
 /** Dipasang di awal halaman, sebelum navbar, supaya navbar tidak sempat tergambar lebih dulu. */
 export function SkripTirai() {
@@ -52,12 +52,10 @@ export function Tirai({
   const [buka, setBuka] = useState(false)
 
   useEffect(() => {
+    if (!selesai) return
     // Lewat timer walau sudah selesai: saat hidrasi `selesai` sempat benar karena mode awal selalu poster.
-    const batas = setTimeout(
-      () => setHabis(true),
-      (selesai ? MINIMAL_MS : BATAS_MS) - performance.now(),
-    )
-    return () => clearTimeout(batas)
+    const jeda = setTimeout(() => setHabis(true), MINIMAL_MS - performance.now())
+    return () => clearTimeout(jeda)
   }, [selesai])
 
   useEffect(() => {
@@ -88,6 +86,8 @@ export function Tirai({
       className={styles.tirai}
       data-tirai
       data-buka={buka || undefined}
+      // SkripTirai bisa memasang data-buka sebelum hidrasi.
+      suppressHydrationWarning
       data-lenis-prevent
       aria-hidden="true"
       onClick={() => setBuka(true)}

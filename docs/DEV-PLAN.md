@@ -110,7 +110,7 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - Muat pertama versi 3D menampilkan layar krem penuh. Garis logo tim tergambar sampai utuh, warnanya terisi, lalu layar memudar ke Bab 1. Bilah tipis 6.5b tetap dipakai saat layar ini tidak tampil.
 - Tampil sekali per sesi tab dan hanya di `/`. Tidak tampil pada versi poster, URL dengan `#`, dan perpindahan dari halaman lain.
 - Scroll terkunci (roda mouse, sentuh, keyboard) sampai layar hilang sepenuhnya, supaya cerita selalu mulai dari Bab 1 dan tampilan tidak berubah di baliknya.
-- Garis mengikuti tekstur yang terunduh. Paling cepat dibuka sekitar 1,8 detik, paling lambat 4,6 detik sejak navigasi, lalu memudar sekitar 1,2 detik. Ketukan, Esc, dan Tab membukanya lebih cepat.
+- Garis mengikuti tekstur yang terunduh. Paling cepat dibuka sekitar 1,8 detik sejak navigasi, paling lambat 4 detik sejak layar tampil, lalu memudar sekitar 1,2 detik. Ketukan, Esc, dan Tab membukanya lebih cepat.
 
 **Pola transisi antarbab** (keadaan setelah 6.5c/d; menggantikan tabel "tutup layar" 6.5b):
 

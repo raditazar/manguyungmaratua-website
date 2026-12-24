@@ -88,6 +88,11 @@
   opacity: 1;
 }
 
+/* Terbuka lewat batas waktu: tuntaskan garis yang belum selesai. Nilainya disetel inline di Tirai.tsx. */
+.tirai[data-buka] .logo > svg {
+  --asli: 1 !important;
+}
+
 .tirai[data-buka] {
   opacity: 0;
   transition: opacity var(--dur-slow) var(--ease-in-out) 550ms;
