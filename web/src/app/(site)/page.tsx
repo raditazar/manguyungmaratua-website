@@ -83,7 +83,7 @@ export default async function Beranda() {
           pengaturan={pengaturan}
         />
       </main>
-      <Footer menyatu labelStatus={pengaturan.labelStatus} sosial={sosial} />
+      <Footer labelStatus={pengaturan.labelStatus} sosial={sosial} />
     </>
   )
 }

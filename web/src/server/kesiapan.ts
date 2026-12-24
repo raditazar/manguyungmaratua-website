@@ -1,4 +1,4 @@
-import { URUTAN_KLASTER, type KesiapanRilis, type StatusKkn } from '@/types/contract'
+import { KLASTER_INTI, type KesiapanRilis, type StatusKkn } from '@/types/contract'
 import { getTeksLanding } from './landing'
 import { getMaratua } from './maratua'
 import { getMitra } from './mitra'
@@ -64,7 +64,7 @@ export async function getKesiapanRilis(kini: Date = new Date()): Promise<Kesiapa
   const ringkasan = lokasi.slice(0, 3).map((l) => l.teks)
   if (lokasi.length > 3) ringkasan.push(`+${lokasi.length - 3} lainnya`)
 
-  const klaster = URUTAN_KLASTER.filter((k) => k !== 'multidisipliner' && !tim.klaster[k].length)
+  const klaster = KLASTER_INTI.filter((k) => !tim.klaster[k].length)
   const kampung = []
   if (!maratua.kampung.telukHarapan.ringkasan?.trim()) kampung.push('Teluk Harapan')
   if (!maratua.kampung.payungPayung.ringkasan?.trim()) kampung.push('Payung-Payung')

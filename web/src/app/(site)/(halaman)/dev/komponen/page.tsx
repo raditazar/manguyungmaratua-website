@@ -12,7 +12,6 @@ import {
 import { PageHeader } from '@/components/dasar/PageHeader'
 import { TagKlaster } from '@/components/dasar/TagKlaster'
 import { Tombol } from '@/components/dasar/Tombol'
-import { PilStatus } from '@/components/kerangka/PilStatus'
 import { AnimasiMinMar } from '@/components/kerangka/TransisiHalaman'
 import { produksi } from '../../../situs'
 import { DemoChip } from './DemoChip'
@@ -101,13 +100,6 @@ export default function KatalogKomponen() {
         <JudulSeksi as="h3">
           Setiap sudut punya <strong>cerita</strong>
         </JudulSeksi>
-      </section>
-
-      <section className={`${styles.blok} ${styles.gelap}`} aria-labelledby="k-pil">
-        <h2 id="k-pil" className={styles.label}>
-          Pil status KKN
-        </h2>
-        <PilStatus label="Persiapan KKN · Penerjunan 18 Juni 2027" />
       </section>
     </div>
   )

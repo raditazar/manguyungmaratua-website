@@ -156,7 +156,7 @@ Tinggi baris: judul 1.1, subjudul 1.3, isi 1.6. Lebar teks isi maksimal 720px (s
 | `--radius-sm` | 8px | Input, gambar kecil |
 | `--radius-md` | 16px | Kartu |
 | `--radius-lg` | 24px | Panel besar, gambar sampul |
-| `--radius-pill` | 999px | Chip filter, tag klaster, badge status, pil status KKN. Tombol tidak memakai pil (pakai `--radius-md`). Padding pil 7px × 18px, tinggi minimal 32px, teks minimal 12px |
+| `--radius-pill` | 999px | Chip filter, tag klaster, badge status. Tombol juga memakainya sejak 24 Desember 2026 (permintaan user). Padding pil 7px × 18px, tinggi minimal 32px, teks minimal 12px |
 | `--shadow-sm` / `md` / `lg` | Bayangan navy lembut | Kartu diam / hover / panel melayang |
 | Panel kaca | putih 72% + blur 14px + garis putih tipis | Hanya di landing, maksimal 1 sampai 2 elemen sekaligus |
 
@@ -167,7 +167,7 @@ Daftar komponen untuk Fase 4 (Pencil) dan Fase 6 (development). Setiap komponen 
 | Komponen | Isi dan aturan |
 |---|---|
 | **Navbar** | Minimal dan transparan di semua halaman: logo + wordmark kiri, menu teks tengah (aktif = teal-800 tebal), tautan "Unduh proposal" kanan. Tanpa latar, tanpa garis bawah. Di landing 3D tetap transparan di atas scene: teks navy di bab terang (1, 5, 6), putih dengan gradasi navy tipis di bab gelap (2, 3, 4, 7), dan panel kaca navy saat footer masuk. Di halaman lain dan versi poster, saat scroll berubah jadi panel kaca tipis. Di HP: hamburger membuka menu layar penuh |
-| **Tombol** | Utama: oranye, teks navy, pil. Sekunder: teal-800, teks putih. Teks/ghost: link teal-800 bergaris bawah. Tinggi minimal 44px (target sentuh) |
+| **Tombol** | Utama: oranye, teks navy, pil. Sekunder: teal-800, teks putih. Teks/ghost: link teal-800 bergaris bawah. Tinggi 68px dengan teks 20px, di bawah 768px 56px dengan teks 17px. Tombol proposal di navbar 44px dengan teks 14px |
 | **Tag klaster** | Pil kecil, latar klaster-50, teks klaster-900. Tanpa titik/denyut |
 | **Badge status** | Rencana (abu sand), Persiapan (oranye muda), Berjalan (teal), Selesai (hijau). Selalu ada teks, bukan warna saja |
 | **Kartu program** | Gaya "notched card": tanpa kotak/bayangan; foto berwarna sudut 24px dengan takik di kanan bawah berisi tombol panah bulat (latar klaster-50, panah warna klaster). Badge status di kiri atas foto. Di bawah foto: nama program (Reikna), subjudul, tag klaster + lokasi. Hover: lingkaran terisi warna klaster, panah putih bergeser 2px ke kanan atas, foto zoom 1,04, 200 ms; mati saat prefers-reduced-motion. Takik memakai warna latar halaman (sand-50) |
@@ -179,8 +179,7 @@ Daftar komponen untuk Fase 4 (Pencil) dan Fase 6 (development). Setiap komponen 
 | **Kartu anggota** | Kartu putih sudut besar, avatar bulat (placeholder: inisial di atas latar klaster-50), nama, prodi · fakultas. Dikelompokkan per klaster, tanpa batang warna di kiri judul |
 | **Strip mitra** | Logo abu-abu, berwarna saat hover. Dikelompokkan per jenis |
 | **Peta** | Peta ilustrasi atol (bukan skala, diberi label), pin Teluk Harapan dan Payung-Payung berukuran dan bergaya sama; pin yang sedang dipilih berwarna oranye. Ketuk pin membuka kartu info: melayang di desktop, di bawah peta di HP |
-| **Pil status KKN** | Pil kecil di footer setiap halaman: titik hijau + "Persiapan KKN · Penerjunan 18 Juni 2027". Tidak di navbar (navbar minimal) |
-| **Footer** | Latar navy, logo, IG dan TikTok @manguyungmaratua, email, WA (menunggu izin), logo UGM. Di landing footer menyatu dengan Bab 7: latar navy-950 sebagai air gelap di bawah dermaga, berisi logo mitra, status KKN, menu, dan kontak. Nama tim tidak diulang dan status tampil sebagai teks, bukan pil |
+| **Footer** | Sama di semua halaman, mengikuti landing (diputuskan 24 Desember 2026): latar navy-950, status KKN sebagai teks tebal, kalimat tentang tim, menu Jelajahi, dan Ikuti kami (Instagram, TikTok, email, WhatsApp bila diisi). Tanpa logo dan tanpa pil status. Di landing latarnya menyambung air gelap di bawah dermaga Bab 7 |
 | **Pengukur kedalaman** | Penunjuk bab landing 3D (pen.dev page "Animasi gacor"): garis tipis di tepi kiri, penyu kecil turun mengikuti gulir, semua nama bab selalu tampil dengan bab aktif lebih tebal dan besar, dan setiap nama bisa diklik. Tanpa nomor. Di HP hanya garis dan penyu di tepi kanan. Navy di bab terang (1, 5, 6), putih di bab gelap |
 | **Panel kaca** | Untuk teks di atas foto atau scene |
 | **Tombol lewati cerita** | Pil kecil di landing, mengarah ke Program atau Mitra & Sponsor |
@@ -354,11 +353,16 @@ Aturan: skill antislop (dipasang global) dipakai untuk semua pekerjaan UI dan co
 | Poppins untuk teks | Dipakai di materi brand tim (Figma), mudah dibaca di HP. |
 | Kartu notched | Takik dengan panah menandai bahwa seluruh kartu adalah tautan ke detail; referensi dari user. |
 | Panah di takik kartu | Satu-satunya panah di UI; titik sentuh 60px yang jelas, bukan dekorasi tombol. |
-| Radius 24px di foto dan kartu, `radius-md` di tombol, pil hanya untuk chip/tag/badge | Hierarki bentuk: foto lembut seperti guidebook, kontrol tegas, label kecil membulat. |
+| Radius 24px di foto dan kartu, pil di tombol dan chip/tag/badge | Permintaan user (24 Desember 2026): tombol lebih condong ke bulat, dipilih dari tiga opsi. Yang bisa ditekan berbentuk pil, foto dan kartu bersudut 24px. |
 | Tanpa ikon pustaka | Permintaan user dan R-04: teks lebih jelas daripada glyph generik. |
 | Tanpa eyebrow huruf kapital | Judul sudah cukup; label kecil ditulis huruf biasa. |
 | Penutup halaman berbeda | Program: baris proposal; Detail Program: program lain di klaster yang sama; Maratua: Cara ke Maratua dan jurnal; Mitra: panel kontak. |
-| Halaman Maratua mengikuti alur nuanu.com | Permintaan user: hero foto besar, kolom foto, panel profil, tab, angka, peta + cara ke sana, cerita terbaru. |
+| Halaman Maratua mengikuti alur nuanu.com | Permintaan user: hero foto besar, kolom foto, panel profil, bento jaga, angka, peta + cara ke sana, cerita terbaru. |
+| Halaman Maratua memenuhi layar, tanpa gradasi di atas foto | Permintaan user (24 Desember 2026): tepi 64px di desktop (24px tablet, 16px HP), sama untuk teks hero dan semua bagian. Teks menimpa foto langsung, jadi foto hero dan foto kartu jaga harus gelap di kiri bawah. |
+| Tombol besar di seluruh situs | Permintaan user (24 Desember 2026): tinggi 68px dengan teks 20px, di HP 56px dengan teks 17px, diatur di komponen `Tombol`. Tombol proposal yang melayang di landing turun ke 56px bila tinggi layar 800px ke bawah, dan 44px di HP mendatar, supaya tidak menimpa kartu program. |
+| Jarak antarbagian halaman Maratua | Mengikuti versi live yang disukai user: 120px di layar lebar, 64px di HP, ditambah 40px sesudah angka. |
+| "Yang kami jaga" statis: satu foto di kiri, lima kotak teks tidak simetris di kanan | Pilihan user: tanpa tab, foto hanya di kiri, jumlah kotak ganjil supaya tidak terbaca sebagai grid biasa, warna hanya putih dan pasir. |
+| "Mengenal Maratua": teks kiri, foto kanan, 50:50 | Pilihan user, supaya foto tidak selalu berat di kiri. |
 
 **Aturan isi**
 - Angka hanya dari sumber nyata (RAB proker, jadwal KKN). Selain itu ditulis `[data menyusul]` atau `[jumlah]`.

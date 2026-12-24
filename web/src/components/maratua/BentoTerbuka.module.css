@@ -1,3 +1,7 @@
+/*
+ * Dialog transparan selebar layar: grid bento tetap terlihat di belakang, diredupkan oleh ::backdrop.
+ * Foto bergerak lewat Web Animations dari BentoTerbuka.tsx; teks menyusul setelah foto mendarat.
+ */
 .dialog {
   width: 100%;
   max-width: none;
@@ -5,8 +9,9 @@
   max-height: none;
   margin: 0;
   padding: var(--space-4);
+  overflow: hidden;
   border: 0;
-  background: var(--brand-navy-950);
+  background: transparent;
   color: var(--white);
 }
 
@@ -16,8 +21,22 @@
   gap: var(--space-4);
 }
 
+/* 76% navy: teks putih kecil tetap AA walau di belakangnya ada foto putih. */
 .dialog::backdrop {
-  background: var(--brand-navy-950);
+  background: color-mix(in srgb, var(--brand-navy-950) 76%, transparent);
+  animation: pudar var(--dur-base) var(--ease-out);
+}
+
+.dialog[data-keluar]::backdrop {
+  animation: hilang 380ms var(--ease-in-out) forwards;
+}
+
+.teks {
+  animation: masuk var(--dur-base) var(--ease-out) calc(var(--dur-base) * 0.8) both;
+}
+
+.dialog[data-keluar] .teks {
+  animation: hilang var(--dur-fast) var(--ease-out) forwards;
 }
 
 .atas,
@@ -39,8 +58,8 @@
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 1px solid rgb(255 255 255 / 0.35);
-  border-radius: var(--radius-md);
-  background: transparent;
+  border-radius: var(--radius-pill);
+  background: rgb(20 20 58 / 0.4);
   color: var(--white);
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -49,7 +68,7 @@
 }
 
 .tombol:hover {
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.14);
 }
 
 .tombol:active {
@@ -61,35 +80,79 @@
 }
 
 .figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-4);
   min-height: 0;
   margin: 0;
+}
+
+/* Ukuran foto dihitung dari rasionya, jadi kotaknya sudah pasti sebelum berkas selesai diunduh. */
+.panggung {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
   touch-action: pan-y;
 }
 
 .foto {
-  min-height: 0;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
+  display: block;
+  width: min(100cqw, 100cqh * var(--rasio));
+  max-width: none;
   height: auto;
+  aspect-ratio: var(--rasio);
   border-radius: var(--radius-md);
-  object-fit: contain;
-  animation: muncul var(--dur-base) var(--ease-out);
+  background-position: center;
+  background-size: cover;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Pindah foto di dalam dialog: pudar silang singkat, bukan terbang lagi. */
+.foto[data-ganti] {
+  animation: pudar var(--dur-base) var(--ease-out);
 }
 
 .keterangan {
-  color: rgb(255 255 255 / 0.9);
-  font-size: var(--text-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
   text-align: center;
 }
 
-@keyframes muncul {
+.judul {
+  max-width: 28ch;
+  font-family: var(--font-judul-face), var(--font-body);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.rinci {
+  max-width: 48ch;
+  color: rgb(255 255 255 / 0.9);
+  font-size: var(--text-sm);
+}
+
+@keyframes pudar {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes masuk {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-2);
+  }
+}
+
+@keyframes hilang {
+  to {
     opacity: 0;
   }
 }
@@ -101,5 +164,26 @@
 
   .navigasi {
     justify-content: center;
+  }
+}
+
+/*
+ * Layar pendek (HP mendatar): baris foto tidak lagi menyusut sampai kecil dan keterangan tidak menimpa
+ * navigasi. Foto mengisi sisa layar pertama, keterangan dan navigasi bisa digulir di dalam dialog.
+ */
+@media (max-height: 32rem) {
+  .dialog {
+    padding-block: var(--space-2);
+    overflow: hidden auto;
+  }
+
+  .dialog[open] {
+    grid-template-rows: auto auto auto;
+    gap: var(--space-2);
+  }
+
+  .figure {
+    grid-template-rows: max(10rem, 100svh - 76px) auto;
+    gap: var(--space-2);
   }
 }

@@ -11,6 +11,9 @@ export const URUTAN_KLASTER: readonly Klaster[] = [
   'medika',
   'multidisipliner',
 ]
+export const KLASTER_INTI: readonly Klaster[] = URUTAN_KLASTER.filter(
+  (k) => k !== 'multidisipliner',
+)
 export const LABEL_KAMPUNG: Record<Kampung, string> = {
   'teluk-harapan': 'Teluk Harapan',
   'payung-payung': 'Payung-Payung',

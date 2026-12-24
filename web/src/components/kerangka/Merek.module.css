@@ -13,29 +13,12 @@
 }
 
 .wordmark {
+  color: var(--warna-merek, var(--brand-navy-900));
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
-}
-
-.navbar .wordmark {
-  color: var(--warna-merek, var(--brand-navy-900));
-}
-
-.footer {
-  gap: var(--space-3);
-}
-
-.footer .logo {
-  width: 48px;
-  height: 48px;
-}
-
-.footer .wordmark {
-  color: var(--white);
-  font-size: 1.5rem;
 }
 
 .merek:hover .wordmark {
@@ -45,12 +28,12 @@
 }
 
 @media (max-width: 63.99rem) {
-  .navbar .logo {
+  .logo {
     width: 32px;
     height: 32px;
   }
 
-  .navbar .wordmark {
+  .wordmark {
     font-size: 1.0625rem;
   }
 }

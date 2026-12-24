@@ -1,50 +1,220 @@
-/* Hero: kartu foto ber-inset (pen.dev Hero Wrap), bukan foto selebar layar, jadi navbar tetap gaya biasa. */
-.alasHero {
-  padding-inline: var(--space-3);
+/* Tepi kiri dan kanan yang sama untuk teks hero dan semua bagian di bawahnya. */
+.halaman {
+  --tepi: var(--space-4);
 }
 
+/* CSS menentukan tampilan sebelum hidrasi. Saat bergulir, nilai --p inline mengambil alih. */
 .hero {
+  --tinggi-nav: 65px;
+  --redup-akhir: 0.9;
+  --p: 0;
+  --awal: 0;
+
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 600px;
-  overflow: hidden;
-  border-radius: 32px;
-  background: var(--brand-navy-900);
+  height: 100svh;
+  margin-top: calc(-1 * var(--tinggi-nav));
+  background: var(--brand-navy-950);
 }
 
-.latarHero {
+.hero:has(.bingkai) {
+  --p: 1;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero:has(.bingkai) {
+    --p: 0;
+    --awal: 1;
+    --interaksi-akhir: none;
+
+    height: 240svh;
+  }
+}
+
+/* Peramban yang belum mengenali media scripting. */
+.hero[data-gerak] {
+  --p: 0;
+  --awal: 1;
+  --interaksi-akhir: none;
+
+  height: 240svh;
+}
+
+.panggung {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Langit dan laut Bab 1 landing, memudar saat foto membesar. */
+.latar {
   position: absolute;
   inset: 0;
+  isolation: isolate;
+  opacity: calc(1 - var(--p));
+}
+
+/* Foto potret 3:4 di tengah, membesar sampai menutup layar dan sudutnya menjadi siku. */
+.bingkai {
+  --lebar-awal: min(300px, 64vw, 42svh);
+  --tinggi-awal: calc(var(--lebar-awal) * 4 / 3);
+
+  position: absolute;
+  inset: 0;
+  width: calc(var(--lebar-awal) + (100% - var(--lebar-awal)) * var(--p));
+  height: calc(var(--tinggi-awal) + (100% - var(--tinggi-awal)) * var(--p));
+  margin: auto;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) * (1 - var(--p)));
+}
+
+.fotoHero {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/*
- * Gradasi navy (pen.dev #1F1F4D ke 90%). Gradasi mencapai 90% tepat di batas atas teks,
- * bukan di persen tinggi blok, supaya judul putih tetap AA walau foto hero berlangit terang.
- */
-.isiHero {
-  --tanjakan: 14rem;
+/* Layar tegak: perbesar dan ambil sisi kiri bawah foto, supaya bagian gelapnya ada di belakang teks. */
+@media (max-aspect-ratio: 1) {
+  .fotoHero {
+    height: 140%;
+    object-position: 10% 50%;
+    translate: 0 -28.5%;
+  }
+}
 
-  position: relative;
+/*
+ * Redup rata (bukan gradasi): 48% navy selama judul tengah tampil, lalu menipis saat foto penuh.
+ * Sisa redup (36% di HP, 25% di layar lebar) menjaga teks putih di bagian bawah foto tetap terbaca.
+ */
+.redup {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--brand-navy-950) 48%, transparent);
+  opacity: clamp(var(--redup-akhir), 1 - (var(--p) - 0.7) * 2.64, 1);
+  pointer-events: none;
+}
+
+/* Menu putih tetap terbaca saat foto mencapai navbar, termasuk pada hero statis. */
+.panggung::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tinggi-nav);
+  background: color-mix(in srgb, var(--brand-navy-950) 60%, transparent);
+  opacity: clamp(0, (var(--p) - 0.4) * 1.67, 1);
+  pointer-events: none;
+}
+
+.judulHero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+  color: var(--white);
+  font-family: var(--font-judul-face), var(--font-body);
+  text-align: center;
+  opacity: var(--awal);
+  pointer-events: none;
+}
+
+/* Dua baris bergeser berlawanan arah sampai keluar layar. */
+.barisUtama {
+  font-size: clamp(3.5rem, 1rem + 7.5vw, 8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  translate: calc(var(--p) * -120vw) 0;
+}
+
+.barisKedua {
+  font-size: clamp(1.5rem, 1rem + 1.25vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  translate: calc(var(--p) * 120vw) 0;
+}
+
+/* Satu baris bila muat; di HP patah hanya sebelum "di ujung timur Berau". */
+.frasa {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero[data-gerak] :is(.barisUtama, .barisKedua) {
+  will-change: translate;
+}
+
+.petunjuk {
+  position: absolute;
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  left: 50%;
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  opacity: calc(var(--awal) - var(--p) * 5);
+  translate: -50% 0;
+}
+
+/* Judul bagian /maratua: Poppins 300 dengan kata kunci 800. */
+.judul {
+  color: var(--brand-navy-900);
+  font-family: var(--font-judul-face), var(--font-body);
+  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.judul strong {
+  font-weight: 800;
+}
+
+.judulTengah {
+  max-width: 18ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Teks langsung di atas foto tanpa gradasi; keterbacaannya dari redup rata (--redup-akhir) dan bayangan halus. */
+.isiHero {
+  position: absolute;
+  inset: auto 0 0;
+  padding-bottom: var(--space-5);
+  opacity: calc(1 - var(--awal));
+  translate: 0 calc(var(--awal) * var(--space-4));
+  pointer-events: var(--interaksi-akhir, auto);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+  color: var(--white);
+}
+
+.hero[data-penuh] .isiHero,
+.isiHero:focus-within {
+  opacity: 1;
+  translate: 0;
+  pointer-events: auto;
+}
+
+/* Fokus keyboard bisa menampilkan teks sebelum foto penuh: judul tengah mengalah supaya tidak bertumpuk. */
+.hero:has(.isiHero:focus-within) :is(.judulHero, .petunjuk) {
+  opacity: 0;
+}
+
+.barisHero {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  padding: var(--tanjakan) var(--space-5) var(--space-5);
-  background: linear-gradient(
-    to bottom,
-    transparent calc(var(--tanjakan) * 0.4),
-    color-mix(
-        in srgb,
-        color-mix(in srgb, var(--brand-navy-900) 50%, var(--brand-navy-950)) 90%,
-        transparent
-      )
-      var(--tanjakan)
-  );
-  color: rgb(255 255 255 / 0.9);
+  padding-inline: var(--tepi);
 }
 
 .teksHero {
@@ -54,18 +224,20 @@
   max-width: 47.5rem;
   font-size: var(--text-lg);
   line-height: var(--leading-normal);
+  text-shadow: 0 1px 16px color-mix(in srgb, var(--brand-navy-950) 60%, transparent);
 }
 
-.teksHero p {
+.teksHero p:last-child {
   max-width: 38.75rem;
 }
 
-.judulHero {
+.judulAkhir {
   color: var(--white);
-  font-family: var(--font-display);
+  font-family: var(--font-judul-face), var(--font-body);
   font-size: var(--text-4xl);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -113,38 +285,14 @@
   text-underline-offset: 3px;
 }
 
-.contoh {
-  margin-top: var(--space-6);
-  padding: var(--space-2) var(--space-4);
-  background: var(--brand-orange-400);
-  color: var(--brand-navy-900);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  text-align: center;
+.seksi,
+.profil {
+  padding: clamp(4rem, 2rem + 6vw, 7.5rem) var(--tepi) 0;
 }
 
-.seksi {
-  padding-top: clamp(4rem, 2rem + 6vw, 7.5rem);
-}
-
-.akhir {
-  padding-bottom: clamp(4rem, 2rem + 6vw, 7.5rem);
-}
-
-.pembuka {
-  display: flex;
-  flex-direction: column;
-  gap: 1.125rem;
-  max-width: 35rem;
-  margin-bottom: var(--space-12);
-  color: var(--text-muted);
-}
-
-/* Profil: foto dan panel ber-inset 24px seperti hero (pen.dev Profile Section). */
 .profil {
   display: grid;
   gap: var(--space-3);
-  padding: clamp(4rem, 2rem + 6vw, 7.5rem) var(--space-3) 0;
 }
 
 .fotoProfil {
@@ -218,74 +366,113 @@
   display: flex;
   flex-direction: column-reverse;
   gap: var(--space-2);
-  padding-block: var(--space-8);
+  padding-top: var(--space-8);
 }
 
 .angka dd {
   margin: 0;
   color: var(--brand-teal-800);
-  font-family: var(--font-display);
+  font-family: var(--font-judul-face), var(--font-body);
   font-size: clamp(3.5rem, 2rem + 5vw, 6rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .angka dt {
   color: var(--brand-navy-900);
 }
 
-.kunjungan {
-  display: grid;
-  gap: var(--space-10);
+/* Keadaan kosong jurnal menjadi panel selebar halaman, isinya tetap paling lebar 30rem di tengah. */
+.jurnal {
+  padding-bottom: clamp(4rem, 2rem + 6vw, 7.5rem);
 }
 
-.teksKunjungan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+.jurnal > section {
+  max-width: none;
+  margin-top: var(--space-8);
+  padding: var(--space-16) max(var(--space-5), 50% - 15rem);
+  border-radius: 32px;
+  background: var(--sand-100);
 }
 
 @media (min-width: 48rem) {
-  .alasHero,
-  .profil {
-    padding-inline: var(--space-6);
+  .halaman {
+    --tepi: var(--space-6);
+  }
+
+  .hero {
+    --redup-akhir: 0.83;
   }
 
   .isiHero {
+    padding-bottom: var(--space-12);
+  }
+
+  .barisHero {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    --tanjakan: 12.5rem;
-
     gap: var(--space-12);
-    padding: var(--tanjakan) var(--space-12) var(--space-12);
   }
 
   .kartuHero {
     flex: none;
+    width: min(40%, 23.75rem);
   }
 
+  /* Angka pertama rata kiri dan terakhir rata kanan dengan garis di atasnya. */
   .angka {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-height: 40rem) {
+  .isiHero {
+    padding-bottom: var(--space-4);
+  }
+
+  .barisHero {
+    gap: var(--space-4);
+  }
+
+  .teksHero {
+    gap: var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .judulAkhir {
+    font-size: var(--text-3xl);
   }
 }
 
 @media (min-width: 64rem) {
+  .halaman {
+    --tepi: var(--space-16);
+  }
+
   .hero {
-    min-height: 760px;
+    --tinggi-nav: 81px;
   }
 
   .profil {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(720px, auto);
     gap: var(--space-6);
   }
 
   .tanpaFoto {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
   }
 
+  /* Foto di kanan, supaya tidak semua foto di halaman ini berat di kiri. */
   .fotoProfil {
-    height: 720px;
+    order: 1;
+    height: 0;
+    min-height: 100%;
   }
 
   .panelProfil {
@@ -295,11 +482,5 @@
   .daftarProfil div {
     grid-template-columns: 8.75rem minmax(0, 1fr);
     gap: var(--space-6);
-  }
-
-  .kunjungan {
-    grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
-    gap: var(--space-16);
-    align-items: start;
   }
 }

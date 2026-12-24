@@ -44,6 +44,20 @@
   background: color-mix(in srgb, var(--brand-navy-950) 55%, transparent);
 }
 
+/* Hero ekspansi /maratua: panggung sudah diredupkan rata, jadi navbar tetap transparan selama foto membesar. */
+:global(body):has([data-ekspansi][data-gerak]) .navbar[data-hero] {
+  border-bottom-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+/* Oranye tidak lolos AA di atas foto yang hanya diredupkan tipis; menu aktif memakai putih bergaris bawah. */
+:global(body):has([data-ekspansi]) .navbar[data-hero] > .dalam .tautan[aria-current='page'] {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
 /* Landing 3D: menyatu dengan adegan. Teks navy di bab terang, putih di bab gelap (DESIGN.md 7.2).
    Versi poster tidak punya data-bab, jadi tetap memakai panel kaca. */
 :global(body):has([data-bab]) .navbar {
@@ -186,6 +200,9 @@
   }
 
   .cta {
+    --tombol-tinggi: 44px;
+    --tombol-teks: var(--text-sm);
+
     display: inline-flex;
   }
 
