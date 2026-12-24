@@ -61,3 +61,18 @@ test('tirai tetap terbuka saat bundel gagal dimuat', async ({ page }) => {
   await page.keyboard.press('PageDown')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
 })
+
+test('garis logo utuh saat tirai mulai memudar', async ({ page }) => {
+  await page.route('**/landing/**', () => {})
+  await page.goto('/?mode=3d', { waitUntil: 'domcontentloaded' })
+  const hasil = await page.waitForFunction(() => {
+    const tirai = document.querySelector('[data-tirai][data-buka]')
+    if (!tirai) return null
+    return Array.from(tirai.querySelectorAll('path'), (path) =>
+      parseFloat(getComputedStyle(path).strokeDashoffset),
+    )
+  })
+  const offset = (await hasil.jsonValue()) ?? []
+  expect(offset.length).toBeGreaterThan(0)
+  expect(offset.every((nilai) => nilai === 0)).toBe(true)
+})
