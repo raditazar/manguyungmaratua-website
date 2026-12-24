@@ -10,7 +10,7 @@
   initial-value: 0;
 }
 
-/* Tersembunyi sampai skrip inline di Tirai.tsx memasang data-tampil. */
+/* Tersembunyi sampai SkripTirai memasang data-tampil. */
 .tirai {
   position: fixed;
   inset: 0;
@@ -28,47 +28,63 @@
   touch-action: none;
 }
 
-.tirai[data-tampil] {
+:global(html:has([data-tampil])) .tirai {
   display: flex;
 }
 
-/* 30% pertama berjalan sendiri sejak HTML tampil, 70% sisanya mengikuti tekstur yang sudah terunduh. */
 .logo {
-  --maju: calc(var(--awal) + 0.7 * var(--asli));
+  display: grid;
   width: clamp(10rem, 44vmin, 15rem);
-  animation: mulai-garis 1.8s var(--ease-out) forwards;
+}
+
+/* Garis dan logo berwarna bertumpuk. Pergantiannya hanya memakai opacity, jadi tetap berjalan walau
+   thread utama sibuk menyiapkan adegan 3D. */
+.logo > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  will-change: opacity;
+}
+
+.logo > img {
+  opacity: 0;
+}
+
+/* Bagian awal berjalan sendiri sejak HTML tampil: 30% pertama cepat, lalu merayap supaya garis tidak terlihat
+   macet di koneksi lambat. Sisanya mengikuti tekstur yang sudah terunduh. */
+.logo > svg {
+  --maju: calc(var(--awal) + (1 - var(--awal)) * var(--asli));
+  fill: none;
+  stroke-width: 10;
+  stroke-dasharray: 1 2;
+  animation: mulai-garis 4s forwards;
   transition: --asli var(--dur-slow) var(--ease-out);
 }
 
 @keyframes mulai-garis {
-  to {
+  0% {
+    animation-timing-function: var(--ease-out);
+  }
+  40% {
     --awal: 0.3;
+    animation-timing-function: linear;
+  }
+  100% {
+    --awal: 0.6;
   }
 }
 
+/* Satuan px: Safari menolak calc() tanpa satuan di properti ini. */
 .logo path {
-  fill-opacity: 0;
-  stroke-width: 10;
-  stroke-dasharray: 1 2;
-  /* Satuan px: Safari menolak calc() tanpa satuan di properti ini. */
-  stroke-dashoffset: calc((1 - clamp(0, (var(--maju) - var(--mulai, 0)) / 0.4, 1)) * 1px);
-  transition:
-    fill-opacity 400ms var(--ease-out),
-    stroke-opacity 400ms var(--ease-out);
+  stroke-dashoffset: calc((1 - clamp(0, (var(--maju) - var(--mulai)) / 0.4, 1)) * 1px);
 }
 
-.logo circle {
+.tirai[data-buka] .logo > * {
   opacity: 0;
   transition: opacity 400ms var(--ease-out);
 }
 
-/* Garis dihilangkan saat warna terisi, supaya celah putih antarbagian sama dengan logo resmi. */
-.tirai[data-buka] path {
-  fill-opacity: 1;
-  stroke-opacity: 0;
-}
-
-.tirai[data-buka] circle {
+.tirai[data-buka] .logo > img {
   opacity: 1;
 }
 
