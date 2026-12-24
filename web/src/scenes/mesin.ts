@@ -242,7 +242,9 @@ export function mulai(o: OpsiMesin): () => void {
       const diam = o.diam.nilai
       // Lenis sudah menghaluskan roda tetikus. Sentuhan dan keyboard memakai posisi dokumen yang sama.
       const s = siapkan(Math.max(0, (scrollY - awal) / tinggi))
-      if (diam && s === sLalu && siap && bawah) return
+      // Di balik layar pemuat cukup satu bingkai: render terus-menerus menunda timer yang membuka layar itu.
+      const tertutup = document.querySelector('[data-tampil]')
+      if (s === sLalu && siap && ((diam && bawah) || tertutup)) return
       sLalu = s
       if (!diam) waktu.value += detik
       const pose = jalur.baca(s)
