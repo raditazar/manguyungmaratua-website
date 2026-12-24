@@ -12,6 +12,10 @@ concurrency:
 jobs:
   web:
     runs-on: ubuntu-latest
+    # Semua branch memakai satu database uji, jadi job antre. Tanpa ini, satu job menghapus data contoh job lain.
+    concurrency:
+      group: database-uji
+      cancel-in-progress: false
     defaults:
       run:
         working-directory: web
