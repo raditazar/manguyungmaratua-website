@@ -51,3 +51,13 @@ test('tirai mengunci gulir sampai hilang', async ({ page }) => {
   await page.keyboard.press('PageDown')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
 })
+
+test('tirai tetap terbuka saat bundel gagal dimuat', async ({ page }) => {
+  await page.route('**/_next/static/chunks/**/*.js', (r) => r.abort())
+  await page.goto('/?mode=3d', { waitUntil: 'domcontentloaded' })
+  const tirai = page.locator('[data-tirai]')
+  await expect(tirai).toBeVisible()
+  await expect(tirai).toBeHidden({ timeout: 8000 })
+  await page.keyboard.press('PageDown')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+})
