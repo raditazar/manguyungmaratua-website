@@ -1,0 +1,78 @@
+/* Terdaftar sebagai angka supaya bisa dianimasikan; semua garis logo dihitung dari keduanya. */
+@property --awal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --asli {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Tersembunyi sampai skrip inline di Tirai.tsx memasang data-tampil. */
+.tirai {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--gutter);
+  background: var(--sand-50);
+  color: var(--brand-navy-900);
+  font-size: var(--text-sm);
+  text-align: center;
+  touch-action: none;
+}
+
+.tirai[data-tampil] {
+  display: flex;
+}
+
+/* 30% pertama berjalan sendiri sejak HTML tampil, 70% sisanya mengikuti tekstur yang sudah terunduh. */
+.logo {
+  --maju: calc(var(--awal) + 0.7 * var(--asli));
+  width: clamp(10rem, 44vmin, 15rem);
+  animation: mulai-garis 1.8s var(--ease-out) forwards;
+  transition: --asli var(--dur-slow) var(--ease-out);
+}
+
+@keyframes mulai-garis {
+  to {
+    --awal: 0.3;
+  }
+}
+
+.logo path {
+  fill-opacity: 0;
+  stroke-width: 10;
+  stroke-dasharray: 1 2;
+  /* Satuan px: Safari menolak calc() tanpa satuan di properti ini. */
+  stroke-dashoffset: calc((1 - clamp(0, (var(--maju) - var(--mulai, 0)) / 0.4, 1)) * 1px);
+  transition:
+    fill-opacity 400ms var(--ease-out),
+    stroke-opacity 400ms var(--ease-out);
+}
+
+.logo circle {
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+
+/* Garis dihilangkan saat warna terisi, supaya celah putih antarbagian sama dengan logo resmi. */
+.tirai[data-buka] path {
+  fill-opacity: 1;
+  stroke-opacity: 0;
+}
+
+.tirai[data-buka] circle {
+  opacity: 1;
+}
+
+.tirai[data-buka] {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-in-out) 550ms;
+}

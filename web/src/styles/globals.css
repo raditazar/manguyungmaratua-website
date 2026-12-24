@@ -61,6 +61,12 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* Layar pemuat landing (Tirai.tsx): scroll terkunci sampai layar hilang, tanpa menggeser lebar halaman. */
+html:has([data-tampil]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 .lewati {
   position: absolute;
   top: var(--space-2);

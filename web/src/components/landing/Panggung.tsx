@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { useModeLanding } from '@/hooks/useModeLanding'
 import { ALUR, BATAS_PEMUAT_MS, JUDUL_BAB, TUJUAN_BAB } from '@/scenes/config'
 import styles from './Panggung.module.css'
+import { Tirai } from './Tirai'
 
 type Tahap = 'menunggu' | '3d' | 'poster'
 
@@ -119,88 +120,102 @@ export function Panggung({
   const coba3d = mode === '3d' && tahap !== 'poster'
 
   return (
-    <div
-      ref={panggung}
-      className={`${styles.panggung} ${className ?? ''}`}
-      data-mode={coba3d && tahap === '3d' ? '3d' : undefined}
-      style={coba3d && tahap === '3d' ? { height: (1 + ALUR.akhir) * 100 + 'lvh' } : undefined}
-    >
-      {coba3d ? (
-        <div ref={wadah} className={styles.wadah} aria-hidden="true">
-          <div className={styles.redup} data-redup="2" />
-          <div className={styles.redup} data-redup="3" />
-        </div>
-      ) : null}
-      {coba3d && tahap === 'menunggu' ? (
-        <div
-          className={styles.pemuat}
-          role="progressbar"
-          aria-label={teksPemuat}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(kemajuan * 100)}
-        >
-          <Image src="/logo.svg" width={24} height={24} alt="" unoptimized />
-          <span className={styles.teksPemuat}>{teksPemuat}</span>
-          <span className={styles.batang}>
-            <span className={styles.isiBatang} style={{ transform: `scaleX(${kemajuan})` }} />
-          </span>
-        </div>
-      ) : null}
-      {coba3d ? (
-        // Gerak idle berjalan terus, jadi pembaca perlu cara menghentikannya (WCAG 2.2.2).
-        <div className={styles.kendali}>
-          <div className={styles.pengukur}>
-            <ol aria-label="Posisi cerita">
-              {JUDUL_BAB.map((judul, i) => (
-                <li key={judul}>
-                  <button
-                    type="button"
-                    data-indeks
-                    onClick={() => {
-                      const el = panggung.current
-                      if (!el || !wadah.current) return
-                      const awal = el.getBoundingClientRect().top + scrollY
-                      scrollTo({
-                        top: awal + TUJUAN_BAB[i] * wadah.current.clientHeight,
-                        behavior: 'instant',
-                      })
-                    }}
-                  >
-                    <span className={styles.namaBab}>{judul}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <Image
-              className={styles.penunjuk}
-              src="/landing/bab2/960/bab2-06-penyu-atas.webp"
-              width={32}
-              height={29}
-              unoptimized
-              alt=""
-            />
+    <>
+      {/* Di luar panggung: isolation-nya membuat navbar menutupi layar pemuat. */}
+      <Tirai
+        kemajuan={kemajuan}
+        selesai={mode === 'poster' || tahap !== 'menunggu'}
+        teks={teksPemuat}
+      />
+      <div
+        ref={panggung}
+        className={`${styles.panggung} ${className ?? ''}`}
+        data-mode={coba3d && tahap === '3d' ? '3d' : undefined}
+        style={coba3d && tahap === '3d' ? { height: (1 + ALUR.akhir) * 100 + 'lvh' } : undefined}
+      >
+        {coba3d ? (
+          <div ref={wadah} className={styles.wadah} aria-hidden="true">
+            <div className={styles.redup} data-redup="2" />
+            <div className={styles.redup} data-redup="3" />
           </div>
-          <button
-            type="button"
-            className={styles.tombolJeda}
-            aria-label={jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
-            title={jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
-            onClick={() => {
-              diam.current.nilai = !jeda
-              setJeda(!jeda)
-            }}
+        ) : null}
+        {coba3d && tahap === 'menunggu' ? (
+          <div
+            className={styles.pemuat}
+            role="progressbar"
+            aria-label={teksPemuat}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(kemajuan * 100)}
           >
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-              <path d={jeda ? 'M4 2 14 8 4 14Z' : 'M3 2H6V14H3Z M10 2H13V14H10Z'} />
-            </svg>
-          </button>
-          <Link href="/program" className={styles.lewati}>
-            Lewati cerita <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      ) : null}
-      {children}
-    </div>
+            <Image src="/logo.svg" width={24} height={24} alt="" unoptimized />
+            <span className={styles.teksPemuat}>{teksPemuat}</span>
+            <span className={styles.batang}>
+              <span className={styles.isiBatang} style={{ transform: `scaleX(${kemajuan})` }} />
+            </span>
+          </div>
+        ) : null}
+        {coba3d ? (
+          // Gerak idle berjalan terus, jadi pembaca perlu cara menghentikannya (WCAG 2.2.2).
+          <div className={styles.kendali}>
+            <div className={styles.pengukur}>
+              <ol aria-label="Posisi cerita">
+                {JUDUL_BAB.map((judul, i) => (
+                  <li key={judul}>
+                    <button
+                      type="button"
+                      data-indeks
+                      onClick={() => {
+                        const el = panggung.current
+                        if (!el || !wadah.current) return
+                        const awal = el.getBoundingClientRect().top + scrollY
+                        scrollTo({
+                          top: awal + TUJUAN_BAB[i] * wadah.current.clientHeight,
+                          behavior: 'instant',
+                        })
+                      }}
+                    >
+                      <span className={styles.namaBab}>{judul}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <Image
+                className={styles.penunjuk}
+                src="/landing/bab2/960/bab2-06-penyu-atas.webp"
+                width={32}
+                height={29}
+                unoptimized
+                alt=""
+              />
+            </div>
+            <button
+              type="button"
+              className={styles.tombolJeda}
+              aria-label={jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
+              title={jeda ? 'Lanjutkan gerak' : 'Jeda gerak'}
+              onClick={() => {
+                diam.current.nilai = !jeda
+                setJeda(!jeda)
+              }}
+            >
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+              >
+                <path d={jeda ? 'M4 2 14 8 4 14Z' : 'M3 2H6V14H3Z M10 2H13V14H10Z'} />
+              </svg>
+            </button>
+            <Link href="/program" className={styles.lewati}>
+              Lewati cerita <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        ) : null}
+        {children}
+      </div>
+    </>
   )
 }
