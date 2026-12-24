@@ -59,3 +59,5 @@ Lingkup:
 - Temuan di pratinjau, sudah diperbaiki: tanpa pengisian warna, layar sempat memudar sebelum garis utuh saat thread utama macet sekitar 1 detik.
 - **R-02 PASS:** 0 em dash di baris tambahan. **R-19 PASS:** animasi lebih pendek dan tetap tanpa putaran.
 - Kunci scroll, kriteria tampil, dan uji e2e yang ada tidak berubah. Satu uji ditambah: garis harus utuh saat layar mulai memudar.
+- CI (`e5a1704`): 35 uji lulus tanpa diulang, 1 dilewati. Lighthouse `/?mode=poster` 0,88, sama dengan `main` (`f266fc7`).
+- Pratinjau Vercel di laptop yang sedang terbebani, dua percobaan: garis utuh saat layar mulai memudar, dan `scrollY` 0. Layar tampil 6,9 dan 7,0 detik, lebih dari batas 6 detik, karena thread utama macet sekitar 2,1 detik dan timer ikut tertunda.
