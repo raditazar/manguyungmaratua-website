@@ -51,3 +51,10 @@ Lingkup:
 
 **Belum diuji**
 - iPhone Safari dan HP Android asli.
+
+## Revisi: garis saja (24 Desember 2026)
+
+- Atas permintaan pemilik proyek, logo tidak lagi diisi warna. Setelah garis utuh, layar menahan 0,25 detik lalu memudar 0,6 detik.
+- Bila batas 4 detik tercapai lebih dulu, sisa garis dituntaskan dalam 0,25 detik sebelum layar memudar.
+- **R-02 PASS:** 0 em dash di baris tambahan. **R-19 PASS:** animasi lebih pendek dan tetap tanpa putaran.
+- Kunci scroll, batas waktu, kriteria tampil, dan uji e2e tidak berubah.
