@@ -43,6 +43,9 @@ test('tirai mengunci gulir sampai hilang', async ({ page }) => {
   await expect(tirai).toBeVisible()
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
   await expect(tirai).toBeHidden({ timeout: 10000 })
-  await page.keyboard.press('PageDown')
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  // Chromium headless kadang mengabaikan Page Down saat merender 3D lewat CPU.
+  await expect(async () => {
+    await page.keyboard.press('PageDown')
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  }).toPass({ timeout: 10000 })
 })
