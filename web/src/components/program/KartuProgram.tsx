@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 
 import { BadgeStatus } from '@/components/dasar/BadgeStatus'
 import { TagKlaster } from '@/components/dasar/TagKlaster'
