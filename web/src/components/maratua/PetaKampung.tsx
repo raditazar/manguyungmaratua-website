@@ -3,7 +3,7 @@
 import 'leaflet/dist/leaflet.css'
 
 import type { FitBoundsOptions, LatLngBoundsLiteral, Map as PetaLeaflet } from 'leaflet'
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import {

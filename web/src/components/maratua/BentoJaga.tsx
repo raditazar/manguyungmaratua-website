@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 
 import { FotoGambar } from '@/components/program/FotoGambar'
 import type { KartuJaga } from '@/types/contract'

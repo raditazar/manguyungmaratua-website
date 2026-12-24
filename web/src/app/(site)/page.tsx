@@ -5,6 +5,7 @@ import { Footer } from '@/components/kerangka/Footer'
 import { Navbar } from '@/components/kerangka/Navbar'
 import { Landing } from '@/components/landing/Landing'
 import { PosterBab } from '@/components/landing/PosterBab'
+import { SkripTirai } from '@/components/landing/Tirai'
 import { getTeksLanding } from '@/server/landing'
 import { getMaratua } from '@/server/maratua'
 import { getMitra } from '@/server/mitra'
@@ -62,6 +63,7 @@ export default async function Beranda() {
 
   return (
     <>
+      <SkripTirai />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organisasi) }}

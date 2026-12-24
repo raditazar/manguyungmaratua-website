@@ -12,6 +12,7 @@ import {
 import { PageHeader } from '@/components/dasar/PageHeader'
 import { TagKlaster } from '@/components/dasar/TagKlaster'
 import { Tombol } from '@/components/dasar/Tombol'
+import { AnimasiMinMar } from '@/components/kerangka/TransisiHalaman'
 import { produksi } from '../../../situs'
 import { DemoChip } from './DemoChip'
 import styles from './komponen.module.css'
@@ -54,6 +55,13 @@ export default function KatalogKomponen() {
             Tidak aktif
           </Tombol>
         </div>
+      </section>
+
+      <section className={styles.blok} aria-labelledby="k-minmar">
+        <h2 id="k-minmar" className={styles.label}>
+          Transisi halaman · MinMar
+        </h2>
+        <AnimasiMinMar tujuan="/galeri" />
       </section>
 
       <section className={styles.blok} aria-labelledby="k-klaster">

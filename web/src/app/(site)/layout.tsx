@@ -6,6 +6,7 @@ import 'lenis/dist/lenis.css'
 import '@/styles/tokens.css'
 import '@/styles/globals.css'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { TransisiHalaman } from '@/components/kerangka/TransisiHalaman'
 import { fontBody, fontDisplay } from './fonts'
 import { siteUrl } from './siteUrl'
 
@@ -33,7 +34,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     <html lang="id" className={`${fontDisplay.variable} ${fontBody.variable}`}>
       <body>
         <SmoothScroll />
-        {children}
+        <TransisiHalaman>{children}</TransisiHalaman>
         {/* Skrip analytics hanya ada di Vercel; di luar Vercel permintaannya 404. */}
         {process.env.VERCEL ? <Analytics /> : null}
       </body>

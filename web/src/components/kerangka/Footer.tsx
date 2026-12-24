@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/components/kerangka/TransisiHalaman'
 
 import { NAVIGASI_FOOTER } from './navigasi'
 import styles from './Footer.module.css'
