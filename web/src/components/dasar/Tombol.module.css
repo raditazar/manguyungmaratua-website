@@ -1,14 +1,16 @@
+/* Satu ukuran untuk seluruh situs. Tempat sempit (navbar) mengecilkannya lewat --tombol-tinggi dan --tombol-teks. */
 .tombol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: var(--tombol-tinggi, 56px);
   padding: 0 var(--space-6);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: var(--tombol-teks, 1.0625rem);
   font-weight: var(--weight-semibold);
   line-height: 1.4;
   text-align: center;
@@ -17,6 +19,14 @@
   transition:
     background-color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
+}
+
+@media (min-width: 48rem) {
+  .tombol {
+    min-height: var(--tombol-tinggi, 68px);
+    padding-inline: clamp(1.25rem, 3vw - 0.7rem, 2.5rem);
+    font-size: var(--tombol-teks, 1.25rem);
+  }
 }
 
 .tombol:hover {

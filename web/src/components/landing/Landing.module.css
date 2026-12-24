@@ -547,7 +547,8 @@
 
 .cta {
   position: absolute;
-  bottom: var(--space-6);
+  /* Titik tengahnya 46px dari bawah, segaris dengan tombol jeda dan Lewati cerita. */
+  bottom: 18px;
   left: max(1.25rem, var(--gutter));
   box-shadow: var(--shadow-md);
 }
@@ -668,6 +669,7 @@
   }
 
   .cta {
+    bottom: 12px;
     left: 50%;
     translate: -50% 0;
   }
@@ -1492,7 +1494,23 @@
     padding-bottom: 0.6rem;
   }
 }
+/* Layar pendek: tombol melayang dikecilkan supaya tidak menimpa kartu program dan Lewati cerita. */
+@media (max-height: 800px) {
+  .cta {
+    --tombol-tinggi: 56px;
+
+    bottom: 18px;
+  }
+}
 @media (min-aspect-ratio: 0.95) and (max-height: 560px) {
+  .cta {
+    --tombol-tinggi: 44px;
+    --tombol-teks: var(--text-sm);
+
+    bottom: 24px;
+    left: calc(var(--gutter) + 9rem);
+    translate: none;
+  }
   .panggung[data-mode='3d'] .jejak {
     top: 79%;
   }
