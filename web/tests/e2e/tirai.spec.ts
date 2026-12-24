@@ -23,6 +23,8 @@ test('tirai tidak tampil saat gerakan dikurangi', async ({ page }) => {
 })
 
 test('Escape langsung membuka tirai', async ({ page }) => {
+  // Tahan tekstur agar tirai tetap tampil dan render 3D di CPU tidak menghambat input.
+  await page.route('**/landing/**', () => {})
   await page.goto('/?mode=3d', { waitUntil: 'domcontentloaded' })
   const tirai = page.locator('[data-tirai]')
   await expect(tirai).toBeVisible()
@@ -34,6 +36,7 @@ test('Escape langsung membuka tirai', async ({ page }) => {
 })
 
 test('tirai mengunci gulir sampai hilang', async ({ page }) => {
+  await page.route('**/landing/**', () => {})
   await page.goto('/?mode=3d', { waitUntil: 'domcontentloaded' })
   const tirai = page.locator('[data-tirai]')
   await expect(tirai).toBeVisible()
@@ -45,9 +48,6 @@ test('tirai mengunci gulir sampai hilang', async ({ page }) => {
   await expect(tirai).toBeVisible()
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
   await expect(tirai).toBeHidden({ timeout: 10000 })
-  // Chromium headless kadang mengabaikan Page Down saat merender 3D lewat CPU.
-  await expect(async () => {
-    await page.keyboard.press('PageDown')
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
-  }).toPass({ timeout: 10000 })
+  await page.keyboard.press('PageDown')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
 })
