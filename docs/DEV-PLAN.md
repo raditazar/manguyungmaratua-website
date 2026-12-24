@@ -84,7 +84,7 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - Theatre.js hanya alat penyetel di `next dev` (`?studio`). Angka hasil setelan disalin ke `scenes/config.ts`; Theatre tidak ikut ke bundle produksi.
 
 **Keputusan 6.5b (13 Desember 2026):**
-- Pemuat Bab 0 adalah poster Bab 1 itu sendiri: poster tampil langsung, di bawahnya bilah tipis (logo, teks pemuat, batang tanpa persen). Bila 3D belum siap dalam 8 detik, halaman tetap poster.
+- Pemuat Bab 0 adalah poster Bab 1 itu sendiri: poster tampil langsung, di bawahnya bilah tipis (logo, teks pemuat, batang tanpa persen). Bila 3D belum siap dalam 8 detik, halaman tetap poster. Direvisi 24 Desember 2026, lihat "Layar pemuat landing" di bawah.
 - Mode 3D memakai DOM yang sama dengan poster. Bab 1 sampai 3 dibungkus panggung dengan kanvas yang menempel; gambar poster disembunyikan saat 3D aktif.
 - 3D hanya diaktifkan bila pembaca masih di Bab 1 saat siap, supaya scroll tidak melompat. Bila FPS di bawah 30 selama 2 detik pertama, mesin dibuang dan halaman kembali ke poster di posisi baca yang sama.
 - Kata Bab 3 digambar sebagai tekstur yang ikut beriak, dengan tautan HTML transparan di posisi yang sama untuk keyboard dan klik. Di layar potret kata tetap HTML karena berada di bawah gradasi judul.
@@ -105,6 +105,12 @@ Topik diskusi yang sudah terlihat dari pen.dev:
 - Tekstur dimuat bertahap: permukaan (Bab 1 dan 2) mengisi batang pemuat, lalu terumbu, lalu paket Bab 4–5, 6–7, dan dermaga, masing-masing saat scroll mencapai bab sebelumnya. Scroll yang melompat ditahan di batas paket yang sudah siap.
 - "Lewati cerita" menuju `/program` (PRD B8) dan disembunyikan di Bab 7.
 - Parameter uji: `?mode=poster` atau `?mode=3d` memaksa salah satu mode (`?mode=3d` juga mematikan uji FPS), `?diam` menjeda gerak, dan `?mode=3d&bab=N` melompat ke bab N.
+
+**Layar pemuat landing (24 Desember 2026):**
+- Muat pertama versi 3D menampilkan layar krem penuh. Garis logo tim tergambar sampai utuh, warnanya terisi, lalu layar memudar ke Bab 1. Bilah tipis 6.5b tetap dipakai saat layar ini tidak tampil.
+- Tampil sekali per sesi tab dan hanya di `/`. Tidak tampil pada versi poster, URL dengan `#`, dan perpindahan dari halaman lain.
+- Scroll terkunci (roda mouse, sentuh, keyboard) sampai layar hilang sepenuhnya, supaya cerita selalu mulai dari Bab 1 dan tampilan tidak berubah di baliknya.
+- Garis mengikuti tekstur yang terunduh. Paling cepat dibuka sekitar 1,8 detik, paling lambat 4,6 detik sejak navigasi, lalu memudar sekitar 1,2 detik. Ketukan, Esc, dan Tab membukanya lebih cepat.
 
 **Pola transisi antarbab** (keadaan setelah 6.5c/d; menggantikan tabel "tutup layar" 6.5b):
 
